@@ -53,33 +53,13 @@ For a list of recent changes, run `git log -p`
 
 ## BUILD/INSTALL
 
-### 0. Install the build/header/library packages required for the build:
-#### On distros other than Ubuntu:
-For distros other than Ubuntu, run `make -n dep` and install the equivalents
-of the packages listed in the output. The required packages are:
-- xutils-dev # for `imake`, X Window System utility programs for development
-- libx11-dev # X11 client-side library (development headers)
-- libxt-dev #  X11 toolkit intrinsics library (development headers)
-- libxext-dev # X11 miscellaneous extensions library (development headers)
-- libxpm-dev # X11 pixmap library (development headers)
-- bison # YACC-compatible parser generator
-- flex # fast lexical analyzer generator
+The recommended build method is to build the Debian binary packages.
 
-#### On Ubuntu:
+See [INSTALL.TXT](INSTALL.TXT) for the required build dependencies,
+build commands and package output.
 
-`sudo make dep` _# Note: yeah, this only works on Ubuntu/compatibles._
-
-### 1. Next, start off by cloning this repo:
-`git clone https://github.com/olvwm/xview`
-
-### 2. Now you are ready to start with the build. First cd into the repo:
-`cd xview`
-
-### 3. The default build is done by running make:
-`make`
-
-### 4. (An optional install step) If you want the generated binaries/libraries/header files in /usr/openwin:
-`sudo make install`
+The packages have been built and tested on Debian GNU/Linux 13
+(trixie), 32-bit ARMhf, running on a Raspberry Pi Zero W.
 
 ## Testing olvwm under Xnest/Xephyr:
 ### Preparation:
