@@ -29,6 +29,12 @@
 #include "mem.h"
 #include "olwm.h"
 #include "win.h"
+
+extern void StateNormal();
+extern void ClientMove();
+extern void olwm_usleep(unsigned);
+extern void MapWindow();
+extern void UnmapWindow();
 #include "menu.h"
 #include "globals.h"
 #include "slots.h"

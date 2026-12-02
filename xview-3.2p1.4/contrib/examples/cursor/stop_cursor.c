@@ -6,8 +6,8 @@
 #include <xview/panel.h>
 #include <xview/cursor.h>
 
-void
-do_it(item, event)
+static void
+do_it(Panel_item item, Event *event)
 {
     Rect *r;
     Panel panel = xv_get(item, PANEL_PARENT_PANEL);
@@ -22,9 +22,8 @@ do_it(item, event)
     fputc('\n', stderr);
 }
 
-main(argc, argv)
-int argc;
-char *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame        frame;
     Canvas       canvas;
@@ -61,4 +60,5 @@ char *argv[];
 
     window_fit(frame);
     window_main_loop(frame);
+    return 0;
 }

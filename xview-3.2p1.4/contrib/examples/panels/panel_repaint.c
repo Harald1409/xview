@@ -11,9 +11,7 @@
 
 #define PANEL_GC_KEY    101  /* any arbitrary number */
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Display     *display;
     Frame        frame;
@@ -41,7 +39,7 @@ char *argv[];
 
     window_fit(frame);
 
-    grey = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    grey = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,               gray1_width,
         XV_HEIGHT,              gray1_height,
         SERVER_IMAGE_DEPTH,     1, /* clarify for completeness*/
@@ -63,7 +61,7 @@ char *argv[];
     xv_set(panel, XV_KEY_DATA, PANEL_GC_KEY, gc, NULL);
 
     xv_main_loop(frame);
-    exit(0);
+    return 0;
 }
 
 /*
@@ -83,9 +81,9 @@ Xv_Window pw;
         0, 0, xv_get(pw, XV_WIDTH), xv_get(pw, XV_HEIGHT));
 }
 
-quit(item)
-Panel_item item;
+int quit(Panel_item item)
 {
     Frame frame = (Frame)xv_get(item, PANEL_CLIENT_DATA);
     xv_destroy_safe(frame);
+    return 0;
 }

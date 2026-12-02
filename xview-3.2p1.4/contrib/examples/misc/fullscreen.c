@@ -8,8 +8,7 @@
 #include <xview/panel.h>
 #include <xview/fullscreen.h>
 
-main(argc, argv)
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -31,6 +30,7 @@ char *argv[];
     window_fit(panel);
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

@@ -1,8 +1,7 @@
 #include <xview/xview.h>
 #include <xview/panel.h>
 
-main(argc, argv)
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame frame;
     Panel panel;
@@ -11,7 +10,7 @@ char *argv[];
 
     (void) xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME, NULL);
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, NULL);
     panel = (Panel)xv_create(frame, PANEL, NULL);
     xv_create(panel, PANEL_BUTTON,
         PANEL_LABEL_STRING,     "Quit",
@@ -29,4 +28,5 @@ char *argv[];
     window_fit(panel);
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }

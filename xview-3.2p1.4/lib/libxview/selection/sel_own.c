@@ -15,6 +15,8 @@ static char     sccsid[] = "@(#)sel_own.c 1.50 93/06/29";
 #include <xview_private/sel_impl.h>
 #include <xview/window.h>
 #include <X11/Xproto.h>
+#include <X11/Xutil.h>
+#include <X11/Xresource.h>
 #ifdef SVR4 
 #include <stdlib.h> 
 #endif /* SVR4 */
@@ -162,7 +164,7 @@ va_list	    valist;
 	if (ip->next) {
 	    return (Xv_opaque) SEL_ITEM_PUBLIC(ip->next);
 	} else {
-	    return NULL;
+	    return (Xv_opaque) 0;
 	}
       case SEL_OWN:
 	return (Xv_opaque) sel_owner->own;
@@ -300,7 +302,7 @@ Sel_owner_info *sel_owner;
     owner->time = xv_sel_cvt_timeval_to_xtime( time );
     lastEventTime = xv_sel_get_last_event_time( sel_owner->dpy, sel_owner->xid );
     
-    if ( owner->time == NULL || owner->time < lastEventTime ) { 
+    if ( owner->time == 0 || owner->time < lastEventTime ) { 
         owner->time = lastEventTime;
 	xv_set( sel_owner_public, 
 	       SEL_TIME, xv_sel_cvt_xtime_to_timeval( owner->time ), 

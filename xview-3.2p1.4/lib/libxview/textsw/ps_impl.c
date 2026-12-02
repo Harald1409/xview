@@ -61,8 +61,9 @@ static Es_index ps_set_position(), ps_scratch_set_position();
 static Es_index ps_read(), ps_scratch_read();
 static Es_index ps_replace(), ps_scratch_replace();
 static int      ps_set();
+Pkg_private Es_status es_copy();
 
-static copy_pieces();
+static void copy_pieces();
 static int	get_current_offset(Piece_table private);
 
 static Es_index write_header_etc();
@@ -175,7 +176,7 @@ ps_create(client_data, original, scratch)
     return (esh);
 
 AllocFailed:
-    xv_error(NULL,
+    xv_error(0,
 	     ERROR_STRING, 
 	     XV_MSG("ps_create(): alloc failure"),
 	     ERROR_PKG, TEXTSW,
@@ -1233,7 +1234,7 @@ Bad_Args:
     return (result);
 }
 
-static
+static void
 copy_pieces(to_table, to_index, from_table, first, last_plus_one)
     register ft_handle to_table, from_table;
     int             to_index, first, last_plus_one;

@@ -8,16 +8,15 @@
 #include <xview/canvas.h>
 #include <xview/xv_xrect.h>
 
-main(argc, argv)
-int argc;
-char *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame frame;
     void  canvas_repaint_proc();
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME, NULL);
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, NULL);
 
     (void) xv_create(frame, CANVAS,
         CANVAS_REPAINT_PROC,    canvas_repaint_proc,
@@ -25,6 +24,7 @@ char *argv[];
         NULL);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

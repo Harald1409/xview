@@ -6,15 +6,14 @@
  * non-blocking read().
  */
 #include <stdio.h>
+#include <unistd.h>
 #include <xview/xview.h>
 #include <xview/frame.h>
 #include <xview/panel.h>
 
 Frame frame;
 
-main (argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Panel panel;
     char  buf[BUFSIZ];
@@ -22,7 +21,7 @@ char *argv[];
 
     xv_init (XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create (NULL, FRAME,
+    frame = (Frame)xv_create ((Xv_opaque)NULL, FRAME,
         FRAME_LABEL,    argv[0],
         XV_WIDTH,       200,
         XV_HEIGHT,      100,
@@ -50,6 +49,7 @@ char *argv[];
         printf("read %d bytes\n", n);
 
     printf("read() returned %d\n", n);
+    return 0;
 }
 
 int

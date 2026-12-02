@@ -32,6 +32,10 @@
 extern 	Bool	PropGetWMName();
 extern 	Bool	PropGetWMIconName();
 
+extern void StateNormal(Client *, Time);
+extern void ClientMove(Client *, XEvent *);
+extern int olwm_usleep(unsigned int);
+
 /***************************************************************************
 * private data
 ***************************************************************************/
@@ -142,7 +146,7 @@ XButtonEvent *lastpress;
 {
 	SlotFree(iframe);
 	iframe->fManuallyPositioned = True;
-	ClientMove(iframe->core.client,lastpress);
+	ClientMove(iframe->core.client, (XEvent *)lastpress);
 }
 
 

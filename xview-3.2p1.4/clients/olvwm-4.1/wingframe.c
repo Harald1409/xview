@@ -34,6 +34,13 @@
 #include "mem.h"
 #include "olwm.h"
 #include "win.h"
+
+extern void ClientFront();
+extern void ClientSetWindowState();
+extern void LockColormap();
+extern void ConfigureWindow();
+extern void WinCallConfig();
+extern SemanticAction ResolveMouseBinding();
 #include "globals.h"
 #include "events.h"
 #include "virtual.h"
@@ -285,7 +292,7 @@ WinGenericFrame *frameInfo;
         Client *cli = frameInfo->core.client;
 
 	if (!AllButtonsUp(event))
-	    return;
+	    return 0;
 
 #define bevent  (event->xbutton)
 
@@ -353,16 +360,16 @@ WinGenericFrame *frameInfo;
         /* We get this only after a Select press */
         if (hadSelect == False) /* watch for erroneous motions */
         {
-                return;
+                return 0;
         }
 
 	if (!event->xmotion.same_screen)
-		return;
+		return 0;
 
         /* See if we have moved more than the threshold amount. */
         if ((ABS(event->xmotion.x - buttonPressX) < GRV.MoveThreshold) &&
             (ABS(event->xmotion.y - buttonPressY) < GRV.MoveThreshold))
-                return;
+                return 0;
 
 	(WinFunc(frameInfo,fcore.selectDrag))(dpy, event, frameInfo, &lastSelectPress);
 

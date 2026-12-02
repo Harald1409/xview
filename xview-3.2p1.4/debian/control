@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Blars Blarson <blarson@debian.org>
 Standards-Version: 3.8.0.0
 Build-Depends:
- debhelper (>= 5),
+ debhelper (>= 7),
  bison,
  libfl-dev,
  ed,
@@ -13,6 +13,7 @@ Build-Depends:
  libxt-dev,
  libxext-dev,
  libxpm-dev,
+ libtirpc-dev,
  xutils-dev,
 
 Package: xviewg

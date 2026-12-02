@@ -32,6 +32,8 @@ Xv_private Xv_xrectlist *screen_get_clip_rects();
 extern void 		 screen_adjust_gc_color();
 Xv_private GC		 xv_find_proper_gc();
 Xv_private void		 xv_set_gc_op();
+Xv_private void          xv_draw_rectangle();
+Xv_private int           xv_rop_internal();
 #ifdef OW_I18N
 extern struct pr_size    xv_pf_textwidth_wc();
 extern wchar_t          _xv_null_string_wc[];
@@ -91,7 +93,7 @@ panel_update_extent(panel, rect)
 /* font char/pixel conversion routines                                      */
 /****************************************************************************/
 
-Pkg_private
+Pkg_private int
 panel_col_to_x(font, col)
     Xv_Font         font;
     int             col;
@@ -105,7 +107,7 @@ panel_col_to_x(font, col)
 }
 
 
-Pkg_private
+Pkg_private int
 panel_row_to_y(font, line)
     Xv_Font         font;
     int             line;
@@ -115,7 +117,7 @@ panel_row_to_y(font, line)
 }
 
 
-Pkg_private
+Pkg_private int
 panel_x_to_col(font, x)
     Xv_Font         font;
     int             x;
@@ -129,7 +131,7 @@ panel_x_to_col(font, x)
 }
 
 
-Pkg_private
+Pkg_private int
 panel_y_to_row(font, y)
     Xv_Font         font;
     int             y;
@@ -324,7 +326,7 @@ panel_unlink(ip, destroy)
 
     /* if it's default panel item, clear the default value */
     if (panel->default_item == ITEM_PUBLIC(ip))
-	panel->default_item = NULL;
+	panel->default_item = 0;
 
     /* unlinked item is no longer current */
     if (panel->current == ip)
@@ -781,13 +783,14 @@ panel_fonthome(font)
 #endif /* OW_I18N */
 
 /*VARARGS*/
+int
 panel_nullproc()
 {
     return 0;
 }
 
 
-Pkg_private
+Pkg_private void
 panel_free_choices(choices, first, last)
     Panel_image    *choices;
     int             first, last;
@@ -966,7 +969,7 @@ panel_set_kbd_focus(panel, ip)
     Item_info      *ip;
 {
     if (ip == NULL || hidden(ip))
-	return NULL;
+	return 0;
 
     panel_yield_kbd_focus(panel);
     panel->kbd_focus_item = ip;
@@ -982,7 +985,7 @@ panel_advance_caret(panel_public)
     Panel_info     *panel = PANEL_PRIVATE(panel_public);
 
     if (!panel->kbd_focus_item)
-	return (NULL);
+	return (0);
 
     (void) panel_set_kbd_focus(panel, panel_next_kbd_focus(panel, TRUE));
 
@@ -997,7 +1000,7 @@ panel_backup_caret(panel_public)
     Panel_info     *panel = PANEL_PRIVATE(panel_public);
 
     if (!panel->kbd_focus_item)
-	return (NULL);
+	return (0);
 
     (void) panel_set_kbd_focus(panel, panel_previous_kbd_focus(panel, TRUE));
 

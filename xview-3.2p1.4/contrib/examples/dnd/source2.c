@@ -62,9 +62,10 @@ typedef struct _DragObject {
 
 DragObject  dO;
 
-main(argc, argv)
-    int    argc;
-    char **argv;
+static void CreateSelection(Xv_Server server, Xv_object window);
+static void PaintObject(DragObject object, Window win, Display *dpy);
+int
+main(int argc, char **argv)
 {
     void   	EventProc(),
 	   	SelectionLose(),
@@ -100,10 +101,10 @@ main(argc, argv)
 
     	/* Create the drag cursor images */
 
-    arrow_image = xv_create(NULL, SERVER_IMAGE, 
+    arrow_image = xv_create((Xv_opaque)NULL, SERVER_IMAGE, 
 			SERVER_IMAGE_BITMAP_FILE, "arrow2.bm", NULL);
 
-    arrow_image_mask = xv_create(NULL, SERVER_IMAGE, 
+    arrow_image_mask = xv_create((Xv_opaque)NULL, SERVER_IMAGE, 
 			SERVER_IMAGE_BITMAP_FILE, "arrow2_mask.bm", NULL);
 
 	/* Create a cursor to use in dnd ops. */
@@ -113,7 +114,7 @@ main(argc, argv)
 			(XID)xv_get(arrow_image_mask, XV_XID),
 			&fg, &bg, 4, 4);
 
-    drop_here_image = xv_create(NULL, SERVER_IMAGE, 
+    drop_here_image = xv_create((Xv_opaque)NULL, SERVER_IMAGE, 
 			XV_WIDTH,		64,
 			XV_HEIGHT,		64,
 			SERVER_IMAGE_BITS,	drop_icon,
@@ -124,7 +125,7 @@ main(argc, argv)
 			(XID)xv_get(drop_here_image, XV_XID),
 			&fg, &bg, 32, 32);
 
-    dO.image = xv_create(NULL, SERVER_IMAGE, 
+    dO.image = xv_create((Xv_opaque)NULL, SERVER_IMAGE, 
 			SERVER_IMAGE_BITMAP_FILE, "arrowb2.bm", NULL);
     dO.w = xv_get(dO.image, XV_WIDTH);
     dO.h = xv_get(dO.image, XV_HEIGHT);
@@ -139,9 +140,8 @@ main(argc, argv)
 
 }
 
-CreateSelection(server, window)
-    Xv_Server	server;
-    Xv_object   window;
+static void
+CreateSelection(Xv_Server server, Xv_object window)
 {
     char   name[15];
     int	   len;
@@ -263,10 +263,8 @@ Event           *event;
     }
 }
 
-PaintObject(object, win, dpy)
-    DragObject   object;
-    Window	 win;
-    Display     *dpy;
+static void
+PaintObject(DragObject object, Window win, Display *dpy)
 {
     static GC   gc;
     static int  gcCreated = False;
@@ -339,7 +337,7 @@ SelectionConvert(seln, type, data, length, format)
 	xv_set(frame, FRAME_LEFT_FOOTER, "Drag and Drop: Completed",0);
 	*format = 32;
 	*length = 0;
-	*data = NULL;
+	*data = (Xv_opaque)NULL;
 	*type = (Atom)xv_get(server, SERVER_ATOM, "NULL");
 	return(True);
     } else if (*type == (Atom)xv_get(server, SERVER_ATOM, "DELETE")) {
@@ -348,7 +346,7 @@ SelectionConvert(seln, type, data, length, format)
 			 */
 	*format = 32;
 	*length = 0;
-	*data = NULL;
+	*data = (Xv_opaque)NULL;
 	*type = (Atom)xv_get(server, SERVER_ATOM, "NULL");
 	return(True);
     } else

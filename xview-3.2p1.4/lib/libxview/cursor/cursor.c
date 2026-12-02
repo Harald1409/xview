@@ -23,6 +23,7 @@ static char     sccsid[] = "@(#)cursor.c 20.55 93/06/28";
 #include <xview/svrimage.h>
 #include <xview/window.h>
 #include <xview/screen.h>
+#include <xview/pixwin.h>
 
 
 Xv_private Attr_avlist attr_find();
@@ -135,8 +136,9 @@ cursor_create_internal(parent, object, avlist)
 				  NULL);
 	if (!cursor->cur_shape)
 	    return XV_ERROR;
-	xv_rop(cursor->cur_shape, 0, 0, pr->pr_width, pr->pr_height, PIX_SRC,
-	       pr, 0, 0);
+	server_image_rop((Xv_opaque) cursor->cur_shape,
+			 0, 0, pr->pr_width, pr->pr_height, PIX_SRC,
+			 (Xv_opaque) pr, 0, 0);
 	cursor->flags |= FREE_SHAPE;
 	cursor->cur_xhot = other_cursor->cur_xhot;
 	cursor->cur_yhot = other_cursor->cur_yhot;

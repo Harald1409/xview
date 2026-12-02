@@ -25,6 +25,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
@@ -38,6 +39,10 @@
 #include "win.h"
 #include "error.h"
 #include "dsdm.h"
+
+/* Declarations for legacy window and selection routines. */
+extern void WinRootPos(WinGeneric *, int *, int *);
+extern void SelectionRegister();
 
 /*
  * Round-trip metering.  Meter the XGetGeometry, XGetWindowAttributes, 
@@ -475,7 +480,7 @@ FindDropSites(dpy)
 		paneInfo = (WinPane *) PANEOFCLIENT(winInfo->core.client);
 		sitedata = GetInterestProperty(dpy, paneInfo->core.self,
 		    &datalen);
-		WinRootPos(paneInfo, &xoff, &yoff);
+		WinRootPos((WinGeneric *)paneInfo, &xoff, &yoff);
 		if (sitedata != NULL) {
 		    ProcessInterestProperty(dpy, paneInfo, s, sitedata,
 					    datalen, visrgn, xoff, yoff);

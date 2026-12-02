@@ -11,6 +11,7 @@ static char     sccsid[] = "@(#)drawable.c 20.24 93/06/28";
  */
 
 #include <xview_private/draw_impl.h>
+#include <xview_private/win_info.h>
 #define _NOTIFY_MIN_SYMBOLS
 #include <xview/notify.h>
 #undef _NOTIFY_MIN_SYMBOLS

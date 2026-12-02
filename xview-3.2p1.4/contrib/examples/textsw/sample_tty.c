@@ -8,14 +8,13 @@
 
 char *my_argv[] = { "man", "cat",  NULL };
 
-main(argc, argv)
-char *argv[];
+int main(int argc, char *argv[])
 {
     Tty tty;
     Frame frame;
 
     xv_init(XV_INIT_ARGS, argc, argv, 0);
-    frame = (Frame)xv_create(NULL, FRAME, NULL);
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, NULL);
     tty = (Tty)xv_create(frame, TTY,
         WIN_ROWS,       24,
         WIN_COLUMNS,    80,
@@ -24,4 +23,5 @@ char *argv[];
 
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }

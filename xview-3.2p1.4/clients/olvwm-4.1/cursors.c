@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <memory.h>
 #include <X11/Xos.h>
 #include <X11/Xlib.h>
@@ -16,6 +17,8 @@
 #include "win.h"
 #include "menu.h"
 #include "globals.h"
+#include "error.h"
+#include "resources.h"
 #include "screen.h"
 #include "cursors.h"
 #include "st.h"
@@ -276,7 +279,7 @@ initPointer(dpy, cmap, data, pointer)
 	else *ptr = '\0';
 	    
 	if (st_lookup(cursorTable, our_copy, &cursor_id_long)) { /* st_lookup wants memory of the size of a pointer */
-	    cursor_id_long = cursor_id;
+	    cursor_id = (int)cursor_id_long;
 	    if (our_copy[0] == 'X')
 		font_file = "cursor";
 	    else if (our_copy[0] == 'O')

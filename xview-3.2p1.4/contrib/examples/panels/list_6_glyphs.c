@@ -62,9 +62,7 @@ static u_char gray6_bits[] = {
     0xee, 0xee
 };
 
-main(argc, argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -73,37 +71,37 @@ char    *argv[];
 
     xv_init(XV_INIT_ARGS, argc, argv, NULL);
 
-    gray1 = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    gray1 = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,               gray1_width,
         XV_HEIGHT,              gray1_height,
         SERVER_IMAGE_BITS,      gray1_bits,
         NULL);
-    gray2 = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    gray2 = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,               gray2_width,
         XV_HEIGHT,              gray2_height,
         SERVER_IMAGE_BITS,      gray2_bits,
         NULL);
-    gray3 = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    gray3 = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,               gray3_width,
         XV_HEIGHT,              gray3_height,
         SERVER_IMAGE_BITS,      gray3_bits,
         NULL);
-    gray4 = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    gray4 = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,               gray4_width,
         XV_HEIGHT,              gray4_height,
         SERVER_IMAGE_BITS,      gray4_bits,
         NULL);
-    gray5 = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    gray5 = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,               gray5_width,
         XV_HEIGHT,              gray5_height,
         SERVER_IMAGE_BITS,      gray5_bits,
         NULL);
-    gray6 = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    gray6 = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,               gray6_width,
         XV_HEIGHT,              gray6_height,
         SERVER_IMAGE_BITS,      gray6_bits,
         NULL);
-    frame = (Frame)xv_create(NULL, FRAME, 
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, 
 	FRAME_LABEL,		argv[0],
 	NULL);
     panel = (Panel)xv_create(frame, PANEL, NULL);
@@ -126,6 +124,7 @@ char    *argv[];
     window_fit(frame);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 void

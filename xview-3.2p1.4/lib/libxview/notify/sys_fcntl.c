@@ -19,10 +19,12 @@ static char     sccsid[] = "@(#)sys_fcntl.c 20.13 93/06/28 Copyr 1985 Sun Micro"
 #include <syscall.h>
 #else
 #include "linux_select.h"
+#include <sys/syscall.h>
 #endif
 #else /* SVR4 */
 #include <sys/syscall.h>
 #endif /* SVR4 */
+#include <fcntl.h>
 #include <xview_private/ntfy.h>
 
 pkg_private int
@@ -33,7 +35,7 @@ notify_fcntl(fd, cmd, arg)
     return (syscall(SYS_fcntl, fd, cmd, arg));
 #else
 #ifdef __GLIBC__
-    return (__fcntl(fd, cmd, arg));
+    return (syscall(SYS_fcntl, fd, cmd, arg));
 #else
     return (sys_fcntl(fd, cmd, arg));
 #endif

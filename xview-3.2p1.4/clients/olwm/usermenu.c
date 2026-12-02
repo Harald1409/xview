@@ -247,6 +247,16 @@ static menudata *makeRootMenu();
  */
 
 
+void SetWindowMenuTitle(void);
+extern int CreateScreenWindowMenuInfo(Display *);
+extern int DestroyScreenWindowMenuInfo(Display *);
+extern int CreateScreenUserMenuInfo(Display *);
+extern int DestroyScreenUserMenuInfo(Display *);
+extern void DestroyPinnedMenuClients(void);
+extern void MenuShowSync(Display *, WinGeneric *, Menu *, XEvent *,
+                         void (*)(), void *, Bool, Bool);
+extern void SetMenuHier(Menu *, int, Menu *);
+extern void ReplaceChars(char *, char *, char);
 void SetWindowMenuLabels();
 
 void
@@ -575,7 +585,7 @@ expandPath(pin, messages)
 
     orig = pin;
 
-    *pathname = NULL;
+    *pathname = '\0';
 
     len = strlen(pin);
 
@@ -601,7 +611,7 @@ expandPath(pin, messages)
 		}
 		tmp = pend - pin;
 		memcpy(envbuff, pin, tmp);
-		envbuff[tmp] = NULL;
+		envbuff[tmp] = '\0';
 		pin = pend;
 		len -= tmp;
 		ppw = getpwnam(envbuff);
@@ -651,7 +661,7 @@ expandPath(pin, messages)
 		}
 		tmp = pend - pin;
 		memcpy(envbuff, pin, tmp);
-		envbuff[tmp] = NULL;
+		envbuff[tmp] = '\0';
 		len -= (2 + tmp + 1);
 		pin = pend+1;
 	    } else {
@@ -660,12 +670,12 @@ expandPath(pin, messages)
 		if (pend) {
 		    int tmp = pend - pin;
 		    memcpy(envbuff, pin, tmp);
-		    envbuff[tmp] = NULL;
+		    envbuff[tmp] = '\0';
 		    len -= tmp;
 		    pin = pend;
 		} else {
 		    memcpy(envbuff, pin, len);
-		    envbuff[len] = NULL;
+		    envbuff[len] = '\0';
 		    len = 0;
 		}
 	    }
@@ -709,9 +719,9 @@ expandPath(pin, messages)
 	    --len;
 	}
     }
-    *p = NULL;
+    *p = '\0';
     if (haveslash)
-	pathname[strlen(pathname)-1] = NULL;
+	pathname[strlen(pathname)-1] = '\0';
 
     return MemNewString(pathname);
 }
@@ -1924,7 +1934,8 @@ SetWindowMenuLabels()
 }
 
 
-SetWindowMenuTitle()
+void
+SetWindowMenuTitle(void)
 {
     MenuTable[MENU_FULL]->title = windowTitle;
     MenuTable[MENU_LIMITED]->title = windowTitle;
@@ -2297,7 +2308,7 @@ ShowStandardMenuSync(win, eve, flbutton, proc, data)
     if (proc != NULL) {
 	SetClickCallback(doClickCallback, &sdi);
     }
-    MenuShowSync(win->core.client->dpy, win, sdi.menu, eve, setFrameDefault, &sdi, 
+    MenuShowSync(win->core.client->dpy, (WinGeneric *)win, sdi.menu, eve, setFrameDefault, &sdi, 
 		 (eve->type == KeyPress) || (eve->type == KeyRelease),
 		 flbutton);
 }

@@ -52,6 +52,8 @@ Textsw          textsw;
 Panel     	panel;
 Icon            icon;
 
+static void initialize_cms_colors(Xv_Singlecolor *colors);
+
 /*
  *              main()
  *    Create a panel and panel items. The application uses panel items
@@ -59,9 +61,8 @@ Icon            icon;
  *    colors in an interactive manner. Create a textsw. Create an icon.
  *    All the objects share the same colormap segment.
  */
-main(argc,argv)
-    int         argc;
-    char        *argv[];
+int
+main(int argc, char *argv[])
 {
 	Frame          	frame;
 	Cms		control_cms, plain_cms;
@@ -189,8 +190,8 @@ main(argc,argv)
  *		initialize_cms_colors()
  *  Initialize the required RGB values.
  */
-initialize_cms_colors(colors)
-    Xv_Singlecolor	*colors;
+static void
+initialize_cms_colors(Xv_Singlecolor *colors)
 {
     colors[WHITE].red = 255;       
     colors[WHITE].green = 255;       

@@ -34,6 +34,19 @@
 #include "globals.h"
 #include "error.h"
 
+extern void StateNormal();
+extern void ClientConfigure();
+extern void ClientBack();
+extern void ClientFullRestoreSizeToggle();
+extern void ClientMove();
+extern Bool PropGetWMName();
+extern Bool PropGetOLLeftFooter();
+extern Bool PropGetOLRightFooter();
+extern void WinCallConfig();
+extern int PaintVirtualWindow(WinGeneric *);
+extern void olwm_usleep(unsigned);
+extern void WinCallDraw();
+
 /***************************************************************************
 * global data
 ***************************************************************************/
@@ -494,7 +507,7 @@ WinPaneFrame *frameInfo;
 {
     /* ignore events caused by grabs */
     if (event->xcrossing.mode != NotifyNormal)
-	return;
+	return 0;
 
     if (event->xcrossing.detail != NotifyInferior)
 	frameInfo->pointerIsWarped = False;
@@ -2153,7 +2166,7 @@ FrameUpdateHeader(cli,event)
 	XPropertyEvent	*event;
 {
 	setTitleText(cli->dpy,cli->framewin,PANEWINOFCLIENT(cli));
-	PaintVirtualWindow(cli->framewin);
+	PaintVirtualWindow((WinGeneric *)cli->framewin);
 	(WinFunc(cli->framewin,core.drawfunc))(cli->dpy, cli->framewin);
 }
 
@@ -2301,7 +2314,7 @@ Client		*cli;
 
 	if (warpParam == NULL) {
 
-	    WinRootPos(frameInfo, &offsetX, &offsetY);
+	    WinRootPos((WinGeneric *)frameInfo, &offsetX, &offsetY);
 
 	    /* warp to the pushpin */
 	    cli->warpInfo.dflButtonX = xposPushPin(gis);
@@ -2318,7 +2331,7 @@ Client		*cli;
 
 	} else {
 
-	    WinRootPos(paneInfo, &offsetX, &offsetY);
+	    WinRootPos((WinGeneric *)paneInfo, &offsetX, &offsetY);
 
 	    /* save warp destination information */
 	    cli->warpInfo.warpToX = warpParam[0];

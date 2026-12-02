@@ -33,6 +33,8 @@ static char     sccsid[] = "@(#)xv_parse.c 20.59 93/06/28";
 
 extern XrmDatabase defaults_rdb;
 
+int xv_parse_one();
+
 Xv_private int  list_fonts;
 
 #ifdef _XV_DEBUG
@@ -316,7 +318,7 @@ xv_parse_one(app_name, argc, argv)
 			XV_MSG("%s: missing argument after %s"), 
 			app_name,
 		       argv[0]);
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING, dummy,
 		 0);
 
@@ -574,7 +576,7 @@ SetDebug:
 	    (void) sprintf(dummy,
 			   XV_MSG("xv_set_debug_flag; '%d' is out of bounds"),
 			   plus);
-	    xv_error(NULL,
+	    xv_error(0,
 		     ERROR_STRING, dummy,
 		     0);
 	}
@@ -601,7 +603,7 @@ SetDebug:
 	(void) sprintf(dummy, 
 		XV_MSG("%s: bad font file (%s)"), 
 		app_name, argv[1]);
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING, dummy,
 		 0);
 	return (-1);

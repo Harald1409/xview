@@ -193,6 +193,8 @@ Pkg_private notice_buttons_handle	notice_create_button_struct();
 Pkg_private notice_msgs_handle		notice_create_msg_struct();
 
 Pkg_private Xv_opaque	notice_set_avlist();
+Pkg_private int		notice_block_popup();
+Pkg_private int		notice_do_show();
 Pkg_private Xv_opaque	notice_generic_set();
 Pkg_private Xv_opaque	notice_get_attr();
 Pkg_private int		notice_destroy_internal();

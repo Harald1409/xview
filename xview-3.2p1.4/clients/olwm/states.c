@@ -29,6 +29,19 @@
 #include "globals.h"
 #include "properties.h"
 
+/* External functions used by the state transitions. */
+extern void ClientSetWMState(Client *, WMState);
+extern void ClientSetInstanceVars(Client *);
+extern void WinCallConfig(Display *, WinGeneric *, XConfigureRequestEvent *);
+extern void WinRootPos(WinGeneric *, int *, int *);
+extern void ClientProcessDragDropInterest(Client *, int);
+extern void LockColormap(Display *, Client *, WinGeneric *);
+extern void ClientGetWindowState(Client *);
+extern void FrameUnparentPane(Client *, WinPaneFrame *, WinGenericPane *);
+extern void DestroyClient(Client *);
+extern void PushPinSetPinState(Display *, WinPushPin *, int, Bool);
+
+
 /***************************************************************************
 * global data
 ***************************************************************************/
@@ -1024,23 +1037,23 @@ WinPane *ourWinInfo;
 	 * Size and generally configure the frame window tree
 	 */
 	FrameSetPosFromPane(winFrame,paneAttr.x,paneAttr.y);
-	WinCallConfig(dpy, winPane, NULL);
+	WinCallConfig(dpy, (WinGeneric *)winPane, NULL);
 
 	/* 
 	 * Size and generally configure the icon window tree
 	 */
-	WinCallConfig(dpy, winIconPane, NULL);
+	WinCallConfig(dpy, (WinGeneric *)winIconPane, NULL);
 	if (cli->wmHints != NULL)
 	    IconSetPos(winIcon,cli->wmHints->icon_x,cli->wmHints->icon_y);
 	else
 	    IconSetPos(winIcon,0,0);
-	WinCallConfig(dpy, winIcon, NULL);
+	WinCallConfig(dpy, (WinGeneric *)winIcon, NULL);
 
         /*
 	 * We manually move the icon pane window, since all the configuration
 	 * has been done with the icon pane parented to root.
 	 */
-        WinRootPos(winIconPane, &tmpx, &tmpy);
+        WinRootPos((WinGeneric *)winIconPane, &tmpx, &tmpy);
         XMoveWindow(dpy, winIconPane->core.self, tmpx, tmpy);
 
 	/* 
@@ -1100,7 +1113,7 @@ WinPane *ourWinInfo;
 		if (GRV.AutoInputFocus)
 		    ClientSetFocus(cli, True, CurrentTime);
 		if (GRV.AutoColorFocus)
-		    LockColormap(dpy, cli, winPane);
+		    LockColormap(dpy, cli, (WinGeneric *)winPane);
 	    }
 	    break;
 	case IconicState:

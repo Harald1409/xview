@@ -14,6 +14,7 @@ static char     sccsid[] = "@(#)es_cp_file.c 20.33 93/06/28";
  * Routines to copy a file.  Stolen from cp.c, then modified.
  */
 #include <stdio.h>
+#include <fcntl.h>
 #include <sys/param.h>
 #include <sys/stat.h>
 #ifdef OW_I18N
@@ -32,6 +33,8 @@ static char     sccsid[] = "@(#)es_cp_file.c 20.33 93/06/28";
 #include <xview_private/portable.h>
 #include <xview/pkg.h>
 #include <xview/attrol.h>
+
+Pkg_private int es_copy_fd();
 
 #ifndef BSIZE 
 #define	BSIZE	8192

@@ -8,20 +8,21 @@
 #include <xview/canvas.h>
 #include <xview/scrollbar.h>
 
+extern int win_set_kbd_focus(Xv_Window window, XID xid);
+
 Canvas	canvas;
 Frame	frame;
 char	msg[128];
 void	init_split(), my_event_proc(), my_repaint_proc();
 
-main(argc,argv)
-int	argc;
-char	*argv[];
+int
+main(int argc, char *argv[])
 {
     /*
      * Initialize, create base frame (with footers) and * create canvas.
      */
     xv_init(XV_INIT_ARGS, argc,argv, 0);
-    frame = xv_create(NULL,FRAME,
+    frame = xv_create((Xv_opaque)NULL,FRAME,
 	FRAME_LABEL,		"Try Splitting views.",
 	FRAME_SHOW_FOOTER,	TRUE,
 	NULL);
@@ -251,8 +252,8 @@ Rectlist	*repaint_area;
 	i++;
     CANVAS_END_EACH
     sprintf(win_num, "(Window #%d) ", i+1);
-    xv_text(pw, 25, 25, PIX_SRC, NULL, win_num);
+    xv_text(pw, 25, 25, PIX_SRC, (Xv_opaque)NULL, win_num);
 
-    xv_text(pw, 25, 45, PIX_SRC, NULL, buf);
-    xv_text(pw, 25, 45, PIX_SRC, NULL, msg);
+    xv_text(pw, 25, 45, PIX_SRC, (Xv_opaque)NULL, buf);
+    xv_text(pw, 25, 45, PIX_SRC, (Xv_opaque)NULL, msg);
 }

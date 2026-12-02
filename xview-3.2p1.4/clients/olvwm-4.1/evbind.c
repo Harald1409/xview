@@ -44,6 +44,9 @@
 
 extern List *ScreenInfoList;
 
+extern int ReInitOlvwmRC(Display *, char *);
+extern int CheckForKeyProg(Display *, XEvent *);
+
 /* ===== private data ===================================================== */
 
 static XrmQuark kbdCmdInstanceQ;
@@ -1579,7 +1582,7 @@ SetProgKeys(dpy, start_sym, end_sym, modstate, off)
 {
     KeyBinding *k;
     KeySym keysym;
-    extern CheckForKeyProg();
+
 
     for(k=KeyBindingTable; k < KeyBindingTable+bindingTableCount; ++k) {
       if (k->desc->action == ACTION_VIRTUAL) {

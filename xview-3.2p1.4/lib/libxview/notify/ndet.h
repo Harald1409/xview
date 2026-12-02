@@ -188,24 +188,28 @@ extern	Notify_func ndet_get_fd_func();	/* (Notify_client nclient,
 extern	Notify_func ndet_get_func();	/* (Notify_client nclient,
 					    NTFY_TYPE type, NTFY_DATA data,
 					    int use_data) */
-extern	ndet_check_fd();		/* Returns 0 if all OK else -1 and
+extern int ndet_check_fd();		/* Returns 0 if all OK else -1 and
 					   sets notify_errno to NOTIFY_BADF
 					   (int fd) */
+extern int ndet_check_pid(int);
 
-extern	ndet_check_sig();		/* Returns 0 if all OK else -1 and sets
+extern int ndet_check_sig();		/* Returns 0 if all OK else -1 and sets
 					   notify_errno to NOTIFY_BAD_SIGNAL
 					   (int sig) */
-extern	ndet_check_mode();		/* Returns 0 if all OK else -1 and sets
+extern int ndet_check_mode();		/* Returns 0 if all OK else -1 and sets
 					   notify_errno to NOTIFY_INVAL.  Sets
 					   type_ptr if not null.
 					   (Notify_signal_mode mode,
 					    NTFY_TYPE *type_ptr) */
 
-extern	ndet_check_which();		/* Turn itimer which into type.
+extern int ndet_check_which();		/* Turn itimer which into type.
 					   Returns 0 if all OK else -1 and sets
 					   notify_errno to NOTIFY_INVAL.  Sets
 					   type_ptr if not null.
 					   (int which, NTFY_TYPE *type_ptr) */
+extern int ndet_check_when(Notify_event_type, NTFY_TYPE *);
+extern int ndet_check_status(Destroy_status);
+extern int ndet_check_tv(struct timeval *);
 #define       ndet_tv_equal(_a, _b)   \
       (_a.tv_sec == _b.tv_sec && _a.tv_usec == _b.tv_usec)
 #define	ndet_tv_polling(tv) ndet_tv_equal((tv), NOTIFY_POLLING_ITIMER.it_value)

@@ -19,15 +19,13 @@
 #define FRAME_KEY       101
 #define PANEL_KEY       102
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame       	frame;
     Panel       	panel;
     Xv_Window		window;
     Panel_item  	create_text, item;
-    Notify_value	my_event_proc();
+    Notify_value my_event_proc(Panel, Event *, Notify_arg, Notify_event_type);
     int         	create_item();
     char		buf[64];
 
@@ -102,6 +100,7 @@ char *argv[];
         NULL);
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }
 
 /*
@@ -113,12 +112,7 @@ char *argv[];
  * When the user clicks and _drags_ the MENU button on a panel item, 
  * the item is moved to where the mouse moves to.
  */
-Notify_value
-my_event_proc(panel, event, arg, type)
-Panel 			 panel;
-Event			*event;
-Notify_arg		 arg;
-Notify_event_type	 type;
+Notify_value my_event_proc(Panel panel, Event *event, Notify_arg arg, Notify_event_type type)
 {
     static Panel_item   item;
     static int  x_offset, y_offset;
@@ -149,7 +143,7 @@ Notify_event_type	 type;
             /* don't let panel items overlap */
             item_rect = (Rect *)xv_get(pi, XV_RECT);
             if (rect_intersectsrect(item_rect, &r))
-                return;
+                return NOTIFY_DONE;
         PANEL_END_EACH
         /* no overlap -- move panel item. */
         xv_set(item,
@@ -162,9 +156,8 @@ Notify_event_type	 type;
      * so allow the event to be passed on to the notifier
      * for normal event handling.
      */
-    if (event_action(event) != ACTION_MENU) {  
-	notify_next_event_func(panel, (Notify_event) event, arg, type);
-	return;
+    if (event_action(event) != ACTION_MENU) {
+        return notify_next_event_func(panel, (Notify_event) event, arg, type);
     }
 
     /*
@@ -172,7 +165,7 @@ Notify_event_type	 type;
      */
     if (event_is_down(event)) {
         /* Right (MENU) button down on an item -- determine panel item */
-	if ( (xv_get((panel), PANEL_FIRST_ITEM) ) == NULL ) {
+	if (xv_get(panel, PANEL_FIRST_ITEM) == XV_NULL) {
 	        sprintf(buf, "No panel items are currently in the panel.");
 		xv_set(frame, FRAME_RIGHT_FOOTER, buf, NULL);
 	}
@@ -213,9 +206,10 @@ Notify_event_type	 type;
         /* set "item" to null so that new drag
          * events don't attempt to move old item.
          */
-        item = NULL;
+        item = XV_NULL;
     }
     xv_set(frame, FRAME_LEFT_FOOTER, buf, NULL);
+    return NOTIFY_DONE;
 }
 
 /*

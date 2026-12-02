@@ -32,9 +32,8 @@ struct itimerval  timer;
 int max_images = 9;
 int cnt = 0;
 
-main(argc, argv)
-int     argc;
-char    *argv[];
+int
+main(int argc, char *argv[])
 {
     Panel       panel;
     XGCValues   gcvalues;
@@ -56,7 +55,7 @@ char    *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    cms = xv_create(NULL, CMS,
+    cms = xv_create((Xv_opaque)NULL, CMS,
         /* CMS_TYPE,                XV_DYNAMIC_CMS, */
         CMS_SIZE,               8,
         CMS_COLOR_COUNT,        7,
@@ -105,6 +104,7 @@ char    *argv[];
         GCBackground | GCFont | GCGraphicsExposures, &gcvalues);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 Notify_value

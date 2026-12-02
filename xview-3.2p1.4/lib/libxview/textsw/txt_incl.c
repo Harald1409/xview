@@ -49,6 +49,11 @@ typedef enum {
 Pkg_private Panel_item include_panel_items[];
 Pkg_private Textsw_view_handle text_view_frm_p_itm();
 Pkg_private Xv_Window frame_from_panel_item();
+Pkg_private int textsw_expand_filename();
+Pkg_private int textsw_change_directory();
+Pkg_private Textsw_status textsw_file_stuff_from_str();
+Pkg_private int textsw_get_selection();
+
 
 
 static int
@@ -269,7 +274,7 @@ create_include_items(panel, view)
     char            current_dir_include_string[MAX_STR_LENGTH];
     int             dummy;
 
-    include_string[0] = NULL;
+    include_string[0] = '\0';
     (void) textsw_get_selection(view, &dummy, &dummy, include_string,
 				MAX_STR_LENGTH);
 #if defined(SVR4) || defined(__linux__)

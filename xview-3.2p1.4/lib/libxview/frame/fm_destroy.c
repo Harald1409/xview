@@ -20,6 +20,11 @@ static void     frame_free();
 
 static int	frame_notice_key;
 
+/* Declarations for functions implemented in other XView modules. */
+Xv_private void win_remove(Xv_object window);
+Pkg_private int window_set_parent_dying();
+Pkg_private int window_unset_parent_dying();
+
 /*
  * Destroy the frame struct, its subwindows, and its subframes. If any
  * subwindow or subframe vetoes the destroy, return NOTIFY_IGNORED. If
@@ -83,7 +88,7 @@ frame_destroy(frame_public, status)
 		? XV_OK : XV_ERROR);
     }
     if (status == DESTROY_CLEANUP) {	/* waste of time if ...PROCESS_DEATH */
-	if (frame->footer != NULL)
+	if (frame->footer != 0)
 	  xv_destroy(frame->footer);
 #ifdef OW_I18N
 	_xv_free_ps_string_attr_dup(&frame->left_footer);
@@ -102,10 +107,10 @@ frame_destroy(frame_public, status)
         if (frame->default_icon)  {
 	    xv_destroy(frame->default_icon);
 
-	    frame->default_icon = NULL;
+	    frame->default_icon = 0;
 	}
 
-	if (frame->focus_window != NULL)  {
+	if (frame->focus_window != 0)  {
 	    Server_image	image;
 	    GC			gc;
 	    

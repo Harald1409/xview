@@ -27,6 +27,8 @@
 #include "mem.h"
 #include "error.h"
 
+extern Bool VUninstallInfo(Window);
+
 
 st_table	*wiHashTable;
 st_table	*vHashTable;

@@ -24,6 +24,7 @@
 #include <X11/Xlib.h>
 #include <signal.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "cmdstream.h"
 #include "error.h"

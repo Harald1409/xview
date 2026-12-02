@@ -8,6 +8,7 @@
  * have been read, notify_start() returns and the program exits.
  */
 #include <stdio.h>
+#include <unistd.h>
 #ifdef SVR4
 #include <sys/stat.h>
 #else
@@ -15,8 +16,9 @@
 #endif /* SVR4 */
 #include <xview/notify.h>
 
-main(argc, argv)
-char *argv[];
+int input_available(int fd);
+
+int main(int argc, char *argv[])
 {
     Notify_value   read_it();
     Notify_client  client = (Notify_client)10101; /* arbitrary */
@@ -32,6 +34,7 @@ char *argv[];
 
     /* loops continuously */
     notify_start();
+    return 0;
 }
 
 /*
@@ -57,8 +60,7 @@ int fd;
     return NOTIFY_DONE;
 }
 
-int input_available(fd)
-int fd;
+int input_available(int fd)
 {
  
    int bytes = -1;

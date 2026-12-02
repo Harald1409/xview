@@ -27,9 +27,8 @@ Pixmap        xlogo;        /* the xlogo */
  * indices and are used to set the gc's foreground for XCopyPlane
  * calls.
  */
-main(argc,argv)
-int     argc;
-char    *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame         frame;
     XGCValues     gc_val;
@@ -45,7 +44,7 @@ char    *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    cms = (Cms) xv_create(NULL, CMS,
+    cms = (Cms) xv_create((Xv_opaque)NULL, CMS,
         CMS_SIZE, 4,
         CMS_COLORS, colors,
         NULL);

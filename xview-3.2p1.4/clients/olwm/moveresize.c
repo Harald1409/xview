@@ -32,6 +32,12 @@
 /* REMIND - find out how to get rid of this */
 extern int Resize_width, Resize_height;
 
+/* External event-binding and frame-sizing operations. */
+extern SemanticAction ResolveMouseBinding(Display *, XEvent *, unsigned long);
+extern SemanticAction FindKeyboardAction(Display *, XEvent *);
+extern void KeyBeep();
+extern void FrameMinSize(WinPaneFrame *, int *, int *);
+
 
 typedef enum {
     Unconstrained,		/* resizing not constrained */

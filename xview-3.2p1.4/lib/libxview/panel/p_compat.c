@@ -69,7 +69,7 @@ va_dcl
 }
 
 
-Sv1_public
+Sv1_public int
 #ifdef ANSI_FUNC_PROTO
 panel_set(Panel client_object, ...)
 #else
@@ -102,18 +102,20 @@ va_dcl
     return 1;
 }
 
-Sv1_public
+Sv1_public int
 panel_destroy_item(client_item)
     Panel_item      client_item;
 {
     xv_destroy(client_item);
+    return XV_OK;
 }
 
 
-Sv1_public
+Sv1_public int
 panel_free(client_object)
     Panel           client_object;
 {
     /* Must be immediate destroy for SunView 1.X compatibility. */
     xv_destroy_immediate(client_object);
+    return XV_OK;
 }

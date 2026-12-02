@@ -14,18 +14,22 @@ static char     sccsid[] = "@(#)ndet_auto.c 20.21 93/06/28 Copyr 1985 Sun Micro"
  * Ndet_loop.c - Notification loop.
  */
 #include <sys/types.h>
+#include <sys/wait.h>
 #include <xview_private/i18n_impl.h>
 #include <xview_private/portable.h>
 #include <xview_private/ntfy.h>
 #include <xview_private/ndet.h>
 #include <xview_private/ndis.h>	/* For ndis_enqueue */
 #include <errno.h>
+#include <sys/select.h>
 #include <signal.h>
+
+extern int notify_select(int, fd_set *, fd_set *, fd_set *,
+                         struct timeval *);
 #ifdef SVR4 
 #include <stdlib.h> 
 #endif /* SVR4 */
 
-extern          errno;
 
 pkg_private_data sigset_t ndet_sigs_auto;
 pkg_private_data Notify_client ndet_auto_nclient =

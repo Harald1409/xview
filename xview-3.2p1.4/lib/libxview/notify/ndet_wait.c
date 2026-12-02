@@ -17,8 +17,8 @@ static char     sccsid[] = "@(#)ndet_wait.c 20.12 93/06/28 Copyr 1985 Sun Micro"
 #include <xview_private/ntfy.h>
 #include <xview_private/ndet.h>
 #include <errno.h>
+#include <signal.h>
 
-extern          errno;
 
 pkg_private int
 ndet_check_pid(pid)

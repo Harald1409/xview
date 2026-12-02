@@ -1,12 +1,10 @@
 #include <xview/xview.h>
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame frame, subframe;
 
-    frame = xv_create(NULL, FRAME,
+    frame = xv_create((Xv_opaque)NULL, FRAME,
         FRAME_ARGC_PTR_ARGV,    &argc, argv,
         XV_WIDTH,                       100,
         XV_HEIGHT,              100,

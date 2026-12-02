@@ -11,11 +11,26 @@ static char     sccsid[] = "@(#)fs.c 20.45 93/06/28";
  */
 
 #include <xview_private/i18n_impl.h>
+#include <xview/defaults.h>
+
 #include <xview_private/fs_impl.h>
 #include <xview/notify.h>
 #include <xview/screen.h>
 #include <xview/window.h>
 #include <X11/Xlib.h>
+
+void win_getinputmask(Xv_object window, Inputmask *im,
+                      Xv_opaque *nextwindownumber);
+Xv_private int xv_win_grab(
+    Xv_object window, Inputmask *im, Xv_object cursor_window,
+    Xv_object cursor, int grab_pointer, int grab_kbd, int grab_server,
+    int grab_pointer_pointer_async, int grab_pointer_keyboard_async,
+    int grab_kbd_pointer_async, int grab_kbd_keyboard_async,
+    int owner_events, int *status);
+Xv_private int xv_win_ungrab(
+    Xv_object window, int ungrab_pointer, int ungrab_kbd, int ungrab_server);
+Xv_private int xv_set_embedding_data(Xv_opaque object, Xv_opaque std_object);
+Xv_private void server_set_fullscreen(Xv_Server server_public, int in_fullscreen);
 
 Xv_private char *fullscreen_translate_report_code();
 Pkg_private void fullscreen_update_globals();
@@ -156,7 +171,7 @@ fullscreen_init_internal(owner, fullscreen_public, avlist, offset_ptr)
     }
     /* check if we are already in fullscreen mode on this window */
     if (xv_get(fullscreen->input_window, WIN_IS_IN_FULLSCREEN_MODE)) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING, 
 		 XV_MSG("Already in fullscreen mode!"),
 		 ERROR_PKG, FULLSCREEN,

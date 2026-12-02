@@ -31,9 +31,10 @@
 unsigned long 		*index_table;
 unsigned long		cms_size;
 
-main(argc, argv)
-int argc;
-char **argv;
+static void initialize_colors(Xv_Singlecolor *colors);
+
+int
+main(int argc, char **argv)
 {
     Frame  		frame;
     Canvas		canvas;
@@ -206,8 +207,8 @@ canvas_repaint_proc(canvas, pw, display, xid, xrects)
 }
 
 
-initialize_colors(colors)
-    Xv_Singlecolor	*colors;
+static void
+initialize_colors(Xv_Singlecolor *colors)
 {
     colors[GRAY].red = 220;   
     colors[GRAY].green = 220;   

@@ -11,14 +11,13 @@ Notify_value
 sigint_handler(client, sig, when)
 Notify_client client;
 int sig;
+Notify_signal_mode when;
 {
     printf("Received signal %d\n", sig);
     return NOTIFY_DONE;
 }
 
-main (argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Panel panel;
     char  buf[BUFSIZ];
@@ -26,7 +25,7 @@ char *argv[];
 
     xv_init (XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create (NULL, FRAME,
+    frame = (Frame)xv_create ((Xv_opaque)NULL, FRAME,
         FRAME_LABEL,    argv[0],
         XV_WIDTH,       200,
         XV_HEIGHT,      100,
@@ -42,6 +41,7 @@ char *argv[];
     notify_set_signal_func(frame, sigint_handler, SIGINT, NOTIFY_ASYNC);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 int

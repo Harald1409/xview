@@ -34,6 +34,8 @@ extern struct pr_size xv_pf_textwidth_wc();
 extern struct pr_size xv_pf_textwidth();
 #endif /* OW_I18N */
 
+Xv_private void screen_adjust_gc_color();
+
 /* XView functions */
 Pkg_private int gauge_init();
 Pkg_private Xv_opaque gauge_set_avlist();

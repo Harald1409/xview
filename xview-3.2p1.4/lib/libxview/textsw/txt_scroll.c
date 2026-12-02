@@ -17,6 +17,13 @@ static char     sccsid[] = "@(#)txt_scroll.c 20.41 93/06/28";
 #include <xview_private/primal.h>
 #include <xview_private/txt_impl.h>
 #include <xview_private/draw_impl.h>
+/* Declarations for helpers used by scrollbar handling. */
+Pkg_private void ev_view_range();
+Pkg_private void ev_paint_view();
+Pkg_private int ev_line_for_y();
+Xv_public void textsw_normalize_view();
+Pkg_private void textsw_move_caret();
+
 
 #define TEXTSW_FOR_SB(_sb) ((Textsw)xv_get(_sb, SCROLLBAR_NOTIFY_CLIENT))
 

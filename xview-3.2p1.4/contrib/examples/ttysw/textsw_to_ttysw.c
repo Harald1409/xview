@@ -7,13 +7,12 @@
 #include <xview/xview.h>
 #include <xview/textsw.h>
 #include <xview/tty.h>
+#include <xview/ttysw.h>
 
 Textsw  textsw;
 Tty     ttysw;
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -49,6 +48,7 @@ char    *argv[];
 
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

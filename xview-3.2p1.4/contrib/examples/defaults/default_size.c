@@ -19,8 +19,8 @@ Defaults_pairs size_pairs[] = {
     NULL,               WIN_SCALE_MEDIUM,
 };
 
-main(argc, argv)
-char *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame       frame;
     Xv_Font     font;
@@ -28,7 +28,7 @@ char *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME, NULL);
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, NULL);
 
     scale = defaults_get_enum("font.scale", "Font.Scale", size_pairs);
     /* get the default font for the frame, scaled to resource */
@@ -44,4 +44,5 @@ char *argv[];
 
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }

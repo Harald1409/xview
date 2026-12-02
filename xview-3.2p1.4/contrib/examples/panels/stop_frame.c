@@ -10,8 +10,7 @@ static unsigned short stop_bits[] = {
     0x3E00, 0x0800, 0x0800, 0x0800, 0x0800, 0x0800, 0x7F00, 0x0000
 };
 
-main(argc, argv)
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame frame;
     Panel panel;
@@ -19,12 +18,12 @@ char *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME,
         FRAME_SHOW_HEADER,  FALSE,
         NULL);
     panel = (Panel)xv_create(frame, PANEL, NULL);
 
-    stopsign = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    stopsign = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,           16,
         XV_HEIGHT,          16,
         SERVER_IMAGE_DEPTH, 1,
@@ -50,4 +49,5 @@ char *argv[];
     window_fit(panel);
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }

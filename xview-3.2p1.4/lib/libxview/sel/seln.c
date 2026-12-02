@@ -12,6 +12,7 @@ static char     sccsid[] = "@(#)seln.c 20.19 93/06/28";
 
 #include <sys/types.h>
 #include <sys/file.h>
+#include <sys/stat.h>
 #include <stdio.h>
 #include <errno.h>
 #ifndef XVIEW_USE_INSECURE_TMPFILES
@@ -22,6 +23,10 @@ static char     sccsid[] = "@(#)seln.c 20.19 93/06/28";
 #include <xview/xview_xvin.h>
 #include <xview/selection.h>
 
+extern int win_lockdata(Xv_object);
+extern int win_unlockdata(Xv_object);
+extern char *xv_getlogindir();
+
 struct selection selnull;
 
 #define	SEL_FILEMODE	0X0777
@@ -29,6 +34,7 @@ struct selection selnull;
 char           *selection_filename();
 
 /* ARGSUSED */
+void
 selection_set(sel, sel_write, sel_clear, window)
     struct selection *sel;
     int             (*sel_write) (), (*sel_clear) ();
@@ -65,6 +71,7 @@ Open:
     (void) win_unlockdata(window);
 }
 
+void
 selection_get(sel_read, window)
     int             (*sel_read) ();
     Xv_object       window;
@@ -73,7 +80,6 @@ selection_get(sel_read, window)
     FILE           *file;
     int             c;
     int             n;
-    extern          errno;
 
     *sel = selnull;
     (void) win_lockdata(window);
@@ -112,6 +118,7 @@ Cleanup:
     (void) win_unlockdata(window);
 }
 
+void
 selection_clear(window)
     Xv_object       window;
 {

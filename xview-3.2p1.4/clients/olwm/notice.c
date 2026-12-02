@@ -31,6 +31,7 @@
 
 extern int		PointInRect();
 extern SemanticAction 	FindKeyboardAction();
+extern void KeyBeep();
 
 /* difference between inside beveled box and outside beveled box */
 #define BORDER_WIDTH		5	

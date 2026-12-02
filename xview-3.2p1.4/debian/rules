@@ -11,6 +11,8 @@ else
   export EXTRA_CFLAGS =
 endif
 
+export IMAKE_EXTRA_INCLUDES = -I/usr/include/tirpc
+
 
 define clean
 	-rm -f build-clean build-other build-stamp install-stamp
@@ -64,7 +66,7 @@ install-other: build-stamp
 	DESTDIR="`pwd`/$(instdir)" bash Build-LinuxXView.bash instclients
 	DESTDIR="`pwd`/$(instdir)" bash Build-LinuxXView.bash instcontrib
 	DESTDIR="`pwd`/$(instdir)" bash Build-LinuxXView.bash instolvwm
-	mv $(instdir)$(OPENWINHOME)/share/openwin/help/clock.info.keep $(instdir)$(OPENWINHOME)/share/openwin/help/clock.info
+	mv -f $(instdir)$(OPENWINHOME)/share/openwin/help/clock.info.keep $(instdir)$(OPENWINHOME)/share/openwin/help/clock.info
 	sh debian/fixinfo $(instdir)$(OPENWINHOME)/share/openwin/help/*.info
 
 # Shuffle files around from single install hierarchy into package subdirectories
@@ -164,6 +166,7 @@ binary-other: install
 	dh_installdocs
 	dh_installchangelogs
 	dh_installmenu
+	find debian/xview-examples/usr/lib/xview/examples -type f -perm /111 -exec chmod u+w {} +
 	dh_strip
 	dh_link
 # Don't compress source code/Makefiles in the examples directory, because having a

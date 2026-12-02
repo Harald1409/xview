@@ -15,6 +15,7 @@ NTFY_CNDTBL *ntfy_cndtbl[NTFY_LAST_CND];
  * has an interest in.
  */
 
+void
 ntfy_add_to_table(client, condition, type)
     NTFY_CLIENT    *client;
     NTFY_CONDITION *condition;
@@ -70,6 +71,7 @@ ntfy_add_to_table(client, condition, type)
  * table.
  */
 
+void
 ntfy_remove_from_table(client, condition)
     NTFY_CLIENT    *client;
     NTFY_CONDITION *condition;
@@ -174,7 +176,7 @@ ntfy_new_enum_conditions(cnd_list, enum_func, context)
 /* Variables used in paranoid enumerator */
 static NTFY_CONDITION *ntfy_enum_condition;
 static NTFY_CONDITION *ntfy_enum_condition_next;
-static          ntfy_paranoid_count;
+static int      ntfy_paranoid_count;
 
 pkg_private     NTFY_ENUM
 ntfy_new_paranoid_enum_conditions(cnd_list, enum_func, context)

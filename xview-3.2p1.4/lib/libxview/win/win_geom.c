@@ -21,6 +21,10 @@ static char     sccsid[] = "@(#)win_geom.c 20.35 93/06/28";
 #include <xview_private/draw_impl.h>
 #include <xview_private/windowimpl.h>
 
+Xv_private void window_get_cache_rect();
+Xv_private void window_get_outer_rect();
+Xv_private int win_translate_xy_internal();
+
 /*
  * Geometry operations.
  */

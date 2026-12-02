@@ -11,11 +11,14 @@ static char     sccsid[] = "@(#)cnvs_set.c 20.48 93/06/28";
  */
 
 #include <xview_private/cnvs_impl.h>
+#include <xview_private/attr_impl.h>
 #include <xview/scrollbar.h>
 #include <xview_private/draw_impl.h>
 #include <X11/Xlib.h>
 
 extern void     window_set_bit_gravity();
+extern int      win_set_kbd_focus(Xv_object window, XID xid);
+Pkg_private void window_set_cms(Xv_Window window, Cms cms, int cms_bg, int cms_fg);
 
 static void     canvas_set_bit_gravity();
 static void     canvas_append_paint_attrs();
@@ -31,7 +34,7 @@ canvas_set_avlist(canvas_public, avlist)
     int             width = 0;
     int             height = 0;
     int             vsb_set = 0, hsb_set = 0;
-    Scrollbar       vsb = NULL, hsb = NULL;
+    Scrollbar       vsb = 0, hsb = 0;
     short           new_paint_size = FALSE;
     short           recheck_paint_size = FALSE;
     int             ok = TRUE;

@@ -19,9 +19,7 @@ unsigned short image_bits[] =  {
     0x00C0,0x0200, 0x003F,0xFC00
 };
 
-main(argc, argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame               frame;
     Server_image        image;
@@ -30,13 +28,13 @@ char    *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    image = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    image = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,               32,
         XV_HEIGHT,              30,
         SERVER_IMAGE_BITS,      image_bits,
         NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME, NULL);
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, NULL);
     panel = (Panel)xv_create(frame, PANEL, NULL);
     (void) xv_create(panel, PANEL_MESSAGE,
         PANEL_LABEL_IMAGE,      image,
@@ -46,4 +44,5 @@ char    *argv[];
     window_fit(panel);
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }

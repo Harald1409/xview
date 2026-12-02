@@ -22,6 +22,7 @@ static char     sccsid[] = "@(#)pf_text.c 20.34 93/06/28 SMI";
 #include <xview_private/font_impl.h>
 #endif /* OW_I18N */
 #include <xview/font.h>
+#include <xview/svrimage.h>
 #include <xview_private/portable.h>
 #include <xview/xview_xvin.h>
 #include <X11/Xlib.h>
@@ -30,6 +31,8 @@ struct pr_size  xv_pf_textbatch();
 
 extern Display *xv_default_display;
 extern struct pixrectops mem_ops;
+Xv_public int xv_read_internal(Pixrect *pr, int x, int y, int width,
+    int height, int op, Display *display, Drawable d, int sx, int sy);
 
 #define	SAFER_NOTMPR(pr)	((pr)->pr_ops != &mem_ops)
 

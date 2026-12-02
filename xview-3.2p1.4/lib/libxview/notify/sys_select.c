@@ -32,7 +32,6 @@ static char     sccsid[] = "@(#)sys_select.c 20.17 93/06/28 Copyr 1985 Sun Micro
 #include <errno.h>		/* For debugging */
 #include <stdio.h>		/* For debugging */
 
-extern          errno;
 
 #ifndef NULL
 #define NULL	0

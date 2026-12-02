@@ -8,17 +8,16 @@
 Frame frame;     /* top level application base-frame */
 Frame subframe;  /* subframe (FRAME_CMD) is a child of frame */
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Panel panel;
-    int show_cmd_frame(), pushed();
+    int show_cmd_frame(Panel_item item, Event *event);
+    int pushed(Panel_item item, Event *event);
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
     /* Create base frame */
-    frame = (Frame)xv_create(NULL, FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME,
         FRAME_LABEL, argv[0],
         NULL);
 
@@ -42,20 +41,18 @@ char *argv[];
         NULL);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 /* Called when base frame's button is pushed -- show/raise subframe */
-show_cmd_frame(item, event)
-Frame item;
-Event *event;
+int show_cmd_frame(Panel_item item, Event *event)
 {
     xv_set(subframe, XV_SHOW, TRUE, NULL);
+    return XV_OK;
 }
 
 /* Called when command frame's button is pushed */
-pushed(item,event)
-Panel_item  item;
-Event  *event;
+int pushed(Panel_item item, Event *event)
 {
     printf("Hello world.\n");
 
@@ -63,4 +60,5 @@ Event  *event;
 /*    if ((int)xv_get(subframe, FRAME_CMD_PUSHPIN_IN) == FALSE) */
     if ((int)xv_get(subframe, FRAME_CMD_PIN_STATE) == FRAME_CMD_PIN_OUT)
         xv_set(subframe, XV_SHOW, FALSE, NULL);
+    return XV_OK;
 }

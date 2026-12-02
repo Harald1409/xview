@@ -18,6 +18,13 @@ static char     sccsid[] = "@(#)wmgr_state.c 20.23 93/06/28";
 #include <xview/wmgr.h>
 #include <xview/win_struct.h>
 
+/* Window tree operations defined in win_treeop.c. */
+Xv_public XID win_getlink();
+Xv_public void win_setlink();
+void win_insert();
+void win_remove();
+
+
 Xv_public void
 wmgr_changelevel(window, parent, top)
     register Xv_object window;

@@ -3,6 +3,7 @@
 /* This is a general purpose hash table package written by Peter Moore @ UCB. */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include "st.h"
 #include "mem.h"
 
@@ -34,7 +35,7 @@
 	(table->hash == ST_NUMHASH) ? ((int) (key) % table->num_bins) :\
 	(*table->hash)((key), table->num_bins))
 
-static rehash(st_table *table);
+static void rehash(st_table *table);
 
 st_table *st_init_table_with_params(compare, hash, size, density, grow_factor,
 				    reorder_flag)
@@ -70,6 +71,7 @@ int (*hash)();
 				     ST_DEFAULT_REORDER_FLAG);
 }
 			    
+void
 st_free_table(table)
 st_table *table;
 {
@@ -108,6 +110,7 @@ if (PTR_NOT_EQUAL(table, ptr, key)) {\
     }\
 }
 	
+int
 st_lookup(table, key, value)
 st_table *table;
 register char *key;
@@ -144,6 +147,7 @@ char **value;
     table->num_entries++;\
 }
 
+int
 st_insert(table, key, value)
 register st_table *table;
 register char *key;
@@ -166,6 +170,7 @@ char *value;
     }
 }
 
+void
 st_add_direct(table, key, value)
 st_table *table;
 char *key;
@@ -178,6 +183,7 @@ char *value;
     ADD_DIRECT(table, key, value, hash_val, new);
 }
 
+int
 st_find_or_add(table, key, slot)
 st_table *table;
 char *key;
@@ -200,7 +206,8 @@ char ***slot;
     }
 }
 
-static rehash(table)
+static void
+rehash(table)
 register st_table *table;
 {
     register st_table_entry *ptr, *next, **old_bins = table->bins;
@@ -271,6 +278,7 @@ st_table *old_table;
     return new_table;
 }
 
+int
 st_delete(table, key, value)
 register st_table *table;
 register char **key;
@@ -312,6 +320,7 @@ char **value;
     return 0;
 }
 
+void
 st_foreach(table, func, arg)
 st_table *table;
 enum st_retval (*func)();
@@ -346,6 +355,7 @@ char *arg;
     }
 }
 
+int
 st_strhash(string, modulus)
 register char *string;
 int modulus;

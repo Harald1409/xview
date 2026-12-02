@@ -1647,6 +1647,10 @@ updWindowCacheSize(dpy, item, cur, new)
  * Tell a client to remove any grabs it may have set up according to the focus 
  * mode.  If this client is the focus, tell it to draw in its unfocused state.
  */
+extern void FrameSetupGrabs(Client *, Window, Bool);
+extern void WinCallDraw(WinGeneric *);
+extern void ReInitAllMenus(Display *);
+
 static void *
 unconfigureFocus(cli)
     Client *cli;

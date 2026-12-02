@@ -3,8 +3,7 @@
 #include <xview/cms.h>
 #include "bitmap.h"
 
-main(argc, argv)
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame frame;
     Cms cms;
@@ -15,8 +14,8 @@ char *argv[];
     if (argc <= 1)
 	puts("Specify bitmap filename"), exit(1);
 
-    frame = (Frame)xv_create(NULL, FRAME, NULL);
-    cms = xv_create(NULL, CMS,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, NULL);
+    cms = xv_create((Xv_opaque)NULL, CMS,
         CMS_SIZE,       2,
         CMS_NAMED_COLORS, "LightBlue", "maroon", NULL,
         NULL);
@@ -29,4 +28,5 @@ char *argv[];
 
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }

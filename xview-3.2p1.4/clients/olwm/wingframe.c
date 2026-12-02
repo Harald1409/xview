@@ -59,6 +59,11 @@ static	SemanticAction	currentAction = ACTION_NONE;
 ***************************************************************************/
 
 extern void ClientSetCurrent();
+extern void ClientFront(Client *);
+extern void ClientSetWindowState(Client *);
+extern void LockColormap(Display *, Client *, WinGeneric *);
+extern void WinCallConfig(Display *, WinGeneric *, XConfigureRequestEvent *);
+extern SemanticAction ResolveMouseBinding(Display *, XEvent *, unsigned long);
 
 /***************************************************************************
 * static functions
@@ -243,11 +248,11 @@ int x,y,w,h;
                 (WinFunc(pane,pcore.setsizefunc))(pane,
                     w-(WinFunc(win,fcore.widthleft))(win)-(WinFunc(win,fcore.widthright))(win),
                     h-(WinFunc(win,fcore.heighttop))(win)-(WinFunc(win,fcore.heightbottom))(win));
-            WinCallConfig(win->core.client->dpy, pane, NULL);
+            WinCallConfig(win->core.client->dpy, (WinGeneric *)pane, NULL);
 	}
 	else
 	{
-            WinCallConfig(win->core.client->dpy, win, NULL);
+            WinCallConfig(win->core.client->dpy, (WinGeneric *)win, NULL);
 	}
 }
 
@@ -270,7 +275,7 @@ WinGenericFrame *frameInfo;
         Client *cli = frameInfo->core.client;
 
 	if (!AllButtonsUp(event))
-	    return;
+	    return 0;
 
 #define bevent  (event->xbutton)
 
@@ -323,6 +328,7 @@ WinGenericFrame *frameInfo;
 		break;
 
         }
+    return 0;
 }
 
 /*
@@ -337,16 +343,16 @@ WinGenericFrame *frameInfo;
         /* We get this only after a Select press */
         if (hadSelect == False) /* watch for erroneous motions */
         {
-                return;
+                return 0;
         }
 
 	if (!event->xmotion.same_screen)
-		return;
+		return 0;
 
         /* See if we have moved more than the threshold amount. */
         if ((ABS(event->xmotion.x - buttonPressX) < GRV.MoveThreshold) &&
             (ABS(event->xmotion.y - buttonPressY) < GRV.MoveThreshold))
-                return;
+                return 0;
 
 	(WinFunc(frameInfo,fcore.selectDrag))(dpy, event, frameInfo, &lastSelectPress);
 
@@ -355,6 +361,7 @@ WinGenericFrame *frameInfo;
          * using an interposer, so we can clear the hadSelect flag.
          */
         hadSelect = False;
+    return 0;
 }
 
 /*

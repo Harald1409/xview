@@ -25,9 +25,8 @@
 Canvas  canvas;
 void    events(), repaint_proc(), init_split(), join_split();
 
-main(argc, argv)
-int argc;
-char *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame       frame;
     Xv_Window   view;

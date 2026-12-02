@@ -17,6 +17,7 @@ static char     sccsid[] = "@(#)ntfyprotec.c 20.20 93/06/28 Copyr 1985 Sun Micro
  */
 
 #include <xview_private/ntfy.h>
+#include <signal.h>
 #include <xview_private/ndet.h>	/* For ndet_send_delayed_sigs */
 
 Notify_error    notify_errno = (Notify_error) 0;

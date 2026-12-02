@@ -48,7 +48,12 @@ static XIC xv_window_create_ic();
 /* BUG: should be in hdr file */
 extern void		win_xmask_to_im(); /* defined in win_input.c */
 extern unsigned int	win_im_to_xmask(); /* defined in win_input.c */
-Xv_private Xv_font	xv_find_olglyph_font(); /* defined in font.c */
+Xv_private Xv_font	xv_find_olglyph_font();
+Xv_private int win_convert_to_x_rectlist(Rectlist *, XRectangle *, int);
+XID win_findintersect(Xv_object, short, short);
+void win_getmouseposition(Xv_object, short *, short *);
+Xv_private int win_get_retained(Xv_object);
+ /* defined in font.c */
 
 
 /* VARARGS2 */

@@ -15,6 +15,7 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <errno.h>
 #include <sys/time.h>
@@ -42,6 +43,24 @@
 #include "resources.h"
 #include "error.h"
 #include "dsdm.h"
+
+/* Explicit declarations for functions implemented in other modules. */
+extern void Exit();
+extern void UseNoticeBoxSync();
+extern void VirtualSaveDesktops();
+extern void VirtualRestoreDesktops();
+
+extern void ClientOpenCloseToggle();
+extern void ClientFullRestoreSizeToggle();
+extern void ClientMove();
+extern void ClientResize();
+extern void ClientBack();
+extern void ClientRefresh();
+extern void ClientStickUnstickToggle();
+extern void ClientFlashOwner();
+extern void VisitPinnedMenuClients();
+
+#include "virtual.h"
 
 extern	char		*getenv();
 extern	unsigned int	FindModifierMask();

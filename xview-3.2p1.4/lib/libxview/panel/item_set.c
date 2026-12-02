@@ -25,7 +25,8 @@ Xv_private void	    win_set_no_focus();
 Xv_private Graphics_info *xv_init_olgx();
 
 static void item_adjust_label_size();
-static fix_positions(Item_info *ip);
+static void fix_positions(Item_info *ip);
+Pkg_private void panel_fix_label_position();
 
 extern Notify_value panel_base_event_handler();
 
@@ -685,7 +686,7 @@ item_adjust_label_size(item_type, label_type, size, menu_attached, ginfo)
 
 /* fix_positions - of label and value rects */
 
-static
+static void
 fix_positions(ip)
     register Item_info *ip;
 {
@@ -727,7 +728,7 @@ fix_positions(ip)
 }
 
 
-Pkg_private
+Pkg_private void
 panel_fix_label_position(ip)
     register Item_info *ip;
 {
@@ -783,7 +784,7 @@ then the item will be reparented to parent
 
 ****************************************************************/
 
-Xv_private
+Xv_private int
 panel_item_parent(item, parent)
     Panel_item      item;
     Panel           parent;
@@ -792,7 +793,7 @@ panel_item_parent(item, parent)
     register Panel_info *new_panel = NULL;
     register Panel_info *current_panel = ip->panel;
 
-    if (parent != NULL) {
+    if (parent != 0) {
 	new_panel = PANEL_PRIVATE(parent);
     }
     if (current_panel != NULL) {
@@ -818,4 +819,5 @@ panel_item_parent(item, parent)
 	/* don't repaint -- the client is probably doing a set */
 	/* right after this to reposition the item */
     }
+    return XV_OK;
 }

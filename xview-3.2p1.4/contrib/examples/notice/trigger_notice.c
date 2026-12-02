@@ -5,9 +5,7 @@
 #include <xview/panel.h>
 #include <xview/notice.h>
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -35,6 +33,7 @@ char    *argv[];
 
     /* start window event processing */
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

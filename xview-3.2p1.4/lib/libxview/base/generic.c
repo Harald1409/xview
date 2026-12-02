@@ -40,6 +40,8 @@ extern Xv_pkg   xv_generic_pkg;
  * Escape hatch to cope with SunView and/or client bugs in ref. counting.
  */
 Xv_private int generic_set_instance_name();
+Xv_private Xv_opaque db_name_from_qlist();
+Xv_private XrmQuarkList db_qlist_from_name();
 Xv_private XrmQuarkList generic_create_instance_qlist();
 Xv_private_data int xv_free_unreferenced;
 Xv_private int  xv_destroy_status();
@@ -142,15 +144,15 @@ generic_create_instance_qlist(parent, instance_name)
     Xv_object       parent;
     char	    *instance_name;
 {
-    Xv_opaque       	parent_quarks = NULL, quarks;
+    XrmQuarkList parent_quarks = NULL, quarks;
     short		null_parent = FALSE;
 
     if (instance_name == NULL)  {
 	return((XrmQuarkList)NULL);
     }
 
-    if (parent != NULL) 
-        parent_quarks = xv_get(parent, XV_INSTANCE_QLIST); 
+    if (parent != 0) 
+        parent_quarks = (XrmQuarkList)xv_get(parent, XV_INSTANCE_QLIST); 
     else {
 	null_parent = TRUE;
 	parent_quarks = db_qlist_from_name(xv_instance_app_name, NULL);
@@ -165,6 +167,7 @@ generic_create_instance_qlist(parent, instance_name)
 }
 
 Xv_private 
+int
 generic_set_instance_name(parent, object, instance_name)
     Xv_object       parent;
     Xv_object       object;
@@ -174,7 +177,7 @@ generic_set_instance_name(parent, object, instance_name)
 
     quarks = (Xv_opaque)generic_create_instance_qlist(parent, instance_name);
 
-    if (quarks != NULL)    
+    if (quarks != 0)    
         xv_set(object, XV_INSTANCE_QLIST, quarks, NULL);
 }
 
@@ -188,7 +191,7 @@ generic_set_avlist(object, avlist)
     Generic_node   *prev, *existing_node;
     int             ref_count;
     Generic_info	*generic = GEN_PRIVATE(object);
-    register Xv_opaque error_code = NULL;
+    register Xv_opaque error_code = 0;
 
     for (; *avlist; avlist = attr_next(avlist)) {
       /* The following check is done for performance reasons.  The check

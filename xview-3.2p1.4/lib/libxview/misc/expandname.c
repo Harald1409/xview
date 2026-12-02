@@ -50,6 +50,7 @@ struct namelist *xv_mk_0list();
 struct namelist *xv_mk_1list();
 
 struct namelist *makelist();
+static int xv_anyof(char *s1, char *s2);
 
 static char    *Default_Shell = "/bin/sh";
 
@@ -129,7 +130,7 @@ xv_expand_name(name)
     ;
     status &= 0377;
     if (status != 0 && status != SIGPIPE) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING, XV_MSG("\"Echo\" failed"),
 		 0);
 	return (NONAMES);
@@ -143,7 +144,7 @@ xv_expand_name(name)
 	(void) sprintf(dummy, 
 			XV_MSG("Buffer overflow (> %d)  expanding \"%s\""),
 		       NCARGS, name);
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING, dummy,
 		 0);
 	return (NONAMES);
@@ -156,6 +157,7 @@ xv_expand_name(name)
 }
 
 
+static int
 xv_anyof(s1, s2)
     register char  *s1, *s2;
 {
@@ -188,7 +190,7 @@ xv_mk_0list()
     result = (struct namelist *)
 	xv_malloc(sizeof(int) + sizeof(char *));
     if (result == NONAMES) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_LAYER, ERROR_SYSTEM,
 		 ERROR_STRING, XV_MSG("in xv_expand_name"),
 		 0);
@@ -210,7 +212,7 @@ xv_mk_1list(str)
 	xv_malloc((unsigned)
 	       sizeof(int) + 2 * sizeof(char *) + strlen(str) +1);
     if (result == NONAMES) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_LAYER, ERROR_SYSTEM,
 		 ERROR_STRING, XV_MSG("in xv_expand_name"),
 		 0);
@@ -247,7 +249,7 @@ makelist(len, str)
 	xv_malloc((unsigned)
 	       sizeof(int) + (count + 1) *sizeof(char *) + len);
     if (result == NONAMES) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_LAYER, ERROR_SYSTEM,
 		 ERROR_STRING, XV_MSG("in xv_expand_name"),
 		 0);

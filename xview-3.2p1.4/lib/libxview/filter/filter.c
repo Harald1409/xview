@@ -41,7 +41,7 @@ char           *stream_fgets();
 
 static enum CharClass breakProc(char c);
 static struct CharAction digits(char c);
-static any_shell_meta(char  *s);
+static int any_shell_meta(char *s);
 
 
 struct filter_rec **
@@ -67,7 +67,7 @@ xv_parse_filter_table(in, filename)
 
 	    (void) sprintf(dummy,
 			   XV_MSG("while parsing filter file %s"), filename);
-	    xv_error(NULL,
+	    xv_error(0,
 		     ERROR_LAYER, ERROR_SYSTEM,
 		     ERROR_STRING, dummy,
 		     0);
@@ -103,7 +103,7 @@ xv_parse_filter_table(in, filename)
 	    (void) sprintf(dummy,
 			   XV_MSG("filter file %s: missing command-line"), 
 			   filename);
-	    xv_error(NULL,
+	    xv_error(0,
 		     ERROR_STRING, dummy,
 		     0);
 
@@ -155,7 +155,7 @@ error:
 	    (void) sprintf(dummy,
 			   XV_MSG("problem parsing filter file %s"), 
 			   filename);
-	    xv_error(NULL,
+	    xv_error(0,
 		     ERROR_STRING, dummy,
 		     0);
 	}
@@ -172,7 +172,7 @@ errorNoSkip:
 			       XV_MSG("problem near character position %d"),
 			       pos.charpos);
 	    i--;
-	    xv_error(NULL,
+	    xv_error(0,
 		     ERROR_STRING, dummy,
 		     0);
 	}
@@ -185,7 +185,7 @@ errorNoSkip:
 	(void) sprintf(dummy, 
 		XV_MSG("while parsing filter file %s"), 
 		filename);
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_LAYER, ERROR_SYSTEM,
 		 ERROR_STRING, dummy,
 		 0);
@@ -245,7 +245,7 @@ breakProc(c)
 /*
  * Are there any shell meta-characters in string s?
  */
-static
+static int
 any_shell_meta(s)
     register char  *s;
 {

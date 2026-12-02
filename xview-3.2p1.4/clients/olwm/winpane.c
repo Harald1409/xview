@@ -36,6 +36,10 @@ extern Atom AtomColorMapWindows;
 extern Window NoFocusWin;
 extern void ColormapChange();
 extern void FrameGetGravityOffset();
+extern void ClientDistributeProperty(Client *, XPropertyEvent *);
+extern void StateIconic(Client *, Time);
+extern void FrameUpdateShape(Client *, WinPaneFrame *);
+extern void WinRootPos(WinGeneric *, int *, int *);
 
 /***************************************************************************
 * private data
@@ -123,7 +127,7 @@ Display	*dpy;
 XEvent	*event;
 WinPane	*winInfo;
 {
-	ClientDistributeProperty(winInfo->core.client,event);
+	ClientDistributeProperty(winInfo->core.client, &event->xproperty);
 }
 
 /* 
@@ -162,13 +166,14 @@ eventExtension(dpy, event, winInfo)
 	/* it's a ShapeNotify event */
 	se = (XShapeEvent *) event;
 	if (se->kind != ShapeBounding)
-	    return;
+	    return 0;
 	cli = winInfo->core.client;
 	cli->isShaped = se->shaped;
 	
-	FrameUpdateShape(cli, cli->framewin);
+	FrameUpdateShape(cli, (WinPaneFrame *)cli->framewin);
     }
 #endif /* SHAPE */
+    return 0;
 }
 
 
@@ -237,7 +242,7 @@ WinPane *winInfo;
 	ce.serial = 0L;
 	ce.event = winInfo->core.self;
 	ce.window = winInfo->core.self;
-	WinRootPos(winInfo,&ce.x,&ce.y);
+	WinRootPos((WinGeneric *)winInfo, &ce.x, &ce.y);
 	ce.x -= winInfo->pcore.oldBorderWidth;
 	ce.y -= winInfo->pcore.oldBorderWidth;
 	ce.width = winInfo->core.width;
@@ -272,7 +277,7 @@ XConfigureRequestEvent *pxcre;
     if (pxcre == NULL)
 	return win->core.dirtyconfig;
 
-    WinRootPos(winFrame, &oldX, &oldY);
+    WinRootPos((WinGeneric *)winFrame, &oldX, &oldY);
     FrameGetGravityOffset(winFrame, &dx, &dy);
     oldX += dx;
     oldY += dy;

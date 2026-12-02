@@ -1,8 +1,11 @@
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 
-main(argc, argv)
-char *argv[];
+int
+main(int argc, char *argv[])
 {
    Display     *display;
    int         screen;
@@ -94,4 +97,5 @@ char *argv[];
       }
    } while (!done);
    XCloseDisplay(display);
+   return 0;
 }

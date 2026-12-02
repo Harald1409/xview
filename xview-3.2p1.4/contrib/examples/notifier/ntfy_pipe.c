@@ -7,6 +7,8 @@
  * The program does not use any xview code -- just the notifier.
  */
 #include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 #include <errno.h>
 #include <signal.h>
 #include <sys/time.h>
@@ -37,8 +39,7 @@ int pipe_io[2][2]; /* see diagram */
  * parent writes to pipe_io[0][1].  Thus, one process is reading from
  * one end of the pipe while the other is writing at the other end.
  */
-main(argc, argv)
-char *argv[];
+int main(int argc, char *argv[])
 {
     Notify_value        read_it(), write_it(), sigchldcatcher();
     int                 i, pid;
@@ -96,6 +97,7 @@ char *argv[];
     notify_set_wait3_func(client2, sigchldcatcher, pid);
 
     notify_start();
+    return 0;
 }
 
 /*

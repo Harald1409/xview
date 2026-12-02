@@ -32,6 +32,9 @@ static char     sccsid[] = "@(#)ttyansi.c 20.43 93/06/28";
 
 #include <xview/sel_attrs.h>
 
+Pkg_private int textsw_does_index_not_show();
+
+
 char           *textsw_checkpoint_undo();
 Textsw_index    textsw_replace_i18n(), textsw_erase_i18n();
 
@@ -537,8 +540,9 @@ do_backspace(textsw, addr)
 #undef BUFSIZE
 }
 
-static
+static int
 get_end_of_line(textsw)
+
     Textsw          textsw;
 {
     int             pty_index;
@@ -1286,7 +1290,7 @@ ttysw_ansi_escape(ttysw_view_public, c, ac, av)
     register int    av0, i, found = TRUE;
     Textsw          textsw;
     register Termsw_folio termsw = NULL;
-    static          reset_as_termsw;
+    static int      reset_as_termsw;
 
     if (IS_TERMSW_VIEW(ttysw_view_public))
 	termsw = TERMSW_FOLIO_FROM_TERMSW_VIEW(ttysw_view_public);

@@ -46,18 +46,18 @@ Event           *event;
     XEvent *xevent = event_xevent(event);
 
     if (xevent->xany.type == Expose && xevent->xexpose.count == 0) {
-        Display *dpy = (Display *)xv_get(logo_public, XV_DISPLAY);
-        Window window = (Window)xv_get(logo_public, XV_XID);
-        int width = (int)xv_get(logo_public, XV_WIDTH);
-        int height = (int)xv_get(logo_public, XV_HEIGHT);
+        Display *dpy = (Display *)xv_get((Xv_opaque)logo_public, XV_DISPLAY);
+        Window window = (Window)xv_get((Xv_opaque)logo_public, XV_XID);
+        int width = (int)xv_get((Xv_opaque)logo_public, XV_WIDTH);
+        int height = (int)xv_get((Xv_opaque)logo_public, XV_HEIGHT);
         int x = (width - xlogo32_width)/2;
         int y = (height - xlogo32_height)/2;
 
         XCopyPlane(dpy, logo_private->bitmap, window, logo_private->gc,
             0, 0, xlogo32_width, xlogo32_height, x, y, 1L);
     } else if (xevent->xany.type == ConfigureNotify)
-        XClearArea(xv_get(logo_public, XV_DISPLAY),
-            xv_get(logo_public, XV_XID), 0, 0,
+        XClearArea((Display *)xv_get((Xv_opaque)logo_public, XV_DISPLAY),
+            xv_get((Xv_opaque)logo_public, XV_XID), 0, 0,
             xevent->xconfigure.width, xevent->xconfigure.height, True);
 }
 
@@ -84,7 +84,7 @@ Attr_avlist     avlist; /* ignored here */
         return XV_ERROR;
 
     dpy = (Display *)xv_get(owner, XV_DISPLAY);
-    win = (Window)xv_get(logo_public, XV_XID);
+    win = (Window)xv_get((Xv_opaque)logo_public, XV_XID);
 
     /* link the public to the private and vice-versa */
     logo_public->private_data = (Xv_opaque)logo_private;
@@ -93,12 +93,12 @@ Attr_avlist     avlist; /* ignored here */
     /* create the 1-bit deep pixmap of the X logo */
     if ((logo_private->bitmap = XCreatePixmapFromBitmapData(dpy, win,
         xlogo32_bits, xlogo32_width, xlogo32_height,
-        1, 0, 1)) == NULL) {
+        1, 0, 1)) == None) {
         free(logo_private);
         return XV_ERROR;
     }
     /* set up event handlers to get resize and repaint events */
-    xv_set(logo_public,
+    xv_set((Xv_opaque)logo_public,
         WIN_NOTIFY_SAFE_EVENT_PROC,      logo_redraw,
         WIN_NOTIFY_IMMEDIATE_EVENT_PROC, logo_redraw,
         NULL);
@@ -125,17 +125,17 @@ Attr_avlist avlist;
                  * routine because the CMS is not loaded into the
                  * window object until the "set" routines are called.
                  */
-                Cms cms = xv_get(logo_public, WIN_CMS);
+                Cms cms = xv_get((Xv_opaque)logo_public, WIN_CMS);
                 XGCValues gcvalues;
                 Display *dpy =
-                    (Display *)xv_get(logo_public, XV_DISPLAY);
+                    (Display *)xv_get((Xv_opaque)logo_public, XV_DISPLAY);
                 gcvalues.foreground =
                     (unsigned long)xv_get(cms, CMS_FOREGROUND_PIXEL);
                 gcvalues.background =
                     (unsigned long)xv_get(cms, CMS_BACKGROUND_PIXEL);
                 gcvalues.graphics_exposures = False;
                 logo_private->gc = XCreateGC(dpy,
-                    xv_get(logo_public, XV_XID),
+                    xv_get((Xv_opaque)logo_public, XV_XID),
                     GCForeground|GCBackground|GCGraphicsExposures,
                     &gcvalues);
             }
@@ -168,9 +168,9 @@ Destroy_status   status;
     Logo_private *logo_private = LOGO_PRIVATE(logo_public);
 
     if (status == DESTROY_CLEANUP) {
-        XFreePixmap(xv_get(logo_public, XV_DISPLAY),
+        XFreePixmap((Display *)xv_get((Xv_opaque)logo_public, XV_DISPLAY),
             logo_private->bitmap);
-        XFreeGC(xv_get(logo_public, XV_DISPLAY), logo_private->gc);
+        XFreeGC((Display *)xv_get((Xv_opaque)logo_public, XV_DISPLAY), logo_private->gc);
         free(logo_private);
     }
 

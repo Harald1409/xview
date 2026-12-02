@@ -39,6 +39,9 @@ static int      xv_init_called;	/* = FALSE */
 
 Xv_private void xv_init_x_pr();
 Xv_private void xv_connection_error();
+Xv_public int xv_parse_cmdline();
+Xv_private int xv_has_been_initialized();
+Xv_public int xv_add_custom_attrs();
 Xv_private int  xv_handle_xio_errors();
 Xv_private void xv_x_error_handler();
 Xv_private char *xv_base_name();
@@ -51,7 +54,7 @@ Xv_private_data char *xv_app_name;
 char 			*getenv();
 Xv_private_data char 	*xv_instance_app_name = NULL;
 Xv_private_data int	_xv_use_locale;
-Xv_private_data extern	notify_exclude_fd;
+Xv_private_data extern int notify_exclude_fd;
 
 #ifndef XGETTEXT
 /*
@@ -132,7 +135,7 @@ va_dcl
         va_end(valist);
     }
     else
-        attrs_start[0] = NULL;
+        attrs_start[0] = 0;
 
     /*
      * Get argv, argc for preparsing done below
@@ -491,7 +494,7 @@ xv_connection_error(server_name)
         strcpy(error_string, ERROR_MSG);
         strcat(error_string, ":0");
     }
-    xv_error(NULL,
+    xv_error(0,
                  ERROR_SEVERITY, ERROR_NON_RECOVERABLE,
                  ERROR_STRING, error_string,
                  ERROR_PKG, SERVER,

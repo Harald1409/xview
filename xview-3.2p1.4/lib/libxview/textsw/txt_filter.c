@@ -43,6 +43,16 @@ static char     sccsid[] = "@(#)txt_filter.c 20.48 93/06/28";
 #endif
 #include <sys/errno.h>
 #include <sys/ioctl.h>
+
+/* Cross-file declarations used by filter processing. */
+Pkg_private int textsw_func_selection_internal();
+Xv_public void textsw_set_selection();
+Pkg_private void ev_update_chain_display();
+Pkg_private int ev_check_cached_pos_info();
+Pkg_private void ev_scroll_if_old_insert_visible();
+Pkg_private unsigned ev_span();
+Pkg_private int match_in_table();
+
 #include <xview_private/ultrix_cpt.h>
 
 #define FAIL		-1
@@ -161,7 +171,7 @@ textsw_call_filter(view, filter_argv)
     int             filter_input, filter_output, result = 0;
     Es_index        save_length;
     Ev_mark_object  save_lpo_id;
-    Ev_mark_object  save_insert = NULL;
+    Ev_mark_object  save_insert = 0;
     int             pid;
     Textsw_selection_object selection;
     Notify_func     old_sigpipe = (Notify_func) 0;

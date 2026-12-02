@@ -51,7 +51,7 @@ Attr_avlist     avlist;            /* ignored here */
     for (attrs = avlist; *attrs; attrs = attr_next(attrs))
         if (attrs[0] == SERVER_IMAGE_BITMAP_FILE)
             image_private->filename =
-                strcpy(malloc(strlen(attrs[1])+1), attrs[1]);
+                strcpy(malloc(strlen((char *)attrs[1])+1), (char *)attrs[1]);
 
     image_private->next = (Image_private *)NULL;
     image_private->screen = screen;
@@ -183,7 +183,7 @@ Attr_avlist     avlist;            /* ignored here */
                     XV_KEY_DATA, ATTR_PKG_IMAGE);
 
     if (!list)
-        return NULL;
+        return (Xv_opaque)NULL;
 
     /* loop thru each attribute requested and save the value
      * associated with it.  Later, we'll loop thru the existing
@@ -212,7 +212,7 @@ Attr_avlist     avlist;            /* ignored here */
             case SERVER_IMAGE_CMS :
             case SERVER_IMAGE_SAVE_PIXMAP :
             default :
-                return NULL; /* you can't "find" for these attrs */
+                return (Xv_opaque)NULL; /* you can't "find" for these attrs */
         }
     /* Now loop thru each object looking for those whose
      * value that match those specified above.
@@ -240,5 +240,5 @@ Attr_avlist     avlist;            /* ignored here */
         return XV_PUBLIC(list);
     }
     /* nothing found */
-    return NULL;
+    return (Xv_opaque)NULL;
 }

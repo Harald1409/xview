@@ -91,7 +91,7 @@ InternSelection(server, n, xid)
 }
 
 static int sendEventError;
-static (*old_handler)();
+static XErrorHandler old_handler;
 
 static int
 sendEventErrorHandler(dpy, error)

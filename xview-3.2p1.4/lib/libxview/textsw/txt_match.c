@@ -48,6 +48,12 @@ extern Panel_item match_panel_items[];
 
 Pkg_private Textsw_view_handle text_view_frm_p_itm();
 Pkg_private Xv_Window frame_from_panel_item();
+Pkg_private int ev_get_selection();
+Pkg_private int textsw_get_selection_as_string();
+Xv_public Textsw_index textsw_replace();
+Pkg_private int textsw_match_selection_and_normalize();
+Pkg_private int textsw_match_field_and_normalize();
+
 
 #ifdef OW_I18N
 
@@ -84,6 +90,7 @@ static char    *delimiter_pairs[2][8] = {
 static void
 do_insert_or_remove_delimiter(view, value, do_insert)
     Textsw_view_handle view;
+    int             value;
     int             do_insert;
 {
     Textsw_folio    folio = FOLIO_FOR_VIEW(view);
@@ -169,7 +176,7 @@ Selected text is in read only area."),
     buf = sel_str = temp_ptr = NULL;
     if (do_insert) {
 	temp_ptr = buf = MALLOC((unsigned) ((last_plus_one - first) + 5));
-	buf[0] = NULL;
+	buf[0] = '\0';
 	STRCPY(buf, delimiter_pairs[0][value]);
 	temp_ptr = buf + STRLEN(buf);
 
@@ -198,7 +205,7 @@ Selected text is in read only area."),
 		    (STRNCMP(delimiter_pairs[1][value], temp_ptr, del_len2) == 0)) {
 		    STRNCPY(buf, sel_str + del_len1,
 			    (sel_str_len - (del_len1 + del_len2)));
-		    buf[(sel_str_len - (del_len1 + del_len2))] = NULL;
+		    buf[(sel_str_len - (del_len1 + del_len2))] = '\0';
 		} else {
                     text_notice = (Xv_Notice)xv_get(frame, 
                                     XV_KEY_DATA, text_notice_key, 

@@ -13,6 +13,7 @@ static char     sccsid[] = "@(#) olwmslave.c 1.9 93/06/28 Sun Micro";
  * ----------------------------------------------------------------------*/
 
 #include <stdio.h>
+#include <stdlib.h>
 #ifdef SYSV
 #include <string.h>
 #else
@@ -25,7 +26,15 @@ static char     sccsid[] = "@(#) olwmslave.c 1.9 93/06/28 Sun Micro";
 #endif
 
 #include "olwmslave.h"
+
+#ifdef OW_I18N_L3
+#include <libintl.h>
+#endif
 #include "mem.h"
+#include "cmdstream.h"
+
+void RegisterHelpCmd(void);
+void RegisterPropsCmd(void);
 
 /* ----------------------------------------------------------------------
  * 	External globals
@@ -52,6 +61,7 @@ static Notify_value	InputReader();
  * 	main
  * ----------------------------------------------------------------------*/
 /*ARGSUSED*/
+int
 main(argc,argv)
 	int	argc;
 	char	**argv;

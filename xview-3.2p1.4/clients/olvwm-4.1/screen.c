@@ -47,6 +47,37 @@
 #include "iconimage.h"
 #include "iconmask.h"
 
+/* Forward declarations for virtual resource update functions. */
+extern void UpdateScreenVirtualForegroundColor(Display *, ScreenInfo *);
+extern void UpdateScreenVirtualBackgroundColor(Display *, ScreenInfo *);
+extern void UpdateScreenVirtualPixmapColor(Display *, ScreenInfo *);
+extern void UpdateScreenVirtualFontColor(Display *, ScreenInfo *);
+extern void UpdateScreenVirtualGridColor(Display *, ScreenInfo *);
+
+/* Explicit interfaces for helpers in other OLvWM modules. */
+extern Bool MakePixmap(Display *, ScreenInfo *, char *, PixInfo *);
+extern void FreePixmapColors(Display *, int, XColor *, Colormap *);
+
+extern void VirtualUpdateVirtualWindows(Client *);
+extern void VirtualUpdateDrawSticky(Client *);
+extern void VirtualSetGeometry(WinGeneric *, char *);
+extern void ResizeVDM(VirtualDesktop *, char *);
+extern void RescaleVDM(VirtualDesktop *, int);
+extern void MakeVDM(Display *, ScreenInfo *, Client *, VirtualResources *);
+extern void DestroyVDM(Display *, VirtualDesktop *, Colormap *);
+extern void RedrawVDM(VirtualDesktop *);
+extern void SetWName(Display *, VirtualDesktop *);
+
+extern void ReInitUserMenu(Display *, ScreenInfo *, Bool);
+extern void CreateWindowMenuInfo(Display *, ScreenInfo *);
+extern void DestroyWindowMenuInfo(Display *, ScreenInfo *);
+extern void CreateUserMenuInfo(Display *, ScreenInfo *);
+extern void DestroyUserMenuInfo(Display *, ScreenInfo *);
+
+extern void FrameSetupGrabs(Client *, Window, Bool);
+extern void ClientRefresh(Client *);
+extern void ColorFocusInit(Display *, WinRoot *);
+
 /*-------------------------------------------------------------------------
  *      Default Constants
  *-------------------------------------------------------------------------*/
@@ -153,13 +184,13 @@ static XrmQuark virtualGridIQ;
 static XrmQuark virtualPixmapColorCQ;
 static XrmQuark virtualPixmapColorIQ;
 
-static updateScreenWorkspaceColor(Display *dpy, ScreenInfo *scrInfo);
-static updateScreenWindowColor(Display *dpy, ScreenInfo *scrInfo);
-static updateScreenForegroundColor(Display *dpy, ScreenInfo *scrInfo);
-static updateScreenBackgroundColor(Display *dpy, ScreenInfo *scrInfo);
-static updateScreenBorderColor(Display *dpy, ScreenInfo *scrInfo);
-static updateScreenInputFocusColor(Display *dpy, ScreenInfo *scrInfo);
-static updateScreenGlyphFont(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenWorkspaceColor(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenWindowColor(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenForegroundColor(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenBackgroundColor(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenBorderColor(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenInputFocusColor(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenGlyphFont(Display *dpy, ScreenInfo *scrInfo);
 
 /*-------------------------------------------------------------------------
  *	Local Functions
@@ -1554,7 +1585,7 @@ initColors(dpy,scrInfo)
 	setScreenWindowColor(dpy,scrInfo);
 
 	scrInfo->pixInfo.colors = 0;
-	scrInfo->pixInfo.ncolors = NULL;
+	scrInfo->pixInfo.ncolors = 0;
 	setScreenWorkspaceBackground(dpy,scrInfo);
 
 	SetScreenVirtualForegroundColor(dpy,scrInfo);
@@ -1981,7 +2012,7 @@ initOLGX(dpy,scrInfo)
 /*
  * updateScreenWorkspaceColor -- change all GC/Ginfo's that use WorkspaceColor
  */
-static
+static void
 updateScreenWorkspaceColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2003,7 +2034,7 @@ updateScreenWorkspaceColor(dpy,scrInfo)
 /*
  * updateScreenWindowColor -- change all GC/Ginfo's that use WindowColor
  */
-static
+static void
 updateScreenWindowColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2060,7 +2091,7 @@ updateScreenWindowColor(dpy,scrInfo)
 /*
  * updateScreenForegroundColor -- change all GC/Ginfo's that use Foreground
  */
-static
+static void
 updateScreenForegroundColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2093,7 +2124,7 @@ updateScreenForegroundColor(dpy,scrInfo)
 /*
  * updateScreenBackgroundColor -- change all GC/Ginfo's that use Background
  */
-static
+static void
 updateScreenBackgroundColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2108,7 +2139,7 @@ updateScreenBackgroundColor(dpy,scrInfo)
 /*
  * updateScreenBorderColor -- change all GC/Ginfo's that use Border
  */
-static
+static void
 updateScreenBorderColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2127,6 +2158,7 @@ updateScreenBorderColor(dpy,scrInfo)
 /*
  * UpdateScreenVirtualForegroundColor -- change all GC/Ginfo's that use vfg
  */
+void
 UpdateScreenVirtualForegroundColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2145,6 +2177,7 @@ UpdateScreenVirtualForegroundColor(dpy,scrInfo)
 /*
  * UpdateScreenVirtualBackgroundColor -- change all GC/Ginfo's that use vfg
  */
+void
 UpdateScreenVirtualBackgroundColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2161,6 +2194,7 @@ UpdateScreenVirtualBackgroundColor(dpy,scrInfo)
 /*
  * UpdateScreenVirtualFontColor -- change all GC/Ginfo's that use vfg
  */
+void
 UpdateScreenVirtualFontColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2180,6 +2214,7 @@ UpdateScreenVirtualFontColor(dpy,scrInfo)
  * UpdateScreenVirtualGridColor -- change all GC/Ginfo's that use vfg
  */
 /* ARGSUSED */
+void
 UpdateScreenVirtualGridColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2193,7 +2228,7 @@ UpdateScreenVirtualGridColor(dpy,scrInfo)
  * updateScreenInputFocusColor -- change all GC/Ginfo's that use vfg
  */
 /* ARGSUSED */
-static
+static void
 updateScreenInputFocusColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2211,6 +2246,7 @@ updateScreenInputFocusColor(dpy,scrInfo)
 }
 
 /* ARGSUSED */
+void
 UpdateScreenVirtualDesktop(dpy,scrInfo)
     Display		*dpy;
     ScreenInfo		*scrInfo;
@@ -2225,6 +2261,7 @@ char	*size;
 }
 
 /* ARGSUSED */
+void
 UpdateScreenVirtualIconGeometry(dpy,scrInfo)
     Display		*dpy;
     ScreenInfo		*scrInfo;
@@ -2238,10 +2275,11 @@ char	*geometry;
     if (scrInfo->vdm->resources->iconGeometry)
 	free(scrInfo->vdm->resources->iconGeometry);
     scrInfo->vdm->resources->iconGeometry = strdup(geometry);
-    VirtualSetGeometry(scrInfo->vdm->client->iconwin, geometry);
+    VirtualSetGeometry((WinGeneric *)scrInfo->vdm->client->iconwin, geometry);
 }
 
 /* ARGSUSED */
+void
 UpdateScreenVirtualDrawSticky(dpy,scrInfo)
     Display		*dpy;
     ScreenInfo		*scrInfo;
@@ -2251,6 +2289,7 @@ UpdateScreenVirtualDrawSticky(dpy,scrInfo)
 }
 
 /* ARGSUSED */
+void
 UpdateScreenVirtualScale(dpy,scrInfo)
     Display		*dpy;
     ScreenInfo		*scrInfo;
@@ -2282,7 +2321,7 @@ initFonts(dpy,scrInfo)
 /*
  * updateScreenTitleFont -- change all GC/Ginfo's that use TitleFont
  */
-static
+static void
 updateScreenTitleFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2319,6 +2358,7 @@ updateScreenTitleFont(dpy,scrInfo)
  */
 static
 /* ARGSUSED */
+void
 updateScreenTextFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2339,6 +2379,7 @@ updateScreenTextFont(dpy,scrInfo)
  */
 static
 /* ARGSUSED */
+void
 updateScreenButtonFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2357,7 +2398,7 @@ updateScreenButtonFont(dpy,scrInfo)
 /*
  * updateScreenIconFont -- change all GC/Ginfo's that use IconFont
  */
-static
+static void
 updateScreenIconFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2376,6 +2417,7 @@ updateScreenIconFont(dpy,scrInfo)
  */
 static
 /* ARGSUSED */
+void
 updateScreenGlyphFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2407,6 +2449,7 @@ updateScreenGlyphFont(dpy,scrInfo)
 /*
  * UpdateScreenVirtualFont -- change all GC/Ginfo's that use VirtualFont
  */
+void
 UpdateScreenVirtualFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2435,6 +2478,7 @@ UpdateScreenVirtualFont(dpy,scrInfo)
 /*
  */
 /* ARGSUSED */
+void
 UpdateScreenVirtualGeometry(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2449,9 +2493,10 @@ char	*geom;
 	if (scrInfo->vdm->resources->geometry)
 	    free(scrInfo->vdm->resources->geometry);
 	scrInfo->vdm->resources->geometry = strdup(geom);
-	VirtualSetGeometry(scrInfo->vdm->client->framewin, geom);
+	VirtualSetGeometry((WinGeneric *)scrInfo->vdm->client->framewin, geom);
 }
 
+void
 UpdateScreenVirtualMap(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -2488,6 +2533,7 @@ long		sizeSet;
 	}
 }
 
+void
 UpdateScreenVirtualPixmapColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;

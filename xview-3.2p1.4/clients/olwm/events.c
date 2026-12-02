@@ -36,6 +36,7 @@
 /* ===== externs ========================================================== */
 
 extern void	ReapChildren();
+extern void ClientConfigure(Client *, WinGeneric *, XConfigureRequestEvent *);
 
 
 /* ===== globals ========================================================== */
@@ -61,7 +62,7 @@ static void *timeoutClosure = NULL;
 
 static XModifierKeymap *ModMap = NULL;
 
-static explicitPointerGrab = False;
+static Bool explicitPointerGrab = False;
 
 
 /* ===== private functions ================================================ */
@@ -186,7 +187,7 @@ WinGeneric *winInfo;
 		if (event->xany.type == MapRequest) {
 		    StateNew(dpy,None,event->xmaprequest.window,False,NULL);
 		} else if (event->xany.type == ConfigureRequest) {
-		    ClientConfigure(NULL, NULL, event);
+		    ClientConfigure(NULL, NULL, &event->xconfigurerequest);
 		}
 
 		return;

@@ -25,6 +25,12 @@
 #include "win.h"
 #include "menu.h"
 #include "globals.h"
+extern void DrawLocCursor(Display *, MenuInfo *, int, Bool);
+extern Bool StartMenuGrabs(Display *, WinGeneric *);
+extern void MenuMakeFirst(MenuInfo *, void (*)(), void *);
+extern int MenuTrack(Display *, XEvent *, WinGeneric *, WinGeneric *);
+extern Bool MenuHandleKeyEvent(Display *, XEvent *, WinGeneric *, WinGeneric *);
+extern void DestroyClient(Client *);
 
 /***************************************************************************
 * global data
@@ -86,12 +92,13 @@ eventButtonPress(dpy, event, winInfo)
     XEvent		*event;
     WinPinMenu		*winInfo;
 {
-    if (! StartMenuGrabs(dpy, winInfo))
-	return;
+    if (! StartMenuGrabs(dpy, (WinGeneric *)winInfo))
+	return 0;
 
     MenuMakeFirst(winInfo->menuInfo, afterMenuShow, winInfo);
 
-    MenuTrack(dpy, event, winInfo, winInfo);
+    MenuTrack(dpy, event, (WinGeneric *)winInfo, (WinGeneric *)winInfo);
+    return 0;
 }
 
 
@@ -103,10 +110,11 @@ eventKeyEvent(dpy, event, winInfo)
 {
     MenuMakeFirst(winInfo->menuInfo, afterMenuShow, winInfo);
 
-    if (MenuHandleKeyEvent(dpy, event, winInfo, winInfo)) {
-	if (! StartMenuGrabs(dpy, winInfo))
-	    return;
+    if (MenuHandleKeyEvent(dpy, event, (WinGeneric *)winInfo, (WinGeneric *)winInfo)) {
+	if (! StartMenuGrabs(dpy, (WinGeneric *)winInfo))
+	    return 0;
     }
+    return 0;
 }
 
 /* 
@@ -124,6 +132,7 @@ eventClientMessage(dpy, event, winInfo)
     	{
 		DestroyClient(winInfo->core.client);
     	}
+    return 0;
 }
 
 

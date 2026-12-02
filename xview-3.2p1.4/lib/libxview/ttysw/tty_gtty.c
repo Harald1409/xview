@@ -16,8 +16,15 @@ static  char sccsid[] = "@(#)tty_gtty.c 20.29 93/06/28 Copyr 1983 Sun Micro";
 
 #include <sys/types.h>
 #include <stdio.h>
+#include <fcntl.h>
+#include <unistd.h>
+
 #include <xview_private/portable.h>	/* for tty_mode_t and XV* defines */
 #include <xview_private/tty_impl.h>
+/* Forward declarations for helpers defined or used in this file. */
+extern int we_getptyparms();
+extern int _we_setstrfromenvironment();
+
 
 #undef CTRL
 #define CTRL(c) (c & 037)

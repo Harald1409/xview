@@ -18,6 +18,16 @@ static char     sccsid[] = "@(#)txt_caret.c 20.28 93/06/28";
 #include <xview_private/primal.h>
 #include <xview_private/txt_impl.h>
 #include <xview_private/ev_impl.h>
+/* Helpers used by caret movement. */
+Pkg_private int ev_check_cached_pos_info();
+Pkg_private unsigned ev_span();
+Pkg_private Es_index ev_resolve_xy();
+Xv_public int textsw_get_contents();
+Pkg_private int textsw_flush_caches();
+Pkg_private int ev_xy_in_view();
+Pkg_private int ev_get_selection();
+Xv_public void textsw_set_selection();
+
 
 Pkg_private void textsw_record_caret_motion();
 

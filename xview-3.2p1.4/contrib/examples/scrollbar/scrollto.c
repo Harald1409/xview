@@ -10,19 +10,17 @@
 #include <xview/canvas.h>
 #include <xview/scrollbar.h>
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame           frame;
     Textsw          textsw;
     Canvas          canvas;
     Scrollbar       sbar;
-    Notify_value    monitor_scroll();
+    Notify_value monitor_scroll(Notify_client client, Notify_event event, Notify_arg arg, Notify_event_type type);
 
     (void) xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = xv_create(NULL, FRAME, NULL);
+    frame = xv_create((Xv_opaque)NULL, FRAME, NULL);
 
     if (argc > 1 && !strcmp(argv[1], "-textsw")) {
         textsw = xv_create(frame, TEXTSW,
@@ -45,6 +43,7 @@ char *argv[];
         monitor_scroll, NOTIFY_SAFE);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 /*
@@ -53,15 +52,12 @@ char *argv[];
  * SCROLLBAR_REQUEST.
  */
 Notify_value
-monitor_scroll(client, event, sbar, type)
-Notify_client     client;
-Event            *event;
-Scrollbar         sbar;
-Notify_event_type type;
+monitor_scroll(Notify_client client, Notify_event event, Notify_arg arg, Notify_event_type type)
 {
+    Scrollbar sbar = (Scrollbar)arg;
     int     view_start, last_view_start, pixels_per, is_neg = 0, total;
 
-    if (event_id(event) == SCROLLBAR_REQUEST) {
+    if (event_id((Event *)event) == SCROLLBAR_REQUEST) {
         view_start = (int)xv_get(sbar, SCROLLBAR_VIEW_START);
         last_view_start = (int)xv_get(sbar, SCROLLBAR_LAST_VIEW_START);
         pixels_per = (int)xv_get(sbar, SCROLLBAR_PIXELS_PER_UNIT);

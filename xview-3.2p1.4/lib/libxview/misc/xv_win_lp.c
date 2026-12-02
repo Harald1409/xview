@@ -32,6 +32,7 @@ static Xv_opaque	xv_return;
 static int count = 0; /* Keep track of modal count */
 
 extern Notify_func	notify_set_scheduler_func();
+Xv_private Notify_value xv_input_pending(Display *, int);
 
 Xv_public Xv_opaque
 xv_window_loop(frame)
@@ -48,7 +49,7 @@ printf("save_loop_frame = %lx\n", (unsigned long)save_loop_frame);
 */
 
     if (!frame)  {
-        xv_error(NULL,
+        xv_error(0,
             ERROR_STRING, 
             XV_MSG("xv_window_loop() : NULL frame passed."),
             NULL);
@@ -100,7 +101,7 @@ printf("save_loop_frame = %lx\n", (unsigned long)save_loop_frame);
     if (!display)  {
         display = (Display *)xv_get(xv_default_server, XV_DISPLAY);
         if (!display)  {
-            xv_error(NULL,
+            xv_error(0,
                 ERROR_STRING, 
                 XV_MSG("xv_window_loop() : Cannot get handle to display"),
             NULL);

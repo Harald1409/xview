@@ -30,10 +30,33 @@
 #include "kbdfuncs.h"
 #include "globals.h"
 #include "virtual.h"
+#include "error.h"
+
+/* Parser and lexer interfaces. */
+extern int yylex(void);
+extern void yyerror(char *);
+extern int CheckForKeyProg(Display *, XEvent *);
+/* Explicit interfaces used by the RC action and menu callbacks. */
+extern void StateNormal(Client *, Time);
+extern void StateIconic(Client *, Time);
+extern void *ClientKill(Client *, Bool);
+extern int RaiseWindow(WinGeneric *);
+extern int LowerWindow(WinGeneric *);
+extern void ClientToggleStacking(Client *);
+extern void ExecCommand(char **, char *);
+extern void VDMGoto(Display *, Client *, int);
+extern void VDMMoveTo(Display *, Client *, int, int);
+extern int MakeSticky(Client *, Bool);
+extern void ClientFullRestoreSizeToggle(Client *, Time);
+extern void RefreshKeyGrabsFile(Display *, XrmDatabase, char *);
+extern void strnlower(char *, char *, int);
+extern void MenuInfoDestroy(MenuInfo *);
+
+
 
 #define OLVWM_USE_SELECTION	"OLVWM_USE_SELECTION"
 
-extern CheckForKeyProg();
+/* CheckForKeyProg has a prototype above. */
 char	*LookupToken();
 char	*FindOlvwmRC();
 void	resetKeys();
@@ -560,9 +583,8 @@ String :    WORD
 extern List	*ActiveClientList;
 extern Client	*CurrentClient;
 
-yyerror(s)
-    char	*s;
-
+void
+yyerror(char *s)
 {
 char	msg[256];
 
@@ -917,9 +939,9 @@ struct stat statbuf;
 		if (!strcmp(t, OLVWM_USE_SELECTION)) {
 		    if (cli && cli->framewin) {
 		        if (cli->wmState == IconicState)
-			    RaiseWindow(cli->iconwin);
+			    RaiseWindow((WinGeneric *)cli->iconwin);
 		        else if (cli->wmState == NormalState)
-			    RaiseWindow(cli->framewin);
+			    RaiseWindow((WinGeneric *)cli->framewin);
 		    }
 		}
 		else {
@@ -927,9 +949,9 @@ struct stat statbuf;
 		    for (c = ListEnum(&l); c != NULL; c = ListEnum(&l))
 			if (findClient(c, t))
 			    if (c->wmState == IconicState)
-			        RaiseWindow(c->iconwin);
+			        RaiseWindow((WinGeneric *)c->iconwin);
 			    else if (c->wmState == NormalState)
-				RaiseWindow(c->framewin);
+				RaiseWindow((WinGeneric *)c->framewin);
 		}
 		t = LookupToken(NULL, ",");
 	    }
@@ -962,9 +984,9 @@ struct stat statbuf;
 		if (!strcmp(t, OLVWM_USE_SELECTION)) {
 		    if (cli && cli->framewin) {
 		        if (cli->wmState == IconicState)
-			    LowerWindow(cli->iconwin);
+			    LowerWindow((WinGeneric *)cli->iconwin);
 		        else if (cli->wmState == NormalState)
-			    LowerWindow(cli->framewin);
+			    LowerWindow((WinGeneric *)cli->framewin);
 		    }
 		}
 		else {
@@ -972,9 +994,9 @@ struct stat statbuf;
 		    for (c = ListEnum(&l); c != NULL; c = ListEnum(&l))
 			if (findClient(c, t))
 			    if (c->wmState == IconicState)
-			        LowerWindow(c->iconwin);
+			        LowerWindow((WinGeneric *)c->iconwin);
 			    else if (c->wmState == NormalState)
-				LowerWindow(c->framewin);
+				LowerWindow((WinGeneric *)c->framewin);
 		}
 		t = LookupToken(NULL, ",");
 	    }
@@ -1187,7 +1209,7 @@ struct stat statbuf;
 	    for (c = ListEnum(&l); c != NULL; c = ListEnum(&l)) {
 		if (findClient(c, ie->identifier)) {
 		    ListApply(ie->doIf, applyAction, c);
-		    return;
+		    return False;
 		}
 	    }
 	    ListApply(ie->doElse, applyAction, cli);
@@ -1278,6 +1300,7 @@ struct stat	tmp;
 static struct stat olvwmBuf;
 static struct stat olvwmOldBuf;
 
+void
 InitOlvwmRC(ldpy, path)
     Display	*ldpy;
     char	*path;
@@ -1303,6 +1326,7 @@ InitOlvwmRC(ldpy, path)
 /*
  * Check to see if olvwmrc has been changed since we last read it
  */
+void
 CheckOlvwmRC(dpy)
     Display *dpy;
 {
@@ -1320,6 +1344,7 @@ extern XrmDatabase OlwmDB;
     }
 }
 
+int
 DestroyVariable(p)
     Variable	*p;
 {
@@ -1328,6 +1353,7 @@ DestroyVariable(p)
     return False;
 }
 
+int
 DestroyProgScreen(p)
     ProgScreen	*p;
 {
@@ -1335,6 +1361,7 @@ DestroyProgScreen(p)
     return False;
 }
 
+int
 DestroyProgKeyNode(p)
     ProgKeyNode	*p;
 {
@@ -1350,6 +1377,7 @@ DestroyProgKeyNode(p)
     return False;
 }
 
+int
 DestroyProgKey(p)
     ProgKey	*p;
 {
@@ -1358,6 +1386,7 @@ DestroyProgKey(p)
     return False;
 }
 
+int
 DestroyWinMenuActions(p)
     WinMenuActions	*p;
 {
@@ -1366,6 +1395,7 @@ DestroyWinMenuActions(p)
     return False;
 }
 
+void
 ReInitOlvwmRC(ldpy, path)
     Display	*ldpy;
     char	*path;
@@ -1386,6 +1416,7 @@ ReInitOlvwmRC(ldpy, path)
     InitOlvwmRC(ldpy, path);
 }
 
+void
 SearchProgString(dpy, scrInfo, name, inst, wm_class,
 		 frame_x, frame_y, icon_x, icon_y)
     Display	*dpy;
@@ -1416,6 +1447,7 @@ int		dh = DisplayHeight(dpy, scrInfo->screen);
 }
 
 /* ARGSUSED */
+int
 CheckForKeyProg(dpy, ev)
     Display	*dpy;
     XEvent	*ev;
@@ -1440,6 +1472,7 @@ extern XrmDatabase OlwmDB;
     return True;
 }
 
+int
 DumpProgKeyNode(n)
     ProgKeyNode	*n;
 {
@@ -1447,6 +1480,7 @@ DumpProgKeyNode(n)
     return False;
 }
 
+int
 DumpProgKey(p)
     ProgKey	*p;
 {
@@ -1455,11 +1489,13 @@ DumpProgKey(p)
     return False;
 }
 
+void
 DumpProgKeyList()
 {
     ListApply(ProgKeyList, DumpProgKey, 0);
 }
 
+int
 DumpProgScreen(p)
     ProgScreen	*p;
 {
@@ -1467,6 +1503,7 @@ DumpProgScreen(p)
     return False;
 }
 
+int
 DumpWinMenu(p)
     WinMenuActions	*p;
 {
@@ -1475,11 +1512,13 @@ DumpWinMenu(p)
     return False;
 }
 
+void
 DumpScreenList()
 {
     ListApply(ProgScreenList, DumpProgScreen, 0);
 }
 
+void
 DumpWinMenuList()
 {
     ListApply(WinMenuActionsList, DumpWinMenu, 0);
@@ -1524,6 +1563,7 @@ int	idx = 0;
 }
 
 /* ARGSUSED */
+int
 MenuOfWindowsAction(dpy,winInfo,menuInfo,idx)
 Display 	*dpy;
 WinGeneric      *winInfo;
@@ -1551,7 +1591,7 @@ List	*l;
 	if (cli && cli->wmState != NormalState)
 	    StateNormal(cli, TimeFresh());
 	/* Raise */
-	RaiseWindow(cli->framewin);
+	RaiseWindow((WinGeneric *)cli->framewin);
     }
 }
 
@@ -1640,6 +1680,7 @@ char	buf1[256], buf2[256];
 }
 
 /* ARGSUSED */
+int
 GenWinMenuFunc(dpy, menuInfo, bindex, cache, winInfo, depth)
     Display	*dpy;
     MenuInfo	*menuInfo;

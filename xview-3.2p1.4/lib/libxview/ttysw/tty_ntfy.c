@@ -56,6 +56,12 @@ static char     sccsid[] = "@(#)tty_ntfy.c 20.45 93/06/28";
 #define PTY_OFFSET	(int) &(((Ttysw_folio)0)->ttysw_pty)
 
 extern void     textsw_display();
+Pkg_private void ttysw_done();
+void ttyhiliteselection();
+Pkg_private void textsw_flush_std_caches();
+Pkg_private int textsw_screen_column_count();
+extern void win_set_clip();
+
 
 /* #else */
 #include <xview_private/charimage.h>
@@ -85,9 +91,9 @@ extern Notify_value ttysw_text_event();	/* Event func for termsw */
  */
 
 /* Accelerator to avoid excessive notifier activity */
-int             ttysw_waiting_for_pty_input;
+extern int ttysw_waiting_for_pty_input;
 /* Accelerator to avoid excessive notifier activity */
-static          ttysw_waiting_for_pty_output;
+static int      ttysw_waiting_for_pty_output;
 
 /* shorthand - Duplicate of what's in ttysw_main.c */
 

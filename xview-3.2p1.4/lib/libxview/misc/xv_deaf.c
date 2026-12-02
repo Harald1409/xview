@@ -45,13 +45,14 @@ static char     sccsid[] = "@(#)xv_deaf.c 1.13 93/06/28";
  * 'on' is True. Otherwise, it restores their original input
  * state.
  */
+int
 xv_deaf(parent, on)
 Xv_window	parent;
 Bool		on;
 {
     Xv_server   	server;
     Xv_screen   	screen;
-    Xv_cursor		busyPointer = NULL;
+    Xv_cursor		busyPointer = 0;
 
     screen = xv_get(parent, XV_SCREEN);
     server = xv_get(screen, SCREEN_SERVER);
@@ -69,7 +70,7 @@ Bool		on;
         busyPointer = xv_create(screen, CURSOR, 
 				CURSOR_SRC_CHAR, OLC_BUSY_PTR, 
                                 CURSOR_MASK_CHAR, OLC_BUSY_MASK_PTR,
-                                NULL);
+                                0);
         xv_set(server, XV_KEY_DATA, CURSOR_BUSY_PTR, busyPointer, 0);
     }
 

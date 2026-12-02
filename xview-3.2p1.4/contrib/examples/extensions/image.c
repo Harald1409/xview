@@ -2,9 +2,7 @@
 #include <xview/xview.h>
 #include "image.h"
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame frame;
     Image image1, image2;
@@ -16,20 +14,20 @@ char *argv[];
 	puts("specify filename"), exit(1);
 
     /* frame = (Frame)xv_create(NULL, FRAME, NULL); */
-    if (!(image1 = xv_create(NULL, IMAGE,
+    if (!(image1 = xv_create((Xv_opaque)NULL, IMAGE,
         XV_WIDTH,                  100,
         XV_HEIGHT,                 100,
         SERVER_IMAGE_BITMAP_FILE,  argv[1],
         NULL)))
 	    puts("unsuccessfully created image1"), exit(1);
-    if (!(image2 = xv_find(NULL, IMAGE,
+    if (!(image2 = xv_find((Xv_opaque)NULL, IMAGE,
         SERVER_IMAGE_BITMAP_FILE,  argv[1],
 	NULL)))
 	    puts("unsuccessfully created image2"), exit(1);
     printf("image1 %s image2\n",
 	(image2 != image1)? "matched" : "didn't match");
     pixmap = (Pixmap)xv_get(image1, SERVER_IMAGE_PIXMAP);
-    if (!(image2 = xv_find(NULL, IMAGE,
+    if (!(image2 = xv_find((Xv_opaque)NULL, IMAGE,
         SERVER_IMAGE_PIXMAP,  pixmap,
 	NULL)))
 	    puts("unsuccessfully created image2"), exit(1);
@@ -38,4 +36,5 @@ char *argv[];
 
     /* window_fit(frame); */
     /* xv_main_loop(frame); */
+    return 0;
 }

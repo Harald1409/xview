@@ -27,6 +27,8 @@
 #include "olwm.h"
 #include "win.h"
 #include "globals.h"
+extern SemanticAction ResolveMouseBinding(Display *, XEvent *, unsigned long);
+extern void ClientResize(Client *, XEvent *, WhichResize, void (*)(), void *);
 #include "events.h"
 
 /***************************************************************************
@@ -78,7 +80,7 @@ WinResize	*winInfo;
 
         if (ResolveMouseBinding(dpy, event, ignoremask) != ACTION_SELECT) {
 	    FrameAllowEvents(winInfo->core.client, event->xbutton.time);
-	    return;
+	    return 0;
 	}
 
 	/* draw depressed corner */
@@ -88,6 +90,7 @@ WinResize	*winInfo;
 	/* resize function will eat button release */
 	ClientResize(winInfo->core.client,event,winInfo->which,
 		     resizeCallback,winInfo);
+    return 0;
 }
 
 

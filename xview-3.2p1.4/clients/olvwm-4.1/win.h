@@ -559,6 +559,7 @@ extern void WIApply();
 /* window functions */
 extern void WinAddChild();
 extern void WinRemoveChild();
+extern void WinRootPos(WinGeneric *, int *, int *);
 
 /* Useful client macros */
 #define PANEOFCLIENT(cli) ((cli)->framewin->fcore.panewin)

@@ -4,10 +4,11 @@
  * work, you must have two screens.
  */
 #include <xview/xview.h>
+#include <xview/window.h>
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+extern int win_insert(Xv_Window window);
+
+int main(int argc, char *argv[])
 {
     Xv_Server  server;
     Xv_Screen  screen_0, screen_1;
@@ -32,4 +33,5 @@ char    *argv[];
 
     win_insert(frame_1);
     xv_main_loop(frame_0);
+    return 0;
 }

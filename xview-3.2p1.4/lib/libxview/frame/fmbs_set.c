@@ -15,7 +15,13 @@ static char     sccsid[] = "@(#)fmbs_set.c 1.44 93/06/28";
 #include <xview_private/frame_base.h>
 #include <xview_private/draw_impl.h>
 #include <xview_private/wmgr_decor.h>
+#include <xview_private/scrn_impl.h>
 #include <xview/server.h>
+
+Xv_private void wmgr_set_rescale_state(Frame frame_public, int state);
+Xv_private int wmgr_set_win_attr(Frame frame_public, WM_Win_Type *win_attr);
+Xv_private int wmgr_add_decor(Frame frame_public, Atom *decor_list, int num_of_decor);
+Xv_private int wmgr_delete_decor(Frame frame_public, Atom *decor_list, int num_of_decor);
 
 Pkg_private     Xv_opaque
 frame_base_set_avlist(frame_public, avlist)

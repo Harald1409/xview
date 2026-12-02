@@ -21,17 +21,24 @@ static char     sccsid[] = "@(#)ow_rescale.c 1.21 93/06/28";
 #include <xview_private/ow_impl.h>
 #include <xview/font.h>
 
+Xv_private void window_set_rescale_state(Xv_Window window, int state);
+Xv_private void window_start_rescaling(Xv_Window window);
+Xv_private void window_adjust_rects(
+    Window_rescale_rect_obj *rect_obj_list, Xv_Window parent,
+    int num_elems, int parent_width, int parent_height);
+Xv_private void window_end_rescaling(Xv_Window window);
+
 /*
  * Package private functions
  */
-Pkg_private     openwin_rescale();
+Pkg_private void openwin_rescale();
 
 /*-------------------Function Definitions-------------------*/
 
 /*
  * openwin_rescale - resize the openwin for the given scale
  */
-Pkg_private
+Pkg_private void
 openwin_rescale(owin_public, scale)
     Openwin         owin_public;
     int             scale;
@@ -65,7 +72,8 @@ openwin_rescale(owin_public, scale)
 	window_add_to_rect_list(rect_obj_list, view->view, &view->enclosing_rect, i);
 	i++;
     }
-    window_adjust_rects(rect_obj_list, num_views, parent_width, parent_height);
+    window_adjust_rects(rect_obj_list, owin_public, num_views,
+                        parent_width, parent_height);
     i = 0;
     for (view = owin->views; view != NULL; view = view->next_view) {
 	if (!window_rect_equal_ith_obj(rect_obj_list, &new_rect, i))

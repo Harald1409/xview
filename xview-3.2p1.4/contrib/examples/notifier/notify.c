@@ -21,9 +21,7 @@ struct timeval timeout = { 0, 250000 };
 struct timeval timeout; /* Linux changes timeval in select(), reinit every time */
 #endif
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Display	*dpy;
     Frame       frame;
@@ -37,7 +35,7 @@ char *argv[];
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
     /* Create windows -- base frame, canvas and a textsw. */
-    frame = (Frame)xv_create(NULL, FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME,
 	XV_X,			10,
 	XV_Y,			10,
 	XV_LABEL,		"Notifier",
@@ -134,6 +132,7 @@ char *argv[];
 	}
     }
     /* All done. */
+    return 0;
 }
 
 /* This is called before the frame's destroy func (ie. I've interposed in

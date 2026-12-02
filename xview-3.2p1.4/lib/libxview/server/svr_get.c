@@ -19,6 +19,8 @@ static char     sccsid[] = "@(#)svr_get.c 20.69 93/06/28";
 
 Xv_private Xv_opaque xv_font_with_name();
 Pkg_private Atom server_intern_atom();
+Xv_private char *server_get_atom_name(Server_info *, Atom);
+Xv_private Xv_opaque server_get_atom_data(Server_info *, Atom, int *);
 
 Pkg_private     Xv_opaque
 server_get_attr(server_public, status, attr, valist)

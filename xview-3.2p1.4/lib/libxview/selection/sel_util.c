@@ -15,6 +15,7 @@ static char     sccsid[] = "@(#)sel_util.c 1.29 93/06/28";
 #include <xview/notify.h>
 #include <xview/window.h>
 #include <xview/server.h>
+#include <xview_private/win_info.h>
 #ifdef SVR4 
 #include <stdlib.h> 
 #endif /* SVR4 */
@@ -23,6 +24,15 @@ static void tvdiff();
 static void FreeMultiProp();
 static int	SelMatchReply();
 static Sel_req_tbl *SelMatchReqTbl();
+
+/* Selection functions defined in other selection modules. */
+Pkg_private int xv_sel_block_for_event();
+Pkg_private int xv_sel_end_request(Sel_reply_info *);
+Xv_private int xv_sel_handle_selection_request(XSelectionRequestEvent *);
+Xv_private int xv_sel_handle_selection_clear(XSelectionClearEvent *);
+Xv_private void selection_agent_selectionrequest();
+Xv_private void selection_agent_clear();
+Pkg_private void seln_give_up_selection();
 
 static int SelFindReply(Sel_reply_info *r1, Sel_reply_info *r2);
 
@@ -68,7 +78,7 @@ Window     xid;
 	sel->atomList = xv_sel_find_atom_list( dpy, xid );
 	sel->dpy = dpy;
 	sel->selection = selection;
-	sel->xid = NULL;
+	sel->xid = 0;
 	sel->status = 0;
 	(void)XSaveContext( dpy, (Window)selection, selCtx, (caddr_t)sel );
     }
@@ -117,7 +127,7 @@ Window   win;
     /* Wait for the PropertyNotify */
     arg = PropertyNotify;
     if ( !xv_sel_block_for_event( dpy, &event, 3 , xv_sel_predicate, (char *) &arg ) ) {
-	xv_error(NULL,
+	xv_error(0,
                  ERROR_STRING,XV_MSG("xv_sel_get_last_event_time: Unable to get the last event time"),
 	         ERROR_PKG,SELECTION,
                  0);
@@ -603,7 +613,7 @@ Sel_reply_info  *reply;
 	reqTbl->reply = reply;
 	reqTbl->next = NULL;
 	(void)XSaveContext( dpy, DefaultRootWindow(dpy),replyCtx,
-			   (caddr_t *)reqTbl);
+			   (caddr_t)reqTbl);
 	return reqTbl;
     }
     return (Sel_req_tbl *) xv_sel_add_new_req( reqTbl, reply );
@@ -925,7 +935,7 @@ int      clientType;
     infoPtr = cmptInfo;
     
     do {
-	if ( (infoPtr->selection == selection) || (infoPtr->selection == NULL) ) {
+	if ( (infoPtr->selection == selection) || (infoPtr->selection == 0) ) {
 	    infoPtr->selection = selection;
 	    infoPtr->clientType = clientType;
 	    infoPtr->owner = xid; 	    
@@ -967,9 +977,9 @@ Atom     selection;
     
     do {
 	if ( infoPtr->selection == selection ) {
-	    infoPtr->selection = NULL;
-	    infoPtr->owner = NULL;	    
-	    infoPtr->clientType = NULL;
+	    infoPtr->selection = 0;
+	    infoPtr->owner = 0;	    
+	    infoPtr->clientType = 0;
 	    return;
 	}
 	if ( infoPtr->next == NULL )

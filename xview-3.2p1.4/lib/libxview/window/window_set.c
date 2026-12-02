@@ -21,6 +21,26 @@ static char     sccsid[] = "@(#)window_set.c 20.148 93/06/28";
 #include <xview/server.h>
 #include <xview/fullscreen.h>
 #include <xview/defaults.h>
+
+/* Cross-module declarations. */
+void win_setmouseposition();
+Xv_public void win_setlink();
+Pkg_private void window_set_cms();
+Xv_private void win_insert();
+Xv_private void win_xmask_to_im();
+Xv_private void win_set_parent();
+Xv_private void window_set_cms_data();
+Xv_private void window_set_cms_name();
+int win_set_kbd_focus();
+int win_grabio();
+void win_releaseio();
+Xv_private void window_set_border();
+void win_lockdata();
+void win_bell();
+void input_imnull();
+void win_keymap_unset_smask();
+Xv_private unsigned int win_im_to_xmask();
+
 #ifdef SVR4 
 #include <stdlib.h> 
 #endif /* SVR4 */

@@ -18,9 +18,8 @@
 #define BLUE                                    3
 #define NUM_COLORS                              4
 
-main(argc,argv)
-    int         argc;
-    char        *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame                       frame;
     Textsw                      text;
@@ -70,6 +69,7 @@ main(argc,argv)
 		    0);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

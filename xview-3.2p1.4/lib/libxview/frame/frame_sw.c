@@ -12,6 +12,9 @@ static char     sccsid[] = "@(#)frame_sw.c 20.26 93/06/28";
 
 #include <xview_private/fm_impl.h>
 
+Xv_private void win_get_outer_rect(Xv_object window, Rect *rect);
+Xv_private void win_set_outer_rect(Xv_object window, Rect *rect);
+
 #ifdef OW_I18N
 #ifdef FULL_R5
 Pkg_private void frame_update_status_subwindows();

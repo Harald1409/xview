@@ -19,6 +19,7 @@ static char     sccsid[] = "@(#)selection.c 1.11 93/06/28";
 #undef __DEFINE_SEL_IMPL_VARS
 #endif
 #include <xview/window.h>
+#include <xview/defaults.h>
 
 Pkg_private char *xv_sel_atom_to_str(/* display, atom */);
 Pkg_private Atom xv_sel_str_to_atom(/* display, string */);

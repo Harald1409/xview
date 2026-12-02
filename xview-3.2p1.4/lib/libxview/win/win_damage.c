@@ -22,8 +22,11 @@ static char     sccsid[] = "@(#)win_damage.c% 20.35 93/06/28";
 #include <xview/win_input.h>
 #include <xview/pkg.h>
 #include <xview/rect.h>
+#define xview_other_rl_funcs
 #include <xview/rectlist.h>
 #include <xview/xv_xrect.h>
+
+Xv_private void screen_set_clip_rects();
 
 extern Xv_object win_data();
 
@@ -76,6 +79,7 @@ Xv_private int
 win_convert_to_x_rectlist(rl, xrect_array, xrect_count)
     Rectlist       *rl;
     XRectangle     *xrect_array;
+    int             xrect_count;
 {
     register XRectangle *xrect;
     register Rectnode *rect;

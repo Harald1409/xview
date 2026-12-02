@@ -20,9 +20,12 @@ static char     sccsid[] = "@(#)win_cursor.c 20.24 93/06/28";
 #include <xview_private/draw_impl.h>
 #include <X11/Xlib.h>
 
+void win_setmouseposition_internal();
+
 /*
  * Mouse cursor operations.
  */
+void
 win_setmouseposition(window, x, y)
     Xv_object       window;
     short           x, y;
@@ -34,6 +37,7 @@ win_setmouseposition(window, x, y)
 	win_setmouseposition_internal(xv_display(info), xv_xid(info), x, y);
 }
 
+void
 win_setmouseposition_internal(display, xid, x, y)
     Display        *display;
     unsigned int    xid;
@@ -46,6 +50,7 @@ win_setmouseposition_internal(display, xid, x, y)
     XAllowEvents(display, SyncPointer, CurrentTime);
 }
 
+void
 win_getmouseposition(window, x, y)
     Xv_object       window;
     short          *x, *y;

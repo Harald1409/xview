@@ -64,6 +64,7 @@ ttysw_bold_mode()
 }
 
 /* NOT USED */
+Pkg_private void
 ttysw_nobold_mode()
 {
     boldify &= ~MODE_BOLD;
@@ -76,6 +77,7 @@ ttysw_underscore_mode()
 }
 
 /* NOT USED */
+Pkg_private void
 ttysw_nounderscore_mode()
 {
     boldify &= ~MODE_UNDERSCORE;
@@ -88,6 +90,7 @@ ttysw_inverse_mode()
 }
 
 /* NOT USED */
+Pkg_private void
 ttysw_noinverse_mode()
 {
     boldify &= ~MODE_INVERT;

@@ -35,6 +35,8 @@
 extern void FrameAllowEvents();
 extern Bool DoDefaultMenuAction();
 extern Atom AtomChangeState;
+extern void ClientOpenCloseToggle(Client *, Time);
+extern void MapWindow(WinGeneric *);
 
 /***************************************************************************
 * private data
@@ -100,7 +102,7 @@ WinButton	*winInfo;
 
 	if (winInfo->ignore) {
 	    FrameAllowEvents(cli, event->xbutton.time);
-	    return;
+	    return 0;
 	}
 
         switch (a) {
@@ -128,8 +130,9 @@ WinButton	*winInfo;
 
 	default:
 	    FrameAllowEvents(cli, event->xbutton.time);
-	    return;
+	    return 0;
         }
+    return 0;
 }
 
 /*
@@ -152,7 +155,7 @@ WinButton	*winInfo;
 	FrameAllowEvents(cli, event->xbutton.time);
 
 	if (!AllButtonsUp(event))
-	    return;
+	    return 0;
 
         XUngrabPointer(dpy, CurrentTime);
 
@@ -165,7 +168,7 @@ WinButton	*winInfo;
 	}
 
         if (!in_windowmark(winInfo,x,y) || currentAction != ACTION_SELECT) {
-	    return;
+	    return 0;
         }
 
 	if (! winInfo->ignore) {
@@ -182,6 +185,7 @@ WinButton	*winInfo;
 	}
 
 	currentAction = ACTION_NONE;
+    return 0;
 }
 
 /* 
@@ -202,7 +206,7 @@ WinButton	*winInfo;
 	else gis = WinGI(winInfo,NORMAL_GINFO);
 
 	if (!event->xmotion.same_screen || currentAction != ACTION_SELECT)
-		return;
+		return 0;
 
         x = event->xmotion.x;
         y = event->xmotion.y;
@@ -214,6 +218,7 @@ WinButton	*winInfo;
 	    	0, 0, OLGX_INVOKED);
             buttonActive = True;
         }
+    return 0;
 }
 
 /*
@@ -401,7 +406,7 @@ int x,y;
 	/* register the window */
 	WIInstallInfo(w);
 
-        MapWindow(w);
+        MapWindow((WinGeneric *)w);
 
 	return w;
 }

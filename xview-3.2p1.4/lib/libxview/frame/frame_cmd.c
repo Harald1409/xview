@@ -17,8 +17,12 @@ static char     sccsid[] = "@(#)frame_cmd.c 1.48 93/06/28";
 #include <xview/cursor.h>
 #include <xview/server.h>
 #include <xview_private/svr_atom.h>
+#include <xview_private/wmgr_decor.h>
 
 #include <X11/Xatom.h>
+
+Xv_private void wmgr_set_rescale_state(Frame frame_public, int state);
+Xv_private int wmgr_set_win_attr(Frame frame_public, WM_Win_Type *win_attr);
 
 #if defined(WITH_3X_LIBC) || defined(vax)
 /* 3.x - 4.0 libc transition code; old (pre-4.0) code must define the symbol */

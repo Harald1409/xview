@@ -19,6 +19,7 @@ static char     sccsid[] = "@(#)cms.c 1.17 91/03/18";
  */
 
 static Xv_Colormap *cms_allocate_colormap();
+Pkg_private int cms_alloc_static_colors();
 
 /*
  *	cms_free_colors() frees all the colors in the colormap that 
@@ -367,7 +368,7 @@ cms_parse_named_colors(cms, named_colors)
     for (--count; count >= 0; --count) {
 	if (!XParseColor(display, DefaultColormap(display, screen_num), named_colors[count],
 	    	xcolors+count)) {
-	    xv_error(NULL,
+	    xv_error(0,
 		 ERROR_STRING,
 		 XV_MSG("Unable to find RGB values for a named color"),
 		 ERROR_PKG, CMS,

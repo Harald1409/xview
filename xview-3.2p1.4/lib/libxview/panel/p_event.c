@@ -11,6 +11,7 @@ static char     sccsid[] = "@(#)p_event.c 20.62 93/06/28";
  */
 
 
+#define xview_other_rl_funcs
 #include <xview_private/panel_impl.h>
 #include <xview/font.h>
 #include <xview_private/draw_impl.h>

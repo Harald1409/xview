@@ -34,6 +34,24 @@ static char     sccsid[] = "@(#)windowutil.c 20.102 93/06/28";
 
 #include <xview_private/i18n_impl.h>
 
+/* Cross-module declarations. */
+extern void win_refuse_kbd_focus();
+extern int input_readevent();
+extern void win_bell();
+extern void check_lang_mode();
+extern int xv_sel_handle_selection_clear();
+extern void selection_agent_clear();
+extern int xv_sel_handle_selection_request();
+extern void selection_agent_selectionrequest();
+extern void xv_sel_handle_selection_notify();
+Xv_private void win_get_outer_rect();
+extern void win_post_event_arg();
+extern void win_post_event();
+Xv_private void win_xmask_to_im();
+extern void win_change_property();
+extern Xv_object win_data();
+
+
 #define WIN_SET_FLAG(deaf, win, flag) \
 	((deaf) ? WIN_SET_DEAF(win, flag) : WIN_SET_LOOP(win, flag))
 #define WIN_IS_FLAG(deaf, win) ((deaf) ? WIN_IS_DEAF(win) : WIN_IS_LOOP(win))
@@ -508,7 +526,7 @@ window_set_cache_rect(window, rect)
 	}
 }
 
-Xv_private
+Xv_private void
 window_set_parent(window, parent)
     Xv_Window       window, parent;
 {
@@ -611,6 +629,7 @@ window_get_rescale_state(window)
 Xv_private void
 window_end_rescaling(window, state)
     Xv_Window       window;
+    int             state;
 {
     Window_info    *win = WIN_PRIVATE(window);
     win->being_rescaled = FALSE;
@@ -619,6 +638,7 @@ window_end_rescaling(window, state)
 Xv_private void
 window_start_rescaling(window, state)
     Xv_Window       window;
+    int             state;
 {
     Window_info    *win = WIN_PRIVATE(window);
     win->being_rescaled = TRUE;
@@ -636,6 +656,7 @@ window_start_rescaling(window, state)
 Xv_private void
 window_calculate_new_size(parent, window, state, new_width, new_height)
     Xv_Window       parent, window;
+    int             state;
     int            *new_width, *new_height;
 {
     Window_info    *win = WIN_PRIVATE(window);

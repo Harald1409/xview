@@ -24,6 +24,9 @@ static char     sccsid[] = "@(#)pw_read.c 20.24 93/06/28";
 #endif
 #include <pixrect/memvar.h>
 
+Xv_public int xv_read_internal(Pixrect *pr, int x, int y, int width,
+    int height, int op, Display *display, Drawable d, int sx, int sy);
+
 Xv_public int
 xv_read(pr, x, y, width, height, op, window, sx, sy)
     Pixrect        *pr;
@@ -40,7 +43,7 @@ xv_read(pr, x, y, width, height, op, window, sx, sy)
     } else if (PR_IS_SERVER_IMAGE(pr)) {
 	xv_rop((Xv_opaque)pr, x, y, width, height, op, (Pixrect *)window, sx, sy);
     } else {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING,
 		     XV_MSG("xv_read: attempting to read into an invalid object"),
 		 0);

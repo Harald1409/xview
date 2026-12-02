@@ -37,9 +37,7 @@ unsigned short icon_bits[]  = {
 #include "textdemo.icon"
                             };
 
-main(argc, argv)
-     int             argc;
-     char           *argv[];
+int main(int argc, char *argv[])
 {
   XGCValues       gcvalues;
   Xv_Font         font;
@@ -57,13 +55,13 @@ main(argc, argv)
 			    FRAME_LABEL, "Virtual Keyboard - Colors - Demo",
 			    NULL);
 
-  icon_image = (Server_image)xv_create(NULL,SERVER_IMAGE,
+  icon_image = (Server_image)xv_create((Xv_opaque)NULL,SERVER_IMAGE,
                                        XV_WIDTH,64,
                                        XV_HEIGHT,64,
                                        SERVER_IMAGE_BITS,icon_bits,
                                        NULL);
   
-  icon =  (Icon) xv_create(NULL,ICON,
+  icon =  (Icon) xv_create((Xv_opaque)NULL,ICON,
                           ICON_IMAGE, icon_image,
                           ICON_MASK_IMAGE, icon_image,
                           ICON_TRANSPARENT,TRUE,
@@ -99,6 +97,7 @@ main(argc, argv)
   
   xv_main_loop(frame);
   
+  return 0;
 }
 
 void

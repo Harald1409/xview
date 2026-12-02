@@ -57,6 +57,13 @@ static struct timeval ndet_signal_check;	/* Minimum select timeout */
 
 extern NTFY_CNDTBL *ntfy_cndtbl[NTFY_LAST_CND];
 
+pkg_private NTFY_ENUM ntfy_new_enum_conditions(
+    NTFY_CNDTBL *, NTFY_ENUM_FUNC, NTFY_ENUM_DATA);
+pkg_private NTFY_ENUM ntfy_new_paranoid_enum_conditions(
+    NTFY_CNDTBL *, NTFY_ENUM_FUNC, NTFY_ENUM_DATA);
+pkg_private int ndet_itimer_expired(
+    NTFY_CLIENT *, NTFY_CONDITION *);
+
 /* NOTE! This assumes NSIG is 32. Not very portable */
 /* ndet_prev_sigvec needs to start off at all zeros */
 #if !defined(SVR4) && !defined(__linux__)
@@ -89,7 +96,7 @@ pkg_private_data struct sigaction ndet_sigvec =
 #ifndef __linux__
 	{SA_RESTART, {ndet_signal_catcher}, {0}, {0,0}};
 #else
-	{ndet_signal_catcher,0,SA_RESTART,NULL}; /* handler,mask,flags,restorer */
+	{ndet_signal_catcher, {0}, SA_RESTART};
 #endif
 	static int      ndet_signal_code;
 	static ucontext_t *ndet_signal_context;
@@ -120,7 +127,7 @@ syscall(a)
 
 #endif				/* lint */
 
-static do_rpc = 0;
+static int do_rpc = 0;
 static int pipefds[2], pipe_started;
 
 extern          Notify_error

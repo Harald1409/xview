@@ -62,6 +62,7 @@ extern CHAR    **image;
 extern char    **screenmode;
 extern void     xv_tty_imagealloc();
 Xv_private void textsw_display_view();
+Pkg_private void textsw_do_resize();
 #ifdef SVR4
 extern int doremote;
 #endif

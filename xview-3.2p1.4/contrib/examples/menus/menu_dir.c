@@ -27,25 +27,26 @@
 
 Frame   frame;
 
+static void my_action_proc(Menu menu, Menu_item menu_item);
+static void my_event_proc(Canvas canvas, Event *event);
+static Menu_item add_path_to_menu(char *path);
+
 /*
  * main -
  *      Create a frame, canvas and menu.
  *      A canvas receives input in its canvas_paint_window().
  *      Its callback procedure calls menu_show().
  */
-main(argc,argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Canvas      canvas;
     extern void exit();
-    void        my_event_proc();
     Menu        menu;
-    Menu_item   mi, add_path_to_menu();
+    Menu_item   mi;
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME,
         FRAME_LABEL,            argv[1]? argv[1] : "cwd",
         FRAME_SHOW_FOOTER,      TRUE,
         NULL);
@@ -67,15 +68,13 @@ char    *argv[];
 
     window_fit(frame);
     window_main_loop(frame);
+    return 0;
 }
 
 /*
  * my_action_proc - display the selected item in the frame footer.
  */
-void
-my_action_proc(menu, menu_item)
-Menu    menu;
-Menu_item       menu_item;
+static void my_action_proc(Menu menu, Menu_item menu_item)
 {
     xv_set(frame,
         FRAME_LEFT_FOOTER,      xv_get(menu_item, MENU_STRING),
@@ -85,10 +84,7 @@ Menu_item       menu_item;
 /*
  * Call menu_show() to display menu on right mouse button push.
  */
-void
-my_event_proc(canvas, event)
-Canvas  canvas;
-Event *event;
+static void my_event_proc(Canvas canvas, Event *event)
 {
     if ((event_id(event) == MS_RIGHT) && event_is_down(event)) {
         Menu menu = (Menu)xv_get(canvas, WIN_CLIENT_DATA);
@@ -120,9 +116,7 @@ char *path;
  * recursive, a new menu is created for each subdirectory under the
  * original path.
  */
-Menu_item
-add_path_to_menu(path)
-char *path;
+static Menu_item add_path_to_menu(char *path)
 {
     DIR                 *dirp;
     struct dirent       *dp;
@@ -133,12 +127,12 @@ char *path;
 
     /* don't add a folder to the list if user can't read it */
     if (stat(path, &s_buf) == -1 || !(s_buf.st_mode & S_IREAD))
-        return NULL;
+        return (Menu_item)NULL;
     if (s_buf.st_mode & S_IFDIR) {
         int cnt = 0;
         if (!(dirp = opendir(path)))
             /* don't bother adding to list if we can't scan it */
-            return NULL;
+            return (Menu_item)NULL;
         next_menu = (Menu)xv_create(XV_NULL, MENU, NULL);
         while (dp = readdir(dirp))
             if (strcmp(dp->d_name, ".") && strcmp(dp->d_name, "..")) {
@@ -171,7 +165,7 @@ char *path;
         }
         return mi;
     }
-    return (Menu_item)xv_create(NULL, MENUITEM,
+    return (Menu_item)xv_create((Xv_opaque)NULL, MENUITEM,
         MENU_STRING,            getfilename(path),
         MENU_RELEASE,
         MENU_RELEASE_IMAGE,

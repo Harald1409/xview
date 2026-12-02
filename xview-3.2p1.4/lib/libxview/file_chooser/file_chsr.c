@@ -24,6 +24,8 @@ static char     sccsid[] = "@(#)file_chsr.c 1.60 93/06/28";
 #include <xview_private/i18n_impl.h>
 
 
+extern int xv_strcasecmp(char *, char *);
+
 /* private data key for internal objects */
 static Attr_attribute	FC_KEY = 0;
 

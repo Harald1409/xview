@@ -21,6 +21,7 @@ static char     sccsid[] = "@(#)font_get.c 20.31 93/06/28";
  */
 
 extern struct pr_size xv_pf_textwidth();
+Pkg_private int font_init_pixfont(Xv_font_struct *font_public);
 #ifdef OW_I18N
 extern struct pr_size xv_pf_textwidth_wc();
 #endif /*OW_I18N*/

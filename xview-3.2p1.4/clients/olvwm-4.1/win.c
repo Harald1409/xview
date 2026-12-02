@@ -24,6 +24,11 @@
 #include "i18n.h"
 #include "olwm.h"
 #include "win.h"
+
+extern void VirtualSelect(WinGeneric *, Bool);
+extern void VirtualChangeFocus(WinGeneric *, Bool);
+extern int ShowHelpWindow(int, int, int, char *);
+extern void ConfigureWindow(Display *, WinGeneric *, int, XWindowChanges *);
 #include "mem.h"
 #include "st.h"
 #include "notice.h"

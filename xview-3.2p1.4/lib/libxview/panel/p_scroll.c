@@ -15,14 +15,14 @@ static char     sccsid[] = "@(#)p_scroll.c 20.14 89/07/31 Copyr 1984 Sun Micro";
 
 static void     normalize_top(), normalize_bottom(),
                 normalize_left(), normalize_right();
-static          top_pair(), left_pair();
+static int      top_pair(), left_pair();
 
 /****************************************************************************/
 /* panel_scroll                                                             */
 /****************************************************************************/
 
 
-Pkg_private
+Pkg_private int
 panel_normalize_scroll(sb, offset, motion, vs)
     Scrollbar       sb;
     long unsigned   offset;
@@ -129,7 +129,7 @@ panel_normalize_scroll(sb, offset, motion, vs)
  * 
  * 
  */
-static
+static int
 top_pair(panel, target, low_ip, high_ip)
     Panel_info     *panel;
     int             target;
@@ -249,7 +249,7 @@ normalize_bottom(panel, pw, scrolling_up, offset)
     *offset = top;
 }
 
-static
+static int
 left_pair(panel, target, low_ip, high_ip)
     Panel_info     *panel;
     int             target;
@@ -364,7 +364,7 @@ normalize_right(panel, pw, scrolling_up, offset)
 /* panel_update_scrolling_size                                               */
 /*****************************************************************************/
 
-Pkg_private
+Pkg_private void
 panel_update_scrolling_size(client_panel)
     Panel           client_panel;
 {

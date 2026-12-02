@@ -6,6 +6,10 @@ static char     sccsid[] = "@(#)xgettext.c 1.10 91/09/14";
 
 #include "xgettext.h"
 
+#include <stdlib.h>
+#include <string.h>
+int is_symbol(char **, char *);
+int write_psffm(char *, char *);
 /*
  * gettext - extract strings from gettext() calls in a C language
  *           source file and create a psffm:
@@ -15,9 +19,6 @@ static char     sccsid[] = "@(#)xgettext.c 1.10 91/09/14";
 
 int	write_args(), get_arguments(),  sort_message(),
 	write_sorted_psffm();
-char	*calloc(), *malloc(), *realloc();
-char	*strcat(), *strcpy(), *strdup();
-
 void	process(), print_usage(), init_lists(), add_comment_to_domain(),
 	read_psffm();
 char	*consume_whitespace(), *consume_symbol(), *consume_comment(),
@@ -62,6 +63,7 @@ char	cfilename [MAXPATHLEN+1];
 char	linebuf[LINEBUF_SIZ];
 char	default_filepath[MAXPATHLEN+1];
 
+int
 main(argc, argv, envp)
     int argc;
     char **argv, **envp;
@@ -111,6 +113,7 @@ print_usage()
 	"       xgettext -h (HELP)\n");
 }
 
+void
 print_help()
 {
     fprintf(stderr, "\n");
@@ -211,7 +214,7 @@ get_arguments(argc, argv, envp)
 		exit (1);
 	    }
 
-	    if (*(++cp) != NULL) {
+	    if (*(++cp) != '\0') {
 	    	comment_cookie = strdup(cp);
 	    } else {
 		comment_cookie = strdup(**argv);
@@ -234,7 +237,7 @@ get_arguments(argc, argv, envp)
 		  "NULL message tag, try -m<tag>, exiting ...\n");
 		exit (1);
 	    }
-	    if (*(++cp) != NULL) {
+	    if (*(++cp) != '\0') {
 	    	message_string = strdup(cp);
 	    } else {
 		message_string = strdup(**argv);
@@ -258,7 +261,7 @@ get_arguments(argc, argv, envp)
 		exit (1);
 	    }
 
-	    if (*(++cp) != NULL) {
+	    if (*(++cp) != '\0') {
 	    	default_domain = strdup(cp);
 	    } else {
 		default_domain = strdup(**argv);
@@ -277,7 +280,7 @@ get_arguments(argc, argv, envp)
 		exit (1);
 	    }
 
-	    if (*(++cp) != NULL) {
+	    if (*(++cp) != '\0') {
 	    	file_path = strdup(cp);
 	    } else {
 		file_path = strdup(**argv);
@@ -308,7 +311,7 @@ get_arguments(argc, argv, envp)
 		  "NULL exclude file, try -x<xfile>, exiting ...\n");
 		exit (1);
 	    }
-	    if (*(++cp) != NULL) {
+	    if (*(++cp) != '\0') {
 	    	exclude_file = strdup(cp);
 	    } else {
 		exclude_file = strdup(**argv);
@@ -770,7 +773,7 @@ extract_comment(cpp)
 
     register char c, *dp, *cp = *cpp;
     static char *commentbuf = NULL; 
-    static bufsiz = 0; 
+    static int bufsiz = 0; 
     int offset;
 
     if (!commentbuf) {
@@ -915,7 +918,8 @@ write_comment (cp)
 
     comment = extract_comment(&cp);
     fprintf(commentfp, "%s\n", comment);
-    close (commentfp);
+    if (commentfp != defaultfp)
+        (void) fclose(commentfp);
     return (cp);
 }
 
@@ -1145,7 +1149,7 @@ get_list(domain)
  * make new list if domain not found
 */
  
-    if (domain[0] != NULL) {
+    if (domain[0] != '\0') {
         register struct list_head *head = &lists;
 	register int found;
 

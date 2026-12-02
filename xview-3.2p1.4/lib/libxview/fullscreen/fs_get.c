@@ -14,6 +14,9 @@ static char     sccsid[] = "@(#)fs_get.c 20.18 90/06/21";
 #include <xview_private/fs_impl.h>
 #include <xview_private/portable.h>
 
+void win_getinputmask(Xv_object window, Inputmask *im,
+                      Xv_opaque *nextwindownumber);
+
 /*VARARGS3*/ /*ARGSUSED*/
 /* Caller turns varargs into va_list that has already been va_start'd */
 Pkg_private     Xv_opaque

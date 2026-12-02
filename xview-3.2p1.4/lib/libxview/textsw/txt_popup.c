@@ -81,6 +81,13 @@ typedef enum {
     REMOVE_ITEM = 4
 } Match_panel_item_enum;
 
+Pkg_private Panel textsw_create_search_panel();
+Pkg_private Panel textsw_create_match_panel();
+Pkg_private Panel textsw_create_sel_line_panel();
+Pkg_private int textsw_get_selection();
+Pkg_private int textsw_func_selection_internal();
+extern int win_getrect();
+extern int win_setrect();
 Pkg_private int      STORE_FILE_POPUP_KEY;
 Pkg_private int      SAVE_FILE_POPUP_KEY;
 Pkg_private int      LOAD_FILE_POPUP_KEY;
@@ -101,9 +108,9 @@ Panel_item      include_panel_items[MAX_FILE_PANEL_ITEMS];
 Panel_item      search_panel_items[MAX_SEARCH_PANEL_ITEMS];
 Panel_item      match_panel_items[MAX_MATCH_PANEL_ITEMS];
 Panel_item      sel_line_panel_items[MAX_SEL_LINE_PANEL_ITEMS];
-Pkg_private     open_cmd_proc();
-Pkg_private     include_cmd_proc();
-Pkg_private     save_cmd_proc();
+Pkg_private int open_cmd_proc();
+Pkg_private int include_cmd_proc();
+Pkg_private int save_cmd_proc();
 static void     add_exten_item();
 static void     show_dot_files_proc();
 static int      fc_exten_func();
@@ -136,7 +143,7 @@ textsw_create_popup_frame(view, popup_type)
 {
     Frame           frame_parent = xv_get(VIEW_REP_TO_ABS(view), WIN_FRAME);
     Frame           popup_frame, base_frame;
-    Panel           panel = NULL;
+    Panel           panel = 0;
     char           *label;
 #ifdef OW_I18N
     int		    win_use_im = ((popup_type != TEXTSW_MENU_SEL_MARK_TEXT) &&
@@ -313,7 +320,7 @@ textsw_create_popup_frame(view, popup_type)
     notify_interpose_destroy_func(popup_frame,textsw_popup_destroy_func);
 }
 
-Pkg_private
+Pkg_private void
 textsw_get_and_set_selection(popup_frame, view, popup_type)
     Frame           popup_frame;
     Textsw_view_handle view;
@@ -328,7 +335,7 @@ textsw_get_and_set_selection(popup_frame, view, popup_type)
 #define PANEL_SET_VALUE		panel_set_value
 #endif
 
-    show_str[0] = NULL;
+    show_str[0] = '\0';
     xv_set(popup_frame, 
 	   XV_KEY_DATA, TEXTSW_CURRENT_POPUP_KEY, 
 	   FOLIO_REP_TO_ABS(FOLIO_FOR_VIEW(view)),
@@ -359,7 +366,7 @@ textsw_get_and_set_selection(popup_frame, view, popup_type)
 #undef PANEL_SET_VALUE
 }
 
-Pkg_private
+Pkg_private void
 textsw_set_dir_str(popup_type)
     int             popup_type;
 {
@@ -444,7 +451,7 @@ textsw_get_selection(view, first, last_plus_one, selected_str, max_str_len)
 	    selection.buf_len = max_str_len - 1;
 
 	STRNCPY(selected_str, selection.buf, selection.buf_len);
-	selected_str[selection.buf_len] = NULL;
+	selected_str[selection.buf_len] = '\0';
     }
     *first = selection.first;
     *last_plus_one = selection.last_plus_one;

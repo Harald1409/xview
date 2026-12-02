@@ -31,6 +31,7 @@ ttysw_becomeconsole(ttysw0)
 }
 
 /* NOT USED */
+int
 ttysw_cmd(ttysw_opaque, buf, buflen)
     caddr_t         ttysw_opaque;
     char           *buf;

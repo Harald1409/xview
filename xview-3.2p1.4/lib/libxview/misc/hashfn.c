@@ -16,6 +16,7 @@ static char     sccsid[] = "@(#)hashfn.c 20.12 93/06/28";
 
 #define hashfn_c
 
+#include <stdlib.h>
 #include <xview_private/hashfn.h>
 
 /*

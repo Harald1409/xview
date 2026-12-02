@@ -13,9 +13,7 @@
 
 #define GC_KEY  10 /* any arbitrary number -- used for XV_KEY_DATA */
 
-main(argc, argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Canvas      canvas;
@@ -65,6 +63,7 @@ char    *argv[];
      */
     xv_set(canvas, XV_KEY_DATA, GC_KEY, gc, NULL);
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

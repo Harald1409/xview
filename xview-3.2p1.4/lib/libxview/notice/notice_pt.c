@@ -49,6 +49,8 @@ extern struct pr_size xv_pf_textwidth_wc();
 extern struct pr_size xv_pf_textwidth();
 #endif
 Xv_private Time	xv_sel_get_last_event_time();
+Xv_private void win_getrect(Xv_object, Rect *);
+extern int input_imnull(struct inputmask *);
 
 /*
  * --------------------------- DISPLAY PROCS ------------------------
@@ -57,6 +59,7 @@ Xv_private Time	xv_sel_get_last_event_time();
 Pkg_private void     notice_build_button();
 Pkg_private int      notice_text_width();
 Pkg_private int      notice_button_width();
+Pkg_private int      notice_block_popup();
 static void     notice_paint_button();
 static void     notice_get_button_pin_points();
 static notice_buttons_handle notice_button_for_event();
@@ -104,7 +107,7 @@ va_dcl
     AVLIST_DECL;
 
     if (!client_window) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING,
 	     XV_MSG("NULL parent window passed to notice_prompt(). Not allowed."),
 	         ERROR_PKG, NOTICE,
@@ -115,7 +118,7 @@ va_dcl
     notice = (struct notice *) xv_calloc(1, sizeof(struct notice));
 
     if (!notice) {
-        xv_error(NULL,
+        xv_error(0,
             ERROR_STRING, 
 	    XV_MSG("Malloc failed."),
 	    ERROR_PKG, NOTICE,
@@ -149,7 +152,7 @@ va_dcl
 
     notice->event = (Event *) event;
     notice->client_window = client_window;
-    notice->owner_window = notice->fullscreen_window = NULL;
+    notice->owner_window = notice->fullscreen_window = 0;
 
     VA_START(valist, event);
     MAKE_AVLIST(valist, avlist);
@@ -194,7 +197,7 @@ Notice_info	*notice;
 {
     register Xv_Drawable_info 	*info;
     notice_buttons_handle 	button;
-    Cms				cms = NULL;
+    Cms				cms = 0;
     notice_buttons_handle 	current_button = NULL;
     notice_buttons_handle 	prev_button = NULL;
     notice_buttons_handle 	default_button = NULL;
@@ -223,7 +226,7 @@ Notice_info	*notice;
     Fullscreen			fs;
     Rect			notice_screen_rect;
     Xv_Window       		client_window = notice->client_window;
-    Xv_Window       		focus_window = NULL;
+    Xv_Window       		focus_window = 0;
     int      			leftoff, topoff;
     int				mouseless = FALSE, first_repaint_set = FALSE;
 
@@ -1060,6 +1063,8 @@ notice_paint_button(pw, button, invert, ginfo, three_d)
 static          notice_buttons_handle
 notice_button_for_event(notice, x, y)
     register notice_handle notice;
+    int x;
+    int y;
 {
     register notice_buttons_handle curr;
 

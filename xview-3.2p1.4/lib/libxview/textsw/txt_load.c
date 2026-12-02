@@ -49,6 +49,12 @@ Pkg_private Panel_item load_panel_items[];
 
 Pkg_private Textsw_view_handle text_view_frm_p_itm();
 Pkg_private Xv_Window frame_from_panel_item();
+Pkg_private int textsw_has_been_modified();
+Pkg_private int textsw_expand_filename();
+Pkg_private int textsw_change_directory();
+Pkg_private int textsw_load_file();
+Pkg_private int textsw_get_selection();
+
 
 
 static int
@@ -517,7 +523,7 @@ create_load_items(panel, view)
     char            current_dir_load_string[MAX_STR_LENGTH];
     int             dummy;
 
-    load_string[0] = NULL;
+    load_string[0] = '\0';
     (void) textsw_get_selection(view, &dummy, &dummy, load_string, MAX_STR_LENGTH);
  (void) getcwd(current_dir_load_string, MAX_STR_LENGTH); 
     load_panel_items[(int) DIR_STRING_ITEM] = panel_create_item(panel, PANEL_TEXT,

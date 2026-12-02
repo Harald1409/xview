@@ -25,6 +25,15 @@ static char     sccsid[] = "@(#)txt_field.c 20.31 93/06/28";
 #include <xview/frame.h>
 #include <xview/win_struct.h>
 #include <xview/win_screen.h>
+/* Private helpers used by field matching. */
+Pkg_private int textsw_inform_seln_svc();
+Pkg_private int textsw_find_pattern();
+Pkg_private Es_index ev_find_enclose_end_marker();
+Pkg_private Es_index ev_match_field_in_esh();
+Pkg_private void textsw_possibly_normalize_and_set_selection();
+Xv_public void textsw_set_selection();
+Pkg_private void textsw_record_match();
+
 #define    ONE_FIELD_LENGTH     2
 #define    MAX_SYMBOLS		8
 #define    NUM_OF_COL		2
@@ -75,6 +84,7 @@ Pkg_private int
 textsw_end_match_field(view, event_code, x, y)
     register Textsw_view_handle view;
     int             x, y;
+    unsigned        event_code;
 {
     Pkg_private int textsw_match_selection_and_normalize();
     register Textsw_folio folio = FOLIO_FOR_VIEW(view);
@@ -240,7 +250,7 @@ textsw_get_match_symbol(buf, buf_len, match_buf, match_buf_len, direction)
 
     *match_buf_len = 0;
     *direction = EV_FIND_DEFAULT;
-    match_buf[0] = NULL;
+    match_buf[0] = '\0';
 
     for (i = 0; i < NUM_OF_COL; i++) {
 	for (j = 0; j < MAX_SYMBOLS; j++) {
@@ -309,7 +319,7 @@ textsw_match_field(textsw, first, last_plus_one, symbol1, symbol1_len,
 
     if ((symbol1_len == 0) || (start_at == ES_CANNOT_SET)) {
 	*first = ES_CANNOT_SET;
-	return;
+	return (0);
     }
     if (symbol2_len == 0)
 	textsw_get_match_symbol(symbol1, symbol1_len,
@@ -317,7 +327,7 @@ textsw_match_field(textsw, first, last_plus_one, symbol1, symbol1_len,
 
     if ((symbol2_len == 0) || (symbol2_len != symbol1_len)) {
 	*first = ES_CANNOT_SET;
-	return;
+	return (0);
     }
     if ((direction == EV_FIND_BACKWARD) &&
 	(field_flag == TEXTSW_NOT_A_FIELD)) {
@@ -348,6 +358,7 @@ textsw_match_field(textsw, first, last_plus_one, symbol1, symbol1_len,
 
     }
 
+    return (0);
 }
 
 Pkg_private int
@@ -447,7 +458,7 @@ textsw_match_selection_and_normalize(view, start_marker, field_flag)
 	if (str_length == MAX_STR_LENGTH)
 	    str_length--;
 
-	buf[str_length] = NULL;
+	buf[str_length] = '\0';
 
 	if (field_flag == TEXTSW_NOT_A_FIELD) {
 	    if (str_length > ONE_FIELD_LENGTH) {

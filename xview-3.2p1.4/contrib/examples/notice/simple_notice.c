@@ -7,9 +7,7 @@
 
 Panel       panel;
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Xv_opaque   my_notify_proc();
@@ -32,6 +30,7 @@ char    *argv[];
 
     /* start window event processing */
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

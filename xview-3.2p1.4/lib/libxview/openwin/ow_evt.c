@@ -26,6 +26,7 @@ static char     sccsid[] = "@(#)ow_evt.c 1.30 93/06/28";
  */
 Pkg_private Notify_value openwin_event();
 Pkg_private Notify_value openwin_view_event();
+Pkg_private int openwin_rescale(Openwin, int);
 
 /*-------------------Function Definitions-------------------*/
 

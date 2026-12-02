@@ -133,6 +133,8 @@ static Font_locale_info         *fs_locales = NULL;
 #endif
 
 Xv_private Xv_Font xv_font_with_name();
+Pkg_private int font_free_font_return_attr_strings();
+extern int xv_mem_destroy();
 static void     font_default_font();
 static char    *font_default_font_from_scale();
 static char    *font_determine_font_name();
@@ -144,8 +146,8 @@ static char	*font_strip_name();
 static int	font_delim_count();
 static XID font_try_misc_name();
 static Font_locale_info *find_font_locale_info();
-static int	font_setup_known_families();
-static int	font_setup_known_styles();
+static void font_setup_known_families();
+static void font_setup_known_styles();
 static void	font_init_known_families();
 static void	font_init_known_styles();
 static void	font_init_sizes();
@@ -355,7 +357,7 @@ static Wildcards known_wildcards[] = {
     NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL
 };
 
-static int font_setup_defaults(Font_locale_info	*linfo);
+static void font_setup_defaults(Font_locale_info *linfo);
 static int font_construct_name(Font_return_attrs font_attrs);
 static int font_init_create_attrs(Font_return_attrs font_attrs);
 
@@ -863,7 +865,7 @@ font_init(parent_public, font_public, avlist)
      */
     linfo = find_font_locale_info(server, avlist);
     if (!linfo) {
-       xv_error(NULL, 
+       xv_error(0, 
 	  ERROR_STRING, "Unable to find font locale information", 
 	  ERROR_PKG, FONT, 
 	  NULL);
@@ -940,7 +942,7 @@ font_init(parent_public, font_public, avlist)
 	    (void) sprintf(dummy, XV_MSG("Cannot load font set '%s'"),
 		    message_name);
 
-	    xv_error(NULL,
+	    xv_error(0,
 	        ERROR_STRING, dummy,
 	        ERROR_PKG, FONT,
 	        0);
@@ -965,7 +967,7 @@ font_init(parent_public, font_public, avlist)
 	    (void) sprintf(dummy, XV_MSG("Cannot load font '%s'"),
 		       (my_attrs.orig_name) ? my_attrs.orig_name 
 					: my_attrs.name);
-	    xv_error(NULL,
+	    xv_error(0,
 		 ERROR_STRING, dummy,
 		 ERROR_PKG, FONT,
 		 0);
@@ -1321,7 +1323,7 @@ font_init(parent_public, font_public, avlist)
 	    (void) sprintf(dummy, XV_MSG("Cannot load font '%s'"),
 		       (my_attrs.orig_name) ? my_attrs.orig_name 
 					: my_attrs.name);
-	    xv_error(NULL,
+	    xv_error(0,
 		 ERROR_STRING, dummy,
 		 ERROR_PKG, FONT,
 		 0);
@@ -1666,7 +1668,7 @@ xv_font_with_name(server, name)
 
 
     if (font_public == NULL)
-        xv_error(NULL,
+        xv_error(0,
             ERROR_SEVERITY, ERROR_RECOVERABLE,
             ERROR_STRING,
                 XV_MSG("Unable to open default font set \n"),            NULL);
@@ -2178,7 +2180,7 @@ font_rescale_from_font(font, scale, attrs)
 
 	sprintf(dummy, XV_MSG("Bad scale value:%d"), 
 			(int)scale);
-	xv_error(NULL,
+	xv_error(0,
 	        ERROR_STRING, dummy,
 	        ERROR_PKG, FONT,
 	        0);
@@ -2310,7 +2312,7 @@ font_rescale_from_font(font, scale, attrs)
 	char	dummy[128];
 
 	sprintf(dummy, "Bad scale value:%d", (int)scale);
-	xv_error(NULL,
+	xv_error(0,
 	        ERROR_STRING, dummy,
 	        ERROR_PKG, FONT,
 	        0);
@@ -2614,7 +2616,7 @@ font_find_font(parent_public, pkg, avlist)
 
     linfo = find_font_locale_info(server, avlist);
     if (!linfo) {
-	xv_error(NULL,
+	xv_error(0,
 	    ERROR_STRING, "Unable to find font locale information",
 	    ERROR_PKG, FONT,
 	    NULL);
@@ -3328,7 +3330,7 @@ Font_locale_info	*linfo;
 
 }
 
-static int
+static void
 font_setup_known_families(linfo)
 Font_locale_info	*linfo;
 {
@@ -3419,7 +3421,7 @@ Font_locale_info	*linfo;
 	 * This might be because of recursive family definitions
 	 */
 	if (null_entry_found && (numresolved == oldresolved))  {
-            xv_error(NULL,
+            xv_error(0,
                     ERROR_STRING, 
 			XV_MSG("Initialization of font families failed. Possible recursive family definition"),
                     ERROR_PKG, FONT,
@@ -3437,14 +3439,14 @@ Font_locale_info	*linfo;
     }
 }
 
-static int
+static void
 font_setup_known_styles(linfo)
 Font_locale_info	*linfo;
 {
     font_init_known_styles(linfo);
 }
 
-static int
+static void
 font_setup_defaults(linfo)
 Font_locale_info	*linfo;
 {
@@ -3983,7 +3985,7 @@ font_attrs_name:
 
 	/* If rescaling failed, return error code */
 	if ((font_name == NULL) || (strlen(font_name) == 0))  {
-	    xv_error(NULL,
+	    xv_error(0,
 		ERROR_STRING, "Attempt to rescale from font failed",
 		ERROR_PKG, FONT,
 		0);
@@ -4058,7 +4060,7 @@ font_attrs_name:
                 sprintf(dummy, 
 	            XV_MSG("Font style %s is not known, using default style instead"),
                             font_attrs->style);
-                xv_error(NULL,
+                xv_error(0,
                     ERROR_STRING, dummy,
                     ERROR_PKG, FONT,
                     0);
@@ -4075,7 +4077,7 @@ font_attrs_name:
 	        (void) sprintf(dummy, 
 			XV_MSG("Cannot load font '%s'"), 
 			font_name);
-	        xv_error(NULL,
+	        xv_error(0,
 		         ERROR_STRING, dummy,
 		         ERROR_PKG, FONT,
 		         0);
@@ -4091,7 +4093,7 @@ font_attrs_name:
     }
 
     if (!font_attrs->names)  {
-        xv_error(NULL,
+        xv_error(0,
             ERROR_STRING, XV_MSG("Failed to find font names"),
             ERROR_PKG, FONT,
             0);
@@ -4168,7 +4170,7 @@ Font_return_attrs	font_attrs;
 
 	        sprintf(dummy, 
 			XV_MSG("Attempt to rescale from font failed"));
-	        xv_error(NULL,
+	        xv_error(0,
 		     ERROR_STRING, dummy,
 		     ERROR_PKG, FONT,
 		     0);
@@ -4192,7 +4194,7 @@ Font_return_attrs	font_attrs;
                 sprintf(dummy, 
 	            XV_MSG("Font style %s is not known, using default style instead"),
                             font_attrs->style);
-                xv_error(NULL,
+                xv_error(0,
                     ERROR_STRING, dummy,
                     ERROR_PKG, FONT,
                     0);
@@ -4209,7 +4211,7 @@ Font_return_attrs	font_attrs;
 	        (void) sprintf(dummy, 
 			XV_MSG("Cannot load font '%s'"), 
 			font_name);
-	        xv_error(NULL,
+	        xv_error(0,
 		         ERROR_STRING, dummy,
 		         ERROR_PKG, FONT,
 		         0);
@@ -4219,7 +4221,7 @@ Font_return_attrs	font_attrs;
     }
 
     if (!font_attrs->name)  {
-        xv_error(NULL,
+        xv_error(0,
             ERROR_STRING, XV_MSG("Failed to construct font name"),
             ERROR_PKG, FONT,
             0);

@@ -7,6 +7,7 @@
 #include <xview/canvas.h>
 #include <xview/font.h>
 #include <xview/xv_xrect.h>
+#include <time.h>
 
 #ifdef SVR4
 #define srandom( SEED )		srand( SEED )
@@ -28,9 +29,7 @@ char *font_names[] = {
 };
 Xv_Font fonts[sizeof(font_names)/ sizeof(char *)];
 
-main(argc, argv)
-int      argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Display     *dpy;
     Frame       frame;
@@ -70,6 +69,7 @@ char    *argv[];
 
     srandom(time(0));
     xv_main_loop(frame);
+    return 0;
 }
 
 void

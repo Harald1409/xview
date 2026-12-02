@@ -107,6 +107,8 @@ extern	NTFY_CLIENT *ndis_client_latest;/* Latest Notify_client=>NTFY_CLIENT
 extern	Notify_value (*ndis_scheduler)(); /* The scheduler */
 extern	Notify_value ndis_default_scheduler(); /* The default scheduler */
 extern	Notify_value ndis_special_client_scheduler(); /* The special client scheduler */
+extern void ndis_set_special_client(Notify_client);
+extern void ndis_unset_special_client();
 extern	Notify_value ndis_default_prioritizer(); /* Default prioritizer */
 
 /*

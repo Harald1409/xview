@@ -18,6 +18,8 @@ static char     sccsid[] = "@(#)pw_cms.c 20.31 93/06/28";
 #include <xview_private/draw_impl.h>
 #include <xview/cms.h>
 
+Xv_private void window_set_cms_data(Xv_Window, Xv_cmsdata *);
+
 extern Attr_attribute xv_cms_name_key;
 
 Xv_public int

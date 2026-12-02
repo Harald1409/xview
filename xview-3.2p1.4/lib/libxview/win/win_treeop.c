@@ -29,6 +29,7 @@ static char     sccsid[] = "@(#)win_treeop.c 20.55 93/06/28";
 #include <xview/screen.h>
 
 Xv_object       win_data();
+extern void window_set_parent();
 
 Xv_private void win_set_parent();
 
@@ -197,6 +198,7 @@ win_set_parent(window, parent, x, y)
     XReparentWindow(display, xv_xid(info), xv_xid(parent_info), x, y);
 }
 
+void
 win_insert(window)
     Xv_object       window;
 {
@@ -206,6 +208,7 @@ win_insert(window)
     XMapWindow(xv_display(info), xv_xid(info));
 }
 
+void
 win_insert_in_front(window)
     Xv_object       window;
 {
@@ -215,6 +218,7 @@ win_insert_in_front(window)
     XMapRaised(xv_display(info), xv_xid(info));
 }
 
+void
 win_remove(window)
     Xv_object       window;
 {

@@ -542,7 +542,7 @@ va_dcl
     char		*attr_name;
 
     if (!pkg)  {
-	return;
+	return 0;
     }
 
     VA_START(list, pkg);

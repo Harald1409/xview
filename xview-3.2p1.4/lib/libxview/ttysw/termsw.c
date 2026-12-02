@@ -42,6 +42,8 @@ static char     sccsid[] = "@(#)termsw.c 1.59 93/06/28";
 #define HELP_INFO(s) XV_HELP_DATA, s,
 
 extern char    *getenv();
+Pkg_private int ttysw_cooked_echo_cmd();
+Xv_private void textsw_register_view();
 extern caddr_t  textsw_checkpoint_undo();
 extern Xv_opaque xv_pf_open();
 Bool            defaults_get_boolean();
@@ -122,7 +124,7 @@ static Defaults_pairs auto_indent_pairs[] = {
 
 
 
-static
+static int
 termsw_layout(termsw_public, termsw_view_public, op, d1, d2, d3, d4, d5)
     Termsw          termsw_public;
     Xv_Window       termsw_view_public;
@@ -1184,6 +1186,7 @@ termsw_caret_cleared()
 }
 
 /* NOT USED */
+void
 termsw_caret_rendered()
 {
     caret_cleared = FALSE;
@@ -1193,6 +1196,7 @@ termsw_caret_rendered()
  * this only returns correct value the next time
  */
 /* NOT USED */
+int
 termsw_caret_invalid()
 {
     short           ret = caret_cleared;

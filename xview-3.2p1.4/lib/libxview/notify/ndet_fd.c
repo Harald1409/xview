@@ -17,17 +17,11 @@ static char     sccsid[] = "@(#)ndet_fd.c 20.14 93/06/28 Copyr 1985 Sun Micro";
 
 #include <xview_private/ntfy.h>
 #include <xview_private/ndet.h>
-#ifdef SVR4
 #include <unistd.h>
-#endif /* SVR4 */
 
 /* performance: global cache of getdtablesize() */
 extern int      dtablesize_cache;
-#ifdef SVR4
 #define GETDTABLESIZE_MAX() (int)sysconf(_SC_OPEN_MAX)
-#else
-#define GETDTABLESIZE_MAX() getdtablesize()
-#endif /* SVR4 */
 #define GETDTABLESIZE() \
   (dtablesize_cache ? dtablesize_cache : \
    (dtablesize_cache = (GETDTABLESIZE_MAX() >= FD_SETSIZE \

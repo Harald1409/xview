@@ -26,6 +26,8 @@ static char     sccsid[] = "@(#)win_bell.c 20.20 93/06/28";
 #include <X11/Xlib.h>
 #include <xview_private/draw_impl.h>
 
+extern void win_getsize();
+
 Xv_private void win_beep();
 
 /* Bell cached defaults */
@@ -43,6 +45,7 @@ static Defaults_pairs bell_types[] = {
 /*
  * Ring bell and flash window
  */
+void
 win_bell(window, tv, pw)
     Xv_object       window;
     struct timeval  tv;
@@ -82,6 +85,7 @@ win_bell(window, tv, pw)
     }
 }
 
+void
 win_blocking_wait(wait_tv)
     struct timeval  wait_tv;
 {

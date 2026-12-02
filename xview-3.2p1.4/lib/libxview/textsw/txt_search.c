@@ -28,6 +28,16 @@ static char     sccsid[] = "@(#)txt_search.c 20.45 93/06/28";
 #include <xview/pixwin.h>
 #include <xview/win_struct.h>
 #include <xview/win_screen.h>
+/* Declarations for Textsw search and replacement helpers. */
+Pkg_private int textsw_get_selection();
+Pkg_private int textsw_find_pattern();
+Pkg_private void textsw_possibly_normalize_and_set_selection();
+Xv_public void textsw_set_selection();
+Pkg_private void textsw_record_find();
+Xv_public Textsw_index textsw_replace();
+Pkg_private Ev_mark_object textsw_add_mark_internal();
+Xv_public void textsw_normalize_view();
+
 
 #define		MAX_DISPLAY_LENGTH	50
 #define   	MAX_STR_LENGTH		1024
@@ -364,11 +374,11 @@ create_search_items(panel, view)
 
 
 
-    search_string[0] = NULL;
+    search_string[0] = '\0';
     (void) textsw_get_selection(view, &dummy, &dummy, search_string,
 				MAX_STR_LENGTH);
 
-    direction_menu = xv_create(NULL, MENU,
+    direction_menu = xv_create(0, MENU,
 			       MENU_ITEM,
 			       MENU_STRING, forward,
 			       MENU_VALUE, 1,
@@ -462,7 +472,7 @@ create_search_items(panel, view)
 			  HELP_INFO("textsw:wrap")
 			  0);
 
-    if (search_string[0] != NULL)
+    if (search_string[0] != '\0')
 	xv_set(panel, PANEL_CARET_ITEM,
 	       search_panel_items[(int) REPLACE_STRING_ITEM], 0);
     else {

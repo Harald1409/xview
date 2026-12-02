@@ -14,6 +14,9 @@ static char     sccsid[] = "@(#)scrn_lyout.c 20.26 93/06/28";
 #include <xview_private/scrn_impl.h>
 #include <xview/rect.h>
 #include <xview/frame.h>
+#include <xview_private/windowimpl.h>
+
+Xv_private void win_getsize(Xv_object window, Rect *rect);
 
 
 /*ARGSUSED*/
@@ -23,10 +26,7 @@ screen_layout(root, child, op, d1, d2, d3, d4, d5)
     register Xv_Window root;
     register Xv_Window child;
     Window_layout_op op;
-/* Alpha compatibility, mbuck@debian.org */
-#if defined(__alpha) || defined(__amd64__)
     unsigned long *d1, *d2, *d3, *d4, *d5;
-#endif
 {
     int             top_level = (int) xv_get(child,
 					     (Attr_attribute)WIN_TOP_LEVEL);

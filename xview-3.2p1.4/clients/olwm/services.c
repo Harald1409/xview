@@ -11,6 +11,7 @@
 
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <errno.h>
 #include <sys/time.h>
@@ -38,6 +39,18 @@
 #include "resources.h"
 #include "error.h"
 #include "dsdm.h"
+/* External OLWM operations used by service callbacks. */
+extern void Exit(Display *);
+extern void UseNoticeBoxSync(Display *, int, NoticeBox *, void (*)());
+extern void ClientOpenCloseToggle(Client *, Time);
+extern void ClientFullRestoreSizeToggle(Client *, Time);
+extern void ClientMove(Client *, XEvent *);
+extern void ClientResize(Client *, XEvent *, WhichResize, void (*)(), void *);
+extern void ClientBack(Client *);
+extern void ClientRefresh(Client *);
+extern void ClientFlashOwner(Client *);
+extern void VisitPinnedMenuClients();
+
 
 
 extern	char		*getenv();

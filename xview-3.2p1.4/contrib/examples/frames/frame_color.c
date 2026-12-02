@@ -8,9 +8,7 @@
 #include <xview/panel.h>
 #include <xview/cms.h>
 
-main(argc, argv)
-    int 	  argc;
-    char 	**argv;
+int main(int argc, char **argv)
 {
     Frame         frame;
     Panel         panel;
@@ -18,11 +16,11 @@ main(argc, argv)
 
     (void)xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, 0);
 
-    frame = (Frame)xv_create(NULL, FRAME, 
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, 
 	FRAME_LABEL,		argv[0],
 	NULL);
 
-    cms = xv_create(NULL, CMS,
+    cms = xv_create((Xv_opaque)NULL, CMS,
 	CMS_SIZE,		CMS_CONTROL_COLORS + 1,
 	CMS_CONTROL_CMS,	True,
 	CMS_NAMED_COLORS,	"red", NULL,
@@ -36,6 +34,7 @@ main(argc, argv)
         NULL);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 

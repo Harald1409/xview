@@ -492,6 +492,7 @@ void
 olgx_draw_menu_mark(info, win, x, y, state, fill_in)
     Graphics_info  *info;
     Window          win;
+    int             x, y;
     int             state, fill_in;
 {
     char            string[3];

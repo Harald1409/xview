@@ -20,8 +20,9 @@ static char     sccsid[] = "@(#)xv_text.c 20.26 89/07/31";
 
 PIXFONT        *xv_pf_sys;
 
-extern          xv_pf_ttext(), xv_pf_text();
+extern int      xv_pf_ttext(), xv_pf_text();
 extern struct pr_size xv_pf_textwidth();
+extern Pixfont *xv_pf_open();
 
 Xv_public int
 pw_char(pw, xw, yw, op, pixfont, c)
@@ -33,8 +34,8 @@ pw_char(pw, xw, yw, op, pixfont, c)
     char            str[2];
 
     str[0] = c;
-    str[1] = NULL;
-    (void) xv_text(pw, xw, yw, op, (Xv_opaque)pixfont, str);
+    str[1] = 0;
+    return xv_text(pw, xw, yw, op, (Xv_opaque)pixfont, str);
 }
 
 Xv_public int
@@ -53,7 +54,7 @@ xv_ttext(window, xbasew, ybasew, op, pixfont, str)
     int             len;
 
     if ((len = strlen(str)) == 0) {
-	return;
+	return XV_OK;
     }
 
     DRAWABLE_INFO_MACRO(window, info);
@@ -74,6 +75,7 @@ xv_ttext(window, xbasew, ybasew, op, pixfont, str)
     font = (XID) xv_get(pixfont, XV_XID);
     XSetFont(display, gc, font);
     XDrawString(display, d, gc, xbasew, ybasew, str, len);
+    return XV_OK;
 }
 
 Xv_public int
@@ -97,7 +99,7 @@ xv_text(window, xbasew, ybasew, op, pixfont, str)
     gc = xv_find_proper_gc(display, info, PW_TEXT);
 
     if ((len = strlen(str)) == 0) {
-	return;
+	return XV_OK;
     }
 
     /* SunView1.X incompatibility: NULL pixfont meant use system_font. */
@@ -120,6 +122,7 @@ xv_text(window, xbasew, ybasew, op, pixfont, str)
 	XDrawImageString(display, d, gc, xbasew, ybasew, str, len);
     } else
 	XDrawString(display, d, gc, xbasew, ybasew, str, len);
+    return XV_OK;
 }
 
 Xv_public int
@@ -152,7 +155,7 @@ xv_glyph_char(window, x, y, width, height, pixfont, c, color_index)
     display = xv_display(info);
     d = (Drawable) xv_xid(info);
     s[0] = c;
-    s[1] = NULL;
+    s[1] = 0;
     gc = xv_find_proper_gc(display, info, PW_TEXT);
     gc1 = xv_find_proper_gc(display, info, PW_ROP_NULL_SRC);
     /*
@@ -169,6 +172,7 @@ xv_glyph_char(window, x, y, width, height, pixfont, c, color_index)
 
     XFillRectangle(display, d, gc1, x, y, width, height);
     XDrawString(display, d, gc, x, y, s, 1);
+    return XV_OK;
 }
 
 /*
@@ -191,4 +195,5 @@ pw_pfsysopen()
 Xv_public int
 pw_pfsysclose()
 {
+    return XV_OK;
 }

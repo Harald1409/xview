@@ -1,0 +1,35 @@
+XView / OLvWM - Debian Package Build Instructions
+==================================================
+
+1. Enter the source directory
+-----------------------------
+
+    cd ~/Projects/xview/xview-3.2p1.4
+
+2. (Optional) Clean previous build products
+--------------------------------------------
+
+    make clean
+
+3. Build all binary Debian packages
+------------------------------------
+
+    dpkg-buildpackage -us -uc -b
+
+To save the build output in a log file:
+
+    set -o pipefail
+    dpkg-buildpackage -us -uc -b 2>&1 | tee /tmp/xview-build.log
+
+4. Locate the resulting packages
+---------------------------------
+
+The generated .deb packages are placed in ~/Projects/xview:
+
+    ls -lh ~/Projects/xview/*.deb
+
+Build options:
+    -us    Do not sign the source package.
+    -uc    Do not sign the changes file.
+    -b     Build binary packages only.
+

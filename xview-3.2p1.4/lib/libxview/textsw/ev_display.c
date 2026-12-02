@@ -41,7 +41,18 @@ Pkg_private int      ev_remove_op_bdry();
 Pkg_private unsigned ev_op_bdry_info(), ev_op_bdry_info_merge();
 Pkg_private Es_index ev_line_start();
 Pkg_private Op_bdry_handle ev_add_op_bdry();
+Pkg_private int ev_xy_in_view();
 Pkg_private void ev_extend_to_view_bottom();
+
+/* Helpers defined in other textsw and entity-stream source files. */
+Pkg_private void ev_update_view_display();
+Pkg_private unsigned ev_span();
+Pkg_private void ev_lt_paint();
+Pkg_private void ev_display_line();
+Pkg_private Es_index es_bounds_of_gap();
+Pkg_private int es_make_buf_include_index();
+Xv_public int win_set_clip();
+extern void rect_intersection();
 
 Pkg_private Es_index ev_index_for_line();
 Pkg_private struct ei_process_result ev_display_internal();

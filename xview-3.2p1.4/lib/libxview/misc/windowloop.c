@@ -14,6 +14,16 @@ static char     sccsid[] = "@(#)windowloop.c 20.25 93/06/28";
 #include <xview/xview.h>
 #include <xview/frame.h>
 #include <xview/fullscreen.h>
+#include <xview/win_notify.h>
+#include <xview/win_input.h>
+
+/* Internal window and input functions not declared in public headers. */
+extern int input_imnull(struct inputmask *);
+extern Xv_object input_readevent(Xv_object, Event *);
+extern int win_lockdata(Xv_object);
+extern int win_unlockdata(Xv_object);
+extern int win_grabio(Xv_object);
+extern int win_releaseio(Xv_object);
 
 static short    no_return /* = FALSE */ ;
 static Xv_opaque return_value;

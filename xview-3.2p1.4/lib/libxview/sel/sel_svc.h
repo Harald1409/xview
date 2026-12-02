@@ -51,6 +51,9 @@
  * routines & data for keeping track of the state of the function keys
  */
 
+Xv_private int server_get_seln_function_pending();
+Xv_private void server_set_seln_function_pending();
+
 #define selection_function_pending(server)	\
 				     server_get_seln_function_pending(server)
 #define seln_function_clear(server)		\

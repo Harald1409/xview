@@ -19,6 +19,9 @@ static	char	sccsid[] = "@(#) mem.c 26.1 90/08/14 Crucible";
 #include <malloc.h>
 #include <memory.h>
 #include <stdio.h>
+#include <stdlib.h>
+
+void ErrorGeneral(char *txt);
 #include <sys/types.h>
 
 void *
@@ -63,6 +66,7 @@ void *p;
 		free(p);
 }
 
+void
 ErrorGeneral(txt)
 char	*txt;
 {

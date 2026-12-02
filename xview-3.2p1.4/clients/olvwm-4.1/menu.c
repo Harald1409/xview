@@ -51,6 +51,14 @@
 
 extern unsigned int FindModifierMask();
 
+extern void ClientFront(Client *);
+extern void VisitPinnedMenuClients(void (*)(), void *);
+extern int ShowHelpWindow(int, int, int, char *);
+extern SemanticAction FindKeyboardAction(Display *, XEvent *);
+extern void KeyBeep(Display *, XKeyEvent *);
+extern SemanticAction ResolveMouseBinding(Display *, XEvent *, unsigned long);
+
+
 /* Locals */
 static XEvent lastPress;
 static int  lastX, lastY, minX;
@@ -1989,7 +1997,7 @@ MenuHandleKeyEvent(dpy, pevent, win, closure)
 	break;
       case ACTION_NONE:
 	if (! keyEventToItem(dpy, (XKeyEvent *) pevent))
-	    KeyBeep(dpy, pevent);
+	    KeyBeep(dpy, (XKeyEvent *)pevent);
 	break;
       case ACTION_HELP:
 	menuHelpCommand(dpy, (XKeyEvent *) pevent, closure);

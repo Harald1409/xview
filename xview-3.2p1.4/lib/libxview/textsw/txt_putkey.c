@@ -21,6 +21,14 @@ static char     sccsid[] = "@(#)txt_putkey.c 20.19 93/06/28";
 
 extern int      errno;
 
+/* Cross-file declarations used by PUT processing. */
+Pkg_private int textsw_inform_seln_svc();
+Pkg_private void ev_remove_finger();
+Xv_public void textsw_set_selection();
+Pkg_private int ev_delete_span();
+Pkg_private void textsw_stuff_selection();
+
+
 Pkg_private Ev_finger_handle ev_add_finger();
 Pkg_private int      ev_get_selection();
 Pkg_private Es_handle textsw_esh_for_span();

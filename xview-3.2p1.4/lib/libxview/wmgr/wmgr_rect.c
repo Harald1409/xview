@@ -16,6 +16,13 @@ static char     sccsid[] = "@(#)wmgr_rect.c 20.20 93/06/28 Copyr 1985 Sun Micro"
 
 #include <xview/wmgr.h>
 
+/* Cross-module window operation declarations. */
+Xv_private void win_setrect();
+Xv_private void win_getrect();
+void win_lockdata();
+void win_unlockdata();
+
+
 Xv_public void
 wmgr_completechangerect(
 		   window, rectnew, rectoriginal, parentprleft, parentprtop)

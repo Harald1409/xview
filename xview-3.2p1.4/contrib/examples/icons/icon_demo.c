@@ -16,28 +16,26 @@ unsigned short closed_bits[] =  {
 #include "closed.icon"
 };
 
-main(argc, argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame               frame;
     Panel               panel;
     Server_image        open_image, closed_image;
     Icon                icon;
-    void                close_frame();
+    void close_frame(Panel_item item, Event *event);
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
     frame = (Frame)xv_create(XV_NULL, FRAME, NULL);
     panel = (Panel)xv_create(frame, PANEL, NULL);
 
-    open_image = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    open_image = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,               64,
         XV_HEIGHT,              64,
         SERVER_IMAGE_BITS,      open_bits,
         NULL);
 
-    closed_image = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    closed_image = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,               64,
         XV_HEIGHT,              64,
         SERVER_IMAGE_BITS,      closed_bits,
@@ -58,12 +56,10 @@ char    *argv[];
     window_fit(panel);
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }
 
-void
-close_frame(item, event)
-Panel_item item;
-Event *event;
+void close_frame(Panel_item item, Event *event)
 {
     Frame frame = (Frame)xv_get(xv_get(item, 
         PANEL_PARENT_PANEL), XV_OWNER);

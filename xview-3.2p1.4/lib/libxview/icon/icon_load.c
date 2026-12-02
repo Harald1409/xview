@@ -30,6 +30,13 @@ static char     sccsid[] = "@(#)icon_load.c 20.11 89/04/09";
 #include <xview_private/pw_impl.h>
 #include <xview/icon_load.h>
 
+Xv_private int xv_rop_mpr_internal(
+    Display *display, Drawable d, GC gc,
+    int x, int y, int width, int height,
+    Xv_opaque src, int xr, int yr,
+    Xv_Drawable_info *dest_info, short mpr_bits);
+
+
 #define NULL_PIXRECT	((struct pixrect *)0)
 #define NULL_PIXFONT	((struct pixfont *)0)
 extern Pixrect *xv_mem_create();
@@ -196,7 +203,7 @@ icon_read_pr(fd, header, pr)
 		break;
 #endif
 	      default:
-		xv_error(NULL,
+		xv_error(0,
 			 ERROR_SEVERITY, ERROR_NON_RECOVERABLE,
 			 ERROR_STRING,
 			     XV_MSG("icon file header valid bits not 16 or 32"),
@@ -250,7 +257,7 @@ icon_load_svrim(from_file, error_msg)
 
     fd = icon_open_header(from_file, error_msg, &header);
     if (fd == NULL)
-	return (NULL);
+	return (0);
     /*
      * Allocate the memory pixrect and read the actual bits making up the icon.
      */
@@ -278,7 +285,7 @@ icon_load_svrim(from_file, error_msg)
     xv_set_gc_op(display, info, gc, PIX_SRC, XV_USE_CMS_FG, XV_DEFAULT_FG_BG);
     XSetPlaneMask(display, gc, (0x1 << mpr->pr_depth) - 1);
     xv_rop_mpr_internal(display, xv_xid(info), gc,
-	0, 0, mpr->pr_width, mpr->pr_height, mpr, 0, 0, info, TRUE);
+	0, 0, mpr->pr_width, mpr->pr_height, (Xv_opaque) mpr, 0, 0, info, TRUE);
     xv_free(mpr);
 
 Return:

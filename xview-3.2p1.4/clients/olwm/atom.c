@@ -87,8 +87,8 @@ Atom	AtomRightIMStatus;
  * InitAtoms -- initialize the atoms needed to communicate with Open
  *	Look clients
  */
-InitAtoms(dpy)
-Display	*dpy;
+void
+InitAtoms(Display *dpy)
 {
 	/* ICCCM specific flags */
 	AtomColorMapWindows = XInternAtom(dpy, "WM_COLORMAP_WINDOWS", False);

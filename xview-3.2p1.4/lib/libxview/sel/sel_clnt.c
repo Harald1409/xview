@@ -14,6 +14,7 @@ static char     sccsid[] = "@(#)sel_clnt.c 20.41 93/06/29";
 #include <xview_private/portable.h>
 #include <xview/server.h>
 #include <xview_private/seln_impl.h>
+#include <xview_private/sel_impl.h>
 #include <sys/stat.h>
 #include <sys/file.h>
 #include <xview/sel_compat.h>

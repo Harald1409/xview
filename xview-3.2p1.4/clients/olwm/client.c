@@ -32,6 +32,7 @@
 #include "globals.h"
 #include "dsdm.h"
 #include "resources.h"
+#include "properties.h"
 
 /***************************************************************************
 * global data
@@ -145,6 +146,17 @@ static XrmQuark menuAccelCQ;		/* quark for "MenuAccelerators" */
 
 static void clientSetBusy();
 
+/* Explicit declarations for cross-module routines used below. */
+extern Bool BoolString(char *, Bool);
+extern void PushPinTogglePinState(Display *, WinPushPin *, Bool);
+extern void FrameUnparentPane(Client *, WinPaneFrame *, WinPane *);
+extern void WinCallDestroy(Client *);
+extern void WinCallConfig(Display *, WinGeneric *, XConfigureRequestEvent *);
+extern void WinCallDraw(WinGeneric *);
+extern void FrameFlashTitleBar(WinPaneFrame *);
+extern void StateIconic(Client *, Time);
+extern void StateNormal(Client *, Time);
+
 /*
  * setComposeLed - sets the compose led to the new mode iff different than
  *		   the current mode.
@@ -237,8 +249,8 @@ InitClients(dpy)
 /*
  * ClientDefaultWindowState - applies the default window state
  */
-ClientDefaultWindowState(dpy)
-	Display	*dpy;
+void
+ClientDefaultWindowState(Display *dpy)
 {
 	setComposeLed(dpy,LedModeOff);
 }
@@ -246,8 +258,8 @@ ClientDefaultWindowState(dpy)
 /*
  * ClientSetWindowState - applies the client's window state
  */
-ClientSetWindowState(cli)
-	Client	*cli;
+void
+ClientSetWindowState(Client *cli)
 {
 	if (!DoingWindowState)
 		return;
@@ -274,8 +286,8 @@ ClientSetWindowState(cli)
  * ClientGetWindowState - gets the _SUN_WINDOW_STATE property and if the
  *			  client has the focus then apply that new state.
  */
-ClientGetWindowState(cli)
-	Client	*cli;
+void
+ClientGetWindowState(Client *cli)
 {
 	Window		pane;
 	OLWindowState	winState;
@@ -877,9 +889,9 @@ Client *cli;
 	WinPane *wp;
 
 	if ((wf = cli->framewin) == NULL)
-		return NULL;
+		return None;
 	if ((wp = (WinPane *)(wf->fcore.panewin)) == NULL)
-		return NULL;
+		return None;
 	return wp->core.self;
 }
 

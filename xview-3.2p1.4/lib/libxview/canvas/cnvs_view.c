@@ -10,11 +10,16 @@ static char     sccsid[] = "@(#)cnvs_view.c 20.56 93/06/28";
  *	file for terms of the license.
  */
 
+#define xview_other_rl_funcs
 #include <xview_private/cnvs_impl.h>
 #include <xview_private/win_keymap.h>
 #include <xview/scrollbar.h>
 #include <xview/rect.h>
 #include <xview/rectlist.h>
+
+Pkg_private void win_set_damage();
+Pkg_private void win_clear_damage();
+Pkg_private void canvas_inform_repaint();
 
 #ifdef  OW_I18N
 #include <xview_private/draw_impl.h>
@@ -26,7 +31,7 @@ extern wchar_t	_xv_null_string_wc[];
 
 #endif /*OW_I18N*/
 
-static          canvas_view_create_paint_window();
+static int      canvas_view_create_paint_window();
 
 /* ARGSUSED */
 Pkg_private int

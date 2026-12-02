@@ -47,7 +47,7 @@ static Defaults_pairs shiftmasks[] = {
 
 Attr_attribute  panel_context_key;
 
-static panel_unregister_view(Panel_info *panel, Xv_Window view);
+static int panel_unregister_view(Panel_info *panel, Xv_Window view);
 
 /*ARGSUSED*/
 Pkg_private int
@@ -91,7 +91,7 @@ panel_init(parent, panel_public, avlist)
 	SERVER_ATOM, "_SUN_SELECTION_END");
     panel->atom.seln_yield = (Atom) xv_get(server,
 	SERVER_ATOM, "_SUN_SELN_YIELD"); /* for SunView1 selection clients */
-    panel->caret = NULL;
+    panel->caret = 0;
     panel->caret_on = FALSE;
     panel->current_col_x = PANEL_ITEM_X_START;
     panel->drag_threshold = defaults_get_integer("openWindows.dragThreshold",
@@ -288,7 +288,7 @@ panel_destroy(panel_public, status)
 }
 
 
-static
+static int
 panel_layout(panel_public, child, op, d1, d2, d3, d4, d5)
     Panel           panel_public;
     Xv_Window       child;
@@ -352,7 +352,7 @@ panel_register_view(panel, view)
 		  0);
 }
 
-static
+static int
 panel_unregister_view(panel, view)
     Panel_info     *panel;
     Xv_Window       view;

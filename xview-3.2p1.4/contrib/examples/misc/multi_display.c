@@ -23,9 +23,7 @@ GC         gc_0, gc_1;
 
 void      Display0(), Display1(), QuitTest();
 
-main(argc,argv)
-int	argc;
-char	*argv[];
+int main(int argc, char *argv[])
 {
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, 0);
 
@@ -108,7 +106,7 @@ void Display0(item, event)
 	fprintf( stderr,"Can't find lucidasans-14.\n" );
 	exit(1);
     }
-    XSetFont( display, gc_0, (Font)xv_get( demoFont, XV_XID ) );
+    XSetFont( display, gc_0, (Font)xv_get( (Xv_opaque)demoFont, XV_XID ) );
     XSetLineAttributes( display, gc_0, 6, LineSolid, CapRound, JoinRound );
 }
 
@@ -139,7 +137,7 @@ void Display1(item, event)
 	fprintf( stderr,"Can't find lucidasans-BoldItalic-14.\n" );
 	exit(1);
     }
-    XSetFont( display, gc_1, (Font)xv_get( demoFont, XV_XID ) );
+    XSetFont( display, gc_1, (Font)xv_get( (Xv_opaque)demoFont, XV_XID ) );
     XSetLineAttributes( display, gc_1, 6, LineSolid, CapRound, JoinRound );
 }
 

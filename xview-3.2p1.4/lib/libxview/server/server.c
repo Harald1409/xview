@@ -24,6 +24,7 @@ static char     sccsid[] = "@(#)server.c 20.157 93/04/28";
 #include <xview/notify.h>
 #include <xview/win_notify.h>
 #include <xview/defaults.h>
+#include <xview_private/i18n_impl.h>
 /* mbuck@debian.org */
 #if 1
 #include <X11/Xlibint.h>
@@ -74,6 +75,8 @@ static Server_atom_type  save_atom();
 static void 		 server_yield_modifiers();
 
 Xv_private char		*xv_strtok();
+Xv_private int selection_init_agent(Xv_Server, Xv_Screen);
+extern char *bindtextdomain();
 
 Xv_private Notify_value  xv_input_pending();
 Xv_private void 	 xv_do_enqueued_input();
@@ -472,7 +475,7 @@ server_init(parent, server_public, avlist)
         if (home = getenv("HOME"))
 	    (void) strcpy(filename, home);
         else
-	    filename[0] = NULL;
+	    filename[0] = '\0';
         (void) strcat(filename, "/.Xdefaults");
         server->db = XrmGetFileDatabase(filename);
     }
@@ -788,7 +791,9 @@ server_init(parent, server_public, avlist)
      *
      * mbuck@debian.org
      */
+    LockDisplay((Display *)server->xdisplay);
     XAllocIDs((Display *)server->xdisplay, server->atom_mgr, sizeof(server->atom_mgr) / sizeof(*server->atom_mgr));
+    UnlockDisplay((Display *)server->xdisplay);
 #else
     server->atom_mgr[ATOM] = (XID) XAllocID((Display *)server->xdisplay);
     server->atom_mgr[NAME] = (XID) XAllocID((Display *)server->xdisplay);
@@ -1563,7 +1568,7 @@ server_init_atoms(server_public)
      */
     atom = XInternAtom(server->xdisplay, "JOURNAL_SYNC", TRUE);
     if (atom == BadValue || atom == BadAlloc) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_SEVERITY, ERROR_NON_RECOVERABLE, 
 		 ERROR_STRING, 
 		 XV_MSG("Can't create SERVER_JOURNAL_ATOM atom"),
@@ -1855,7 +1860,7 @@ static void
 server_warning(msg)
     char	*msg;
 {
-    xv_error(NULL,
+    xv_error(0,
 	     ERROR_STRING,	msg,
 	     ERROR_PKG,		SERVER,
 	     NULL);

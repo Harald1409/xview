@@ -17,8 +17,12 @@ static char     sccsid[] = "@(#)frame_base.c 1.31 93/06/28";
 #include <xview/cursor.h>
 #include <xview/server.h>
 #include <xview_private/svr_atom.h>
+#include <xview_private/scrn_impl.h>
 
 #include <X11/Xatom.h>
+
+Xv_private void wmgr_set_rescale_state(Frame frame_public, int state);
+Xv_private int wmgr_delete_decor(Frame frame_public, Atom *decor_list, int num_of_decor);
 
 #if defined(WITH_3X_LIBC) || defined(vax)
 /* 3.x - 4.0 libc transition code; old (pre-4.0) code must define the symbol */
@@ -109,7 +113,7 @@ frame_base_init(owner, frame_public, avlist)
     return XV_OK;
 }
 
-Xv_private
+Xv_private void
 frame_handle_props(frame_public)
     Frame           frame_public;
 {

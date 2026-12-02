@@ -14,11 +14,8 @@
  * ---------------------------------------------------------------------*/
 
 #include <stdio.h>
-#ifdef SYSV
 #include <string.h>
-#else
-#include <strings.h>
-#endif
+#include <stdlib.h>
 #include "cmdstream.h"
 #include "mem.h"
 

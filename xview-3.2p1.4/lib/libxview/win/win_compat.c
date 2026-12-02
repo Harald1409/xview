@@ -31,6 +31,7 @@ win_getinputmask(window, im, nextwindownumber)
 }
 
 /* ARGSUSED */
+void
 win_setinputmask(window, im, im_flush, nextwindownumber)
     Xv_object       window;
     Xv_opaque       nextwindownumber;

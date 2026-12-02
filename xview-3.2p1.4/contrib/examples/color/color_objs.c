@@ -41,9 +41,8 @@ Icon            icon;
  *    background colors in an interactive manner. Create a textsw.
  *    Create an icon. All the objects share the same colormap segment.
  */
-main(argc,argv)
-int     argc;
-char    *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame         frame;
     Panel_item    color_choices, panel_fg_bg;
@@ -65,11 +64,11 @@ char    *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME,
         FRAME_LABEL,    argv[0],
         NULL);
 
-    cms = (Cms)xv_create(NULL, CMS,
+    cms = (Cms)xv_create((Xv_opaque)NULL, CMS,
         CMS_NAME,           "palette",
         CMS_CONTROL_CMS,    TRUE,
         CMS_TYPE,           XV_STATIC_CMS,
@@ -142,7 +141,7 @@ char    *argv[];
     /* adjust panel dimensions */
     (void)xv_set(panel, WIN_WIDTH, xv_get(textsw, WIN_WIDTH), NULL);
 
-    icon_image = (Server_image)xv_create(NULL, SERVER_IMAGE,
+    icon_image = (Server_image)xv_create((Xv_opaque)NULL, SERVER_IMAGE,
         XV_WIDTH,             64,
         XV_HEIGHT,            64,
         SERVER_IMAGE_DEPTH,   1,
@@ -159,6 +158,7 @@ char    *argv[];
     window_fit(frame);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

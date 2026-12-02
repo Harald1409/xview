@@ -28,6 +28,7 @@
 #include "mem.h"
 #include "olwm.h"
 #include "win.h"
+extern void ConfigureWindow();
 #include "menu.h"
 #include "globals.h"
 #include "events.h"
@@ -95,7 +96,7 @@ WinIconPane *winInfo;
 	    XSetBackground(dpy, gc,
 			   winInfo->core.client->scrInfo->colorInfo.bgColor);
 	}
-	return;
+	return 0;
     }
 
     XFillRectangle(dpy, pane, WinGC(winInfo,WORKSPACE_GC),

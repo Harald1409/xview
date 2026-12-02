@@ -49,6 +49,10 @@ Pkg_private Panel_item store_panel_items[];
 
 Pkg_private Textsw_view_handle text_view_frm_p_itm();
 Pkg_private Xv_Window frame_from_panel_item();
+Pkg_private int textsw_expand_filename();
+Pkg_private int textsw_change_directory();
+Pkg_private int textsw_get_selection();
+
 
 static int
 do_store_proc(folio, ie)
@@ -251,7 +255,7 @@ create_store_items(panel, view)
     int             dummy;
 
 
-    store_string[0] = NULL;
+    store_string[0] = '\0';
     (void) textsw_get_selection(view, &dummy, &dummy, store_string, MAX_STR_LENGTH);
     (void) getcwd(current_dir_store_string, MAX_STR_LENGTH);
     store_panel_items[(int) DIR_STRING_ITEM] = panel_create_item(panel, PANEL_TEXT,

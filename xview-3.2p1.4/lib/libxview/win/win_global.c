@@ -22,6 +22,9 @@ static char     sccsid[] = "@(#)win_global.c 20.39 93/06/28";
 #include <xview/server.h>
 #include <X11/Xlib.h>
 
+Xv_private unsigned int win_im_to_xmask();
+int win_xgrabio_async();
+
 #define POINTERMASK  (ButtonPressMask | ButtonReleaseMask | EnterWindowMask |\
 		      LeaveWindowMask | PointerMotionMask |\
 		      PointerMotionHintMask | Button1MotionMask |\
@@ -46,6 +49,7 @@ int             win_grabiodebug;
 /*
  * Server operations applying globally.
  */
+void
 win_lockdata(window)
     Xv_object       window;
 {
@@ -58,6 +62,7 @@ win_lockdata(window)
     XGrabServer(xv_display(info));
 }
 
+void
 win_unlockdata(window)
     Xv_object       window;
 {
@@ -87,6 +92,7 @@ xv_win_grab(window, im, cursor_window, cursor, grab_pointer, grab_kbd,
     Inputmask      *im;
     Xv_object       cursor_window;
     Xv_object       cursor;
+    int             grab_pointer, grab_kbd, grab_server, owner_events;
     int		    grap_pointer_pointer_async, grab_pointer_keyboard_async,
     		    grap_kbd_pointer_async,     grab_kbd_keyboard_async;
     int		   *status; /* informs whether successful or not */
@@ -99,7 +105,7 @@ xv_win_grab(window, im, cursor_window, cursor, grab_pointer, grab_kbd,
     if (status)
         *status = 1; /* initialize to be OK */
     if (win_grabiodebug)
-	return;
+	return (GrabSuccess);
     DRAWABLE_INFO_MACRO(window, info);
     display = xv_display(info);
 
@@ -169,7 +175,7 @@ xv_win_ungrab(window, ungrab_pointer, ungrab_kbd, ungrab_server)
     Display        *display;
 
     if (win_grabiodebug)
-	return;
+	return (1);
     DRAWABLE_INFO_MACRO(window, info);
     display = xv_display(info);
 
@@ -186,8 +192,10 @@ xv_win_ungrab(window, ungrab_pointer, ungrab_kbd, ungrab_server)
     	XUngrabPointer(display, CurrentTime);
     if (xv_get(xv_server(info), SERVER_JOURNALLING))
 	xv_set(xv_server(info), SERVER_JOURNAL_SYNC_EVENT, 1, 0);
+    return (1);
 }
 
+int
 win_grabio(window)
     Xv_object       window;
 {
@@ -196,6 +204,7 @@ win_grabio(window)
     return (win_xgrabio_async(window, im, 0, 0));
 }
 
+int
 win_xgrabio_sync(window, im, cursor_window, cursor)
     Xv_object       window;
     Inputmask      *im;
@@ -207,7 +216,7 @@ win_xgrabio_sync(window, im, cursor_window, cursor)
     unsigned int    xevent_mask = win_im_to_xmask(window, im);
 
     if (win_grabiodebug)
-	return;
+	return (1);
     DRAWABLE_INFO_MACRO(window, info);
     display = xv_display(info);
 
@@ -245,6 +254,7 @@ win_xgrabio_sync(window, im, cursor_window, cursor)
     return (1);
 }
 
+int
 win_xgrabio_async(window, im, cursor_window, cursor)
     Xv_object       window;
     Inputmask      *im;
@@ -256,7 +266,7 @@ win_xgrabio_async(window, im, cursor_window, cursor)
     unsigned int    xevent_mask = win_im_to_xmask(window, im);
 
     if (win_grabiodebug)
-	return;
+	return (1);
     DRAWABLE_INFO_MACRO(window, info);
     display = xv_display(info);
 
@@ -294,6 +304,7 @@ win_xgrabio_async(window, im, cursor_window, cursor)
     return (1);
 }
 
+void
 win_set_grabio_params(window, im, cursor)
     Xv_object       window;
     Inputmask      *im;
@@ -309,6 +320,7 @@ win_set_grabio_params(window, im, cursor)
 			     CurrentTime);
 }
 
+void
 win_releaseio(window)
     Xv_object       window;
 {
@@ -331,6 +343,7 @@ win_releaseio(window)
 	xv_set(xv_server(info), SERVER_JOURNAL_SYNC_EVENT, 1, 0);
 }
 
+void
 win_private_gc(window, create_private_gc)
     Xv_object       window;
     int             create_private_gc;

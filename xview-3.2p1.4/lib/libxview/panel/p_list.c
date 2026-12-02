@@ -18,6 +18,8 @@ static char     sccsid[] = "@(#)p_list.c 1.142 93/06/28";
 #include <xview/defaults.h>
 #include <xview_private/p_lst_impl.h>
 #include <xview_private/draw_impl.h>
+
+extern void win_bell(Xv_object window, struct timeval tv, Xv_object pw);
 #include <xview/font.h>
 #include <xview/scrollbar.h>
 #include <xview/server.h>
@@ -1129,7 +1131,7 @@ pls:
 		if (!dp->choose_one)
 		    xv_set(dp->read_menu,
 			MENU_APPEND_ITEM,
-			    xv_create(NULL, MENUITEM,
+			    xv_create(0, MENUITEM,
 				MENU_STRING, 
 				    XV_MSG("Clear All Choices"),
 				MENU_ACTION, clear_all_choices,
@@ -1139,7 +1141,7 @@ pls:
 		if (!dp->read_only) {
 		    xv_set(dp->read_menu,
 			MENU_APPEND_ITEM,
-			    xv_create(NULL, MENUITEM,
+			    xv_create(0, MENUITEM,
 				MENU_STRING, 
 				XV_MSG("Edit List"),
 				MENU_ACTION, enter_edit_mode,
@@ -3668,7 +3670,7 @@ set_row_font(dp, row, font)
 		   XV_MSG("Font height exceeds row height; font ignored"),
 		 ERROR_PKG, PANEL,
 		 0);
-	row->font = NULL;
+	row->font = 0;
     }
     if (row->font != old_font)
 	row->display_str_len = 0;   /* force recomputation */

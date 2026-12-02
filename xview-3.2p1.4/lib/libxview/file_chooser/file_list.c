@@ -25,6 +25,8 @@ static char     sccsid[] = "@(#)file_list.c 1.30 93/06/28";
 
 
 
+extern int xv_strcasecmp(char *, char *);
+
 /* X bitmaps for default glyphs */
 #include <images/fl_arrow.xbm>
 #include <images/fl_folder.xbm>
@@ -1096,7 +1098,7 @@ flist_update_list( private, rows, num_rows )
 	    attrs[1] = (Attr_attribute) start_at;
 	    attrs[2] = (Attr_attribute) row_vals;
 	    attrs[3] = (Attr_attribute) num;
-	    attrs[4] = NULL;
+	    attrs[4] = 0;
 	    (void) (* plist_set)(public, (Attr_avlist) attrs);
 	    start_at += FLIST_INSERT_ROWS;
 	    num = 0;
@@ -1115,7 +1117,7 @@ flist_update_list( private, rows, num_rows )
 	attrs[0] = PANEL_LIST_DELETE_ROWS;
 	attrs[1] = (Attr_attribute) num_rows;
 	attrs[2] = (Attr_attribute) (rows_in_list - num_rows);
-	attrs[3] = NULL;
+	attrs[3] = 0;
 	(void) (* plist_set)(public, (Attr_avlist) attrs);
     }
 
@@ -1126,7 +1128,7 @@ flist_update_list( private, rows, num_rows )
     if ( private->f.show_dir ) {
 	attrs[0] = PANEL_LIST_TITLE;
 	attrs[1] = (Attr_attribute) private->directory;
-	attrs[2] = NULL;
+	attrs[2] = 0;
 	(void) (* plist_set)(public, (Attr_avlist) attrs);
     }
 

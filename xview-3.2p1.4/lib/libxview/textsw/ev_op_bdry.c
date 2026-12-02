@@ -23,12 +23,18 @@ static char     sccsid[] = "@(#)ev_op_bdry.c 20.18 93/06/28";
 #include <xview_private/ev_impl.h>
 
 Pkg_private Es_index ev_position_for_physical_line();
+Pkg_private int ev_remove_finger();
+Pkg_private int ev_remove_op_bdry();
+Pkg_private void ev_display_range();
+Pkg_private unsigned ev_span();
+Pkg_private int ev_xy_in_view();
+Pkg_private Es_index ev_line_start();
 
 Pkg_private void ev_clear_from_margins();
 static Ev_finger_handle ev_insert_finger();
 static Ev_mark_object last_generated_id;
 static int ev_find_finger_internal(Ev_finger_table *fingers, Ev_mark mark);
-static ev_remove_finger_internal(Ev_finger_table *fingers, int i);
+static void ev_remove_finger_internal(Ev_finger_table *fingers, int i);
 
 #define FORALL(index_var)						\
 	for (index_var = 0; index_var < fingers->last_plus_one; index_var++)
@@ -140,6 +146,7 @@ ev_find_finger_internal(fingers, mark)
     return (fingers->last_plus_one);
 }
 
+Pkg_private int
 ev_remove_finger(fingers, mark)
     Ev_finger_table *fingers;
     Ev_mark_object  mark;
@@ -147,9 +154,10 @@ ev_remove_finger(fingers, mark)
     int             i = ev_find_finger_internal(fingers, &mark);
 
     ev_remove_finger_internal(fingers, i);
+    return 0;
 }
 
-static
+static void
 ev_remove_finger_internal(fingers, i)
     register Ev_finger_table *fingers;
     int             i;
@@ -229,6 +237,7 @@ ev_op_bdry_info(op_bdry, pos, next_i)
     return (result);
 }
 
+Pkg_private int
 ev_remove_op_bdry(op_bdry, pos, type, mask)
     Ev_finger_table *op_bdry;
     register Es_index pos;
@@ -251,7 +260,7 @@ ev_remove_op_bdry(op_bdry, pos, type, mask)
     }
     LINT_IGNORE(ASSUME(0));	/* There should be an entry */
 Return:
-    return;
+    return 0;
 }
 
 #ifdef OW_I18N

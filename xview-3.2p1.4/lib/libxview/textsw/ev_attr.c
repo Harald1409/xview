@@ -20,6 +20,12 @@ static char     sccsid[] = "@(#)ev_attr.c 20.27 93/06/28";
 static Ev_status ev_set_internal();
 static void     ev_set_rect();
 
+Pkg_private void ev_view_range();
+Pkg_private void ev_display_view();
+Pkg_private void ev_set_start();
+Pkg_private void ev_clear_rect();
+Pkg_private void ev_display_in_rect();
+
 
 #define SET_BOOL_FLAG(flags, to_test, flag)				\
 	if ((unsigned)(to_test) != 0) (flags) |= (flag);		\

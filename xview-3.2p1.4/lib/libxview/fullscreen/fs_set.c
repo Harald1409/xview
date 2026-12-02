@@ -17,6 +17,16 @@ static char     sccsid[] = "@(#)fs_set.c 20.31 93/06/28";
 #include <xview_private/fs_impl.h>
 #include <xview_private/i18n_impl.h>
 
+void win_getinputmask(Xv_object window, Inputmask *im,
+                      Xv_opaque *nextwindownumber);
+int win_set_grabio_params(Xv_object window, Inputmask *im, Xv_opaque cursor);
+Xv_private int xv_win_grab(
+    Xv_object window, Inputmask *im, Xv_object cursor_window,
+    Xv_object cursor, int grab_pointer, int grab_kbd, int grab_server,
+    int grab_pointer_pointer_async, int grab_pointer_keyboard_async,
+    int grab_kbd_pointer_async, int grab_kbd_keyboard_async,
+    int owner_events, int *status);
+
 Xv_private char *fullscreen_translate_report_code();
 
 static void     fullscreen_allow_events();
@@ -275,7 +285,7 @@ fullscreen_set_avlist(fullscreen_public, avlist)
 	    } else if (fullscreen->grab_kbd) 
 		fullscreen_allow_events(display, SyncKeyboard);
 	} else {
-	    xv_error(NULL,
+	    xv_error(0,
 		     ERROR_STRING, 
 		     XV_MSG("Attempt to allow synchronous event processing without first being in synchronous mode. Attribute ignored!"),
 		     ERROR_PKG, FULLSCREEN,

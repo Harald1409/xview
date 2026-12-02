@@ -26,6 +26,16 @@ static char     sccsid[] = "@(#)icon.c 20.16 90/02/26";
 #include <xview_private/icon_impl.h>
 #include <xview_private/svrim_impl.h>
 
+Xv_private int xv_rop_internal(
+    Display *display, Drawable d, GC gc,
+    int x, int y, int width, int height,
+    Xv_opaque src, int xr, int yr, Xv_Drawable_info *dest_info);
+Xv_private int xv_rop_mpr_internal(
+    Display *display, Drawable d, GC gc,
+    int x, int y, int width, int height,
+    Xv_opaque src, int xr, int yr,
+    Xv_Drawable_info *dest_info, short mpr_bits);
+
 
 #ifdef OW_I18N
 static void DrawWCString();
@@ -360,7 +370,7 @@ register int             x, y;
 		val.fill_style = FillTiled;
 		val_mask = GCFillStyle | GCTile;
     	} else {
-		xv_error(NULL,
+		xv_error(0,
 			ERROR_STRING,
 		 	XV_MSG("icon: can't handle drawables of different depth"),
 		 	0);
@@ -375,7 +385,7 @@ register int             x, y;
 			     icon->ic_gfxrect.r_top + y,
 			     icon->ic_gfxrect.r_width, icon->ic_gfxrect.r_height,
 			     (Xv_opaque) icon->ic_mpr, 0, 0, info ) == XV_ERROR) {
-	    xv_error( NULL, ERROR_STRING, 
+	    xv_error( 0, ERROR_STRING, 
 		XV_MSG("xv_rop: xv_rop_internal failed"), 0 );
 	}
     }
@@ -383,7 +393,7 @@ register int             x, y;
 	if (xv_rop_mpr_internal( display, xid, gc, icon->ic_gfxrect.r_left + x,
 			     icon->ic_gfxrect.r_top + y,
 			     icon->ic_gfxrect.r_width, icon->ic_gfxrect.r_height,
-			     icon->ic_mpr, 0, 0, info, TRUE) == XV_ERROR)
+			     (Xv_opaque) icon->ic_mpr, 0, 0, info, TRUE) == XV_ERROR)
 	return(XV_ERROR);
     }
 

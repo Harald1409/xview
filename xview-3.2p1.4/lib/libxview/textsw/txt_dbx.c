@@ -21,6 +21,12 @@ static char     sccsid[] = "@(#)txt_dbx.c 20.26 93/06/28";
 #include <xview_private/primal.h>
 #include <xview_private/txt_impl.h>
 #include <pixrect/pixfont.h>
+/* Private entity-view helpers used by this file. */
+Pkg_private int ev_xy_in_view();
+Pkg_private void ev_set_start();
+Pkg_private int ev_rect_for_ith_physical_line();
+Pkg_private void ev_set_glyph_pr();
+
 
 Pkg_private Ev_mark_object ev_add_glyph();
 Pkg_private Ev_mark_object ev_add_glyph_on_line();
@@ -226,6 +232,7 @@ textsw_add_glyph(abstract, pos, pr, op, offset_x, offset_y, flags)
     Pixrect        *pr;
     int             op;
     int             offset_x, offset_y;
+    int             flags;
 {
     Textsw_view_handle view = VIEW_ABS_TO_REP(abstract);
     Textsw_folio    folio = FOLIO_FOR_VIEW(view);

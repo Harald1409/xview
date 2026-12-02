@@ -21,9 +21,9 @@ XFontStruct *cur_font;
 Panel_item family_item, style_item, scale_item, name_item;
 int canvas_width;
 
-main(argc, argv)
-int     argc;
-char    *argv[];
+extern int win_set_kbd_focus(Xv_Window window, XID xid);
+
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -113,6 +113,7 @@ char    *argv[];
         &gcvalues);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 void
@@ -154,10 +155,7 @@ int width, height;
     canvas_width = width;
 }
 
-void
-change_font(item, value, event)
-Panel_item   item;
-Event       *event;
+void change_font(Panel_item item, int value, Event *event)
 {
     static int  family, style, scale;
     char        buf[128];
@@ -214,9 +212,7 @@ Event       *event;
     xv_set(frame, FRAME_LEFT_FOOTER, buf, NULL);
 }
 
-change_font_by_name(item, event)
-Panel_item item;
-Event *event;
+int change_font_by_name(Panel_item item, Event *event)
 {
     char buf[128];
     char *name = (char *)xv_get(item, PANEL_VALUE);

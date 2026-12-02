@@ -19,6 +19,10 @@ static char     sccsid[] = "@(#)txt_disp.c 20.31 93/06/28";
 #include <xview_private/ev_impl.h>
 #include <xview/win_notify.h>
 #include <xview/pixwin.h>
+Pkg_private void textsw_hide_caret();
+Pkg_private void textsw_show_caret();
+Pkg_private void ev_display_in_rect();
+Xv_private void win_getsize(Xv_object window, Rect *rect);
 #ifdef OW_I18N
 #ifdef FULL_R5
 #include <xview/frame.h>

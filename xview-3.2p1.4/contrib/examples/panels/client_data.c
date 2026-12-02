@@ -3,16 +3,16 @@
  * to panel items.  Attach the base frame to the "Quit" panel item so
  * that the notify procedure can call xv_destroy_safe() on the frame.
  */
+#include <stdio.h>
+#include <stdlib.h>
 #include <xview/xview.h>
 #include <xview/panel.h>
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame  frame;
     Panel  panel;
-    int    quit();
+    void   quit(Panel_item item);
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
@@ -29,8 +29,7 @@ char *argv[];
     exit(0);
 }
 
-quit(item)
-Panel_item item;
+void quit(Panel_item item)
 {
     Frame frame = (Frame)xv_get(item, PANEL_CLIENT_DATA);
     xv_destroy_safe(frame);

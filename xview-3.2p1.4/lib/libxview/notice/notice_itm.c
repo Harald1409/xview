@@ -28,6 +28,7 @@ static char     sccsid[] = "@(#)notice_itm.c 1.18 93/06/28";
 
 Xv_private Graphics_info	*xv_init_olgx();
 Xv_private void			frame_set_accept_default_focus();
+Xv_private int			wmgr_set_win_attr(Frame, WM_Win_Type *);
 static void			subframe_event_proc();
 static Notify_value		subframe_destroy_proc();
 static int			notice_get_default_value();

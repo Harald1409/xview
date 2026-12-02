@@ -1,3 +1,9 @@
+extern void ConfigureWindow();
+extern void MapRaised();
+extern void UnmapWindow();
+extern void SetMenuRedrawHints();
+extern void DrawMenuWithHints();
+
 /*
  *      (c) Copyright 1989, 1990 Sun Microsystems, Inc. Sun design patents
  *      pending in the U.S. and foreign countries. See LEGAL_NOTICE

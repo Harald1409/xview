@@ -25,6 +25,14 @@ static char     sccsid[] = "@(#)txt_event.c 20.63 93/06/28";
 extern int      errno;
 Pkg_private Notify_error win_post_event();
 Pkg_private void     ev_blink_caret();
+int win_set_kbd_focus(Xv_object window, XID xid);
+Pkg_private void ev_paint_view();
+Pkg_private int textsw_process_event();
+Pkg_private int textsw_flush_caches();
+Pkg_private void textsw_real_update_scrollbars();
+Pkg_private void ev_view_range();
+Pkg_private void textsw_move_caret();
+Pkg_private void textsw_possibly_normalize();
 
 Pkg_private int  textsw_is_typing_pending();
 Pkg_private void textsw_stablize();

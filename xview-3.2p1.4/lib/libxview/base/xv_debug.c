@@ -144,6 +144,7 @@ _xview_take_breakpoint()
 #else
 
 
+static void
 _xview_dprintf()
 {
 }

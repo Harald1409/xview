@@ -8,16 +8,14 @@
 
 Frame frame;
 
-main (argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Panel panel;
     void quit();
 
     xv_init (XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create (NULL, FRAME,
+    frame = (Frame)xv_create ((Xv_opaque)NULL, FRAME,
         FRAME_LABEL,    argv[0],
         XV_WIDTH,       200,
         XV_HEIGHT,      100,

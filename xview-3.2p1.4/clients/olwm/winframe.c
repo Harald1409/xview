@@ -28,6 +28,17 @@
 #include "group.h"
 #include "globals.h"
 #include "error.h"
+extern void StateNormal(Client *, Time);
+extern void ClientConfigure(Client *, WinGeneric *, XConfigureRequestEvent *);
+extern void ClientBack(Client *);
+extern void ClientFullRestoreSizeToggle(Client *, Time);
+extern void ClientMove(Client *, XEvent *);
+extern void WinCallConfig(Display *, WinGeneric *, XConfigureRequestEvent *);
+extern void WinCallDraw(WinGeneric *);
+extern void WinRootPos(WinGeneric *, int *, int *);
+extern int olwm_usleep(unsigned int);
+
+#include "properties.h"
 
 
 /***************************************************************************
@@ -330,7 +341,7 @@ WinPaneFrame *frameInfo;
 	Client *cli = frameInfo->core.client;
 	WinPane		*winPane = (WinPane*)frameInfo->fcore.panewin;
 
-	ClientConfigure(cli,winPane,event);
+	ClientConfigure(cli, (WinGeneric *)winPane, &event->xconfigurerequest);
 }
 
 /*
@@ -376,7 +387,7 @@ XEvent *event;
 WinPaneFrame *frameInfo;
 XButtonEvent *lastpress;
 {
-	ClientMove(frameInfo->core.client,lastpress);
+	ClientMove(frameInfo->core.client, (XEvent *)lastpress);
 }
 
 /*
@@ -462,10 +473,11 @@ WinPaneFrame *frameInfo;
 {
     /* ignore events caused by grabs */
     if (event->xcrossing.mode != NotifyNormal)
-	return;
+	return 0;
 
     if (event->xcrossing.detail != NotifyInferior)
 	frameInfo->pointerIsWarped = False;
+    return 0;
 }
 
 
@@ -1578,7 +1590,7 @@ Time	timestamp;
 
 	/* Set the new pos/height */
 	(WinFunc(paneInfo,pcore.setsizefunc))(paneInfo,width,height);
-	WinCallConfig(client->dpy,paneInfo,NULL);
+	WinCallConfig(client->dpy, (WinGeneric *)paneInfo, NULL);
 
 	frameInfo->fcore.fullsize = !frameInfo->fcore.fullsize;
 
@@ -2111,7 +2123,7 @@ Bool newBusy;
 	{
 	    (WinFunc(win->winBusy,core.destroyfunc))(win->core.client->dpy, win->winBusy);
 	}
-	WinCallDraw(win);
+	WinCallDraw((WinGeneric *)win);
 }
 
 /*
@@ -2159,7 +2171,7 @@ Client		*cli;
 
 	if (warpParam == NULL) {
 
-	    WinRootPos(frameInfo, &offsetX, &offsetY);
+	    WinRootPos((WinGeneric *)frameInfo, &offsetX, &offsetY);
 
 	    /* warp to the pushpin */
 	    cli->warpInfo.dflButtonX = xposPushPin(gis);
@@ -2176,7 +2188,7 @@ Client		*cli;
 
 	} else {
 
-	    WinRootPos(paneInfo, &offsetX, &offsetY);
+	    WinRootPos((WinGeneric *)paneInfo, &offsetX, &offsetY);
 
 	    /* save warp destination information */
 	    cli->warpInfo.warpToX = warpParam[0];

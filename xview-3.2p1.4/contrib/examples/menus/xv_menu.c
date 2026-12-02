@@ -9,25 +9,25 @@
 
 Frame   frame;
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+void my_notify_proc(Menu menu, Menu_item menu_item);
+void my_event_proc(Xv_Window window, Event *event);
+
+int main(int argc, char *argv[])
 {
     Canvas      canvas;
     Menu        menu;
-    void        my_notify_proc(), my_event_proc();
     extern void exit();
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME,
         FRAME_LABEL,    argv[0],
         NULL);
     canvas = (Canvas)xv_create(frame, CANVAS,
         XV_WIDTH,       300,
         XV_HEIGHT,      200,
         NULL);
-    menu = (Menu)xv_create(NULL, MENU,
+    menu = (Menu)xv_create((Xv_opaque)NULL, MENU,
         MENU_TITLE_ITEM,        "Junk",
         MENU_STRINGS,           "Yes", "No", "Maybe", NULL,
         MENU_NOTIFY_PROC,       my_notify_proc,
@@ -58,15 +58,13 @@ char    *argv[];
 
     window_fit(frame);
     window_main_loop(frame);
+    return 0;
 }
 
 /*
  * my_notify_proc - Display menu selection in frame header.
  */
-void
-my_notify_proc(menu, menu_item)
-Menu menu;
-Menu_item menu_item;
+void my_notify_proc(Menu menu, Menu_item menu_item)
 {
     xv_set(frame,
         FRAME_LABEL,    xv_get(menu_item, MENU_STRING),
@@ -76,10 +74,7 @@ Menu_item menu_item;
 /*
  * Call menu_show() to display menu on right mouse button push.
  */
-void
-my_event_proc(window, event)
-Xv_Window window;
-Event *event;
+void my_event_proc(Xv_Window window, Event *event)
 {
     if (event_action(event) == ACTION_MENU && event_is_down(event)) {
         Menu menu = (Menu)xv_get(window, WIN_CLIENT_DATA);

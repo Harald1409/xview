@@ -16,10 +16,16 @@ static char     sccsid[] = "@(#)frame_init.c 1.46 93/06/28";
 #include <xview_private/draw_impl.h>
 #include <xview/cursor.h>
 #include <xview_private/fm_impl.h>
+#include <xview_private/windowimpl.h>
 #include <xview/server.h>
 #include <xview_private/svr_atom.h>
 #include <xview/defaults.h>
 #include <xview/font.h>
+
+Xv_private void win_change_property();
+Xv_private int xv_get_hostname();
+Xv_private void window_set_map_cache();
+Xv_private void win_getsize();
 
 #ifndef MAXHOSTNAMELEN
 #define MAXHOSTNAMELEN 64

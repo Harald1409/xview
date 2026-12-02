@@ -24,6 +24,17 @@ static char     sccsid[] = "@(#)ev_update.c 20.49 93/06/28";
 #include <pixrect/pr_util.h>
 #include <xview_private/pw_impl.h>
 
+/* Helpers whose declarations are inside the disabled section of ev_impl.h. */
+Pkg_private Es_index ev_line_start();
+Pkg_private void ev_update_lt_after_edit();
+Pkg_private void ev_clear_rect();
+Pkg_private void ev_range_info();
+Pkg_private int ev_fill_esbuf();
+Pkg_private void ev_add_margins();
+Pkg_private void ev_clear_to_bottom();
+Xv_private void tty_copyarea();
+Xv_private void tty_background();
+
 #ifdef __STDC__ 
 #ifndef CAT
 #define CAT(a,b)        a ## b 

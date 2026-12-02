@@ -59,7 +59,7 @@ fail:dest[0] = '\0';
 Bool
 xv_substrequal(s1, start1, s2, start2, n, case_matters)
     char           *s1, *s2;
-    int             start1, start2;
+    int             start1, start2, n;
     Bool            case_matters;
 {
     int             i;

@@ -38,6 +38,23 @@ extern void ClientLowerTransients();
 extern Client *ClientRaiseTransients();
 extern void ClientSetCurrent();
 
+/* Client operations declared in client.c. */
+extern void ClientOpenCloseToggle(Client *, Time);
+extern Bool ClientTogglePin(Client *);
+extern void ClientRefresh(Client *);
+extern void ClientFront(Client *);
+extern void ClientBack(Client *);
+extern void ClientFullRestoreSizeToggle(Client *, Time);
+extern void *ClientKill(Client *, Bool);
+extern void ClientFlashOwner(Client *);
+extern void ClientMove(Client *, XEvent *);
+extern void ClientResize(Client *, XEvent *, WhichResize, void (*)(), void *);
+
+/* State and root-menu operations in other OLWM modules. */
+extern void StateInvisible(Client *, Time);
+extern void StateNormal(Client *, Time);
+extern void RootMenuShow(Display *, WinGeneric *, XEvent *);
+
 /* ===== private functions ================================================ */
 
 
@@ -794,7 +811,7 @@ KeyMove(dpy, ke)
 	return;
 
     if (CurrentClient->framewin != NULL)
-	ClientMove(CurrentClient,ke);
+	ClientMove(CurrentClient,(XEvent *)ke);
 }
 
 
@@ -810,7 +827,7 @@ KeyResize(dpy, ke)
 	return;
 
     if (CurrentClient->framewin != NULL)
-	ClientResize(CurrentClient, ke, keyevent, NULL, NULL);
+	ClientResize(CurrentClient, (XEvent *)ke, keyevent, NULL, NULL);
 }
 
 
@@ -835,7 +852,7 @@ KeyWorkspaceMenu(dpy, ke)
     XKeyEvent *ke;
 {
     if (ke->type == KeyPress)
-	RootMenuShow(dpy, WIGetInfo(ke->root), ke);
+	RootMenuShow(dpy, WIGetInfo(ke->root), (XEvent *)ke);
 }
 
 

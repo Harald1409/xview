@@ -34,6 +34,17 @@
 #include "virtual.h"
 #include "error.h"
 
+#include "kbdfuncs.h"
+
+/* Explicit declarations for modern C compilers. */
+extern Bool MatchString(char *, char *);
+extern SemanticAction ResolveMouseBinding(Display *, XEvent *, unsigned long);
+extern SemanticAction FindKeyboardAction(Display *, XEvent *);
+extern Bool ListIsAMember(void *, List *);
+extern int RaiseWindow(WinGeneric *);
+extern void FrameMinSize(WinPaneFrame *, int *, int *);
+
+
 /* REMIND - find out how to get rid of this */
 extern int Resize_width, Resize_height;
 
@@ -956,7 +967,7 @@ doConfigOneWindow(win, mstuff)
 		        win->core.width, win->core.height);
     }
     if (GRV.RaiseOnMove)
-	RaiseWindow(win);
+	RaiseWindow((WinGeneric *)win);
     return (void *) 0;
 }
 

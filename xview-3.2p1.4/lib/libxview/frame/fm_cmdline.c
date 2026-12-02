@@ -24,6 +24,7 @@ static char     sccsid[] = "@(#)fm_cmdline.c 20.46 93/06/28";
 #include <xview/win_screen.h>
 #include <xview_private/draw_impl.h>
 #include <xview_private/fm_impl.h>
+#include <xview_private/windowimpl.h>
 #include <xview_private/i18n_impl.h>
 #include <X11/Xutil.h>
 
@@ -443,7 +444,7 @@ frame_set_icon_cmdline_options(frame_public)
     }
 
     /* null terminate attr list */
-    *defaults = NULL;
+    *defaults = 0;
 
     /* Do a frame set if there are frame attrs */
     if (defaults_array[0])

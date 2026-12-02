@@ -18,6 +18,11 @@ static char     sccsid[] = "@(#) quark.c 50.11 93/06/28";
 
 static Xv_opaque resource_type_conv();
 
+Pkg_private int db_cvt_string_to_long(char *, Xv_opaque *);
+Pkg_private int db_cvt_string_to_int(char *, Xv_opaque *);
+Pkg_private int db_cvt_string_to_bool(char *, Xv_opaque *);
+Pkg_private int db_cvt_string_to_char(char *, Xv_opaque *);
+
 /* 
  *    Utilities to deal with quark lists and such.
  */
@@ -28,7 +33,7 @@ db_name_from_qlist(qlist)
     register int    i;  
 
     if (qlist == NULL)
-	return(NULL);
+	return(0);
     
     for (i = 0; qlist[i] != NULLQUARK; i++) 
                 ;

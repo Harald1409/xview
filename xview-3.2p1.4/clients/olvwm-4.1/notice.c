@@ -28,6 +28,7 @@
 #include "globals.h"
 #include "mem.h"
 #include "events.h"
+#include "kbdfuncs.h"
 #include "error.h"
 
 

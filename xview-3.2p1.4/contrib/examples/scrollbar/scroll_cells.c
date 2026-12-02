@@ -27,9 +27,7 @@ Scrollbar       horiz_scrollbar;
 Scrollbar       vert_scrollbar;
 GC              gc;             /* General usage GC */
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Canvas      canvas;
@@ -176,6 +174,7 @@ char *argv[];
     /* shrink frame to minimal size and start notifier */
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

@@ -20,7 +20,7 @@ static int      shrink_to_fit();
 #define MAX_NEGATIVE_SHRINK 2000
 #define SHRINK_MARGIN       4
 
-static panel_shrink_margin(Panel_info *panel);
+static int panel_shrink_margin(Panel_info *panel);
 
 /*ARGSUSED*/
 Pkg_private     Xv_opaque
@@ -184,7 +184,7 @@ shrink_to_fit(panel, do_width, excess)
     return new_size;
 }
 
-static
+static int
 panel_shrink_margin(panel)
     register Panel_info *panel;
 {

@@ -32,9 +32,7 @@ int max_images = ArraySize(horses);
 char **images = horses;
 int cnt;
 
-main(argc, argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Panel       panel;
     Canvas      canvas;
@@ -100,6 +98,7 @@ char    *argv[];
         &gcvalues);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 void

@@ -17,6 +17,11 @@ static char     sccsid[] = "@(#)ei_text.c 20.79 93/06/28";
 #define USING_SETS
 #include <xview_private/primal.h>
 
+Pkg_private int es_make_buf_include_index();
+Pkg_private int es_advance_buf();
+Xv_private void tty_background();
+Xv_private void tty_newtext();
+
 #include <sys/time.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -126,7 +131,7 @@ static void	ei_plain_text_set_dummy_char();
 #endif
 static struct ei_span_result ei_plain_text_span_of_group();
 static struct ei_process_result ei_plain_text_expand();
-static paint_batch();
+static void paint_batch();
 
 struct ei_ops   ei_plain_text_ops = {
     ei_plain_text_destroy,
@@ -178,7 +183,7 @@ ei_plain_text_set_tab_widths(eih, widths, adjust_for_font)
  */
 {
     register Eipt_handle private = ABS_TO_REP(eih);
-    register        i, factor;
+    register int    i, factor;
 /*    XFontStruct		*x_font_info;*/
 
     if (widths && widths[0] > 0) {
@@ -786,7 +791,7 @@ Skip_pc_pr_tests:
     return (result);
 }
 
-static
+static void
 paint_batch(op, rop, pw, rect, run, run_length, bounds, font)
     int             op, rop;
     Xv_Window       pw;
@@ -893,7 +898,7 @@ ei_plain_text_get(eih, attribute)
 }
 
 /* XXX */
-/* static int */
+int
 ei_plain_text_set(eih, attributes)
     Ei_handle       eih;
     Attr_attribute  *attributes;

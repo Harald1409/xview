@@ -43,7 +43,15 @@ typedef unsigned long   Pixel;      /* Index into colormap              */
 #include "globals.h"
 #include "screen.h"
 #include "mem.h"
+#include "error.h"
 
+/* Explicit interfaces for GIF image conversion helpers. */
+extern void _swaplong(char *, unsigned);
+extern void FreePixmapColors(Display *, int, XColor *, Colormap *);
+extern void doPseudo(Display *, Colormap *, int, XColor *, XImage *, XImage *);
+
+
+void
 _swaplong (bp, n)
     register char *bp;
     register unsigned n;
@@ -174,6 +182,7 @@ XColor **colors;
       return ret;
 }
 
+void
 FreePixmapColors(dpy, ncolors, colors, colormap)
     Display *dpy;
     int ncolors;
@@ -192,6 +201,7 @@ int i;
     }
 }
 
+void
 doPseudo8(dpy, colormap, ncolors, colors, in_image, out_image)
 Display *dpy;
 Colormap *colormap;
@@ -288,6 +298,7 @@ register XImage *in_image, *out_image;
     }
 }
 
+void
 doPseudo24(dpy, colormap, ncolors, colors, in_image, out_image)
 Display *dpy;
 Colormap *colormap;
@@ -309,6 +320,7 @@ XColor *color;
     }
 }
 
+void
 doPseudo(dpy, colormap, ncolors, colors, in_image, out_image)
 Display *dpy;
 Colormap *colormap;
@@ -701,7 +713,7 @@ XpmAttributes   xpmAttr;
         }
         rval = True;
 FAILURE:
-        if (freeFilename != NULL)
+        if (freeFilename != False)
             MemFree(newname);
         return rval;
 }

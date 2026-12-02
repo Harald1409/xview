@@ -39,8 +39,15 @@ static char     sccsid[] = "@(#)om_render.c 20.176 93/06/28";
 
 #include <X11/Xlib.h>
 #include <xview_private/draw_impl.h>
+#include <xview_private/windowimpl.h>
 
 #include <xview_private/om_impl.h>
+
+Xv_private void xv_help_save_image(
+    Xv_Window pw, int client_width, int client_height,
+    int mouse_x, int mouse_y);
+Xv_private int xv_help_render(
+    Xv_Window client_window, caddr_t client_data, Event *client_event);
 
 const unsigned short menu_gray75_data[16] = {	/* 75% gray */
     0xFFFF, 0x5555, 0xFFFF, 0x5555, 0xFFFF, 0x5555, 0xFFFF, 0x5555,
@@ -198,7 +205,7 @@ menu_render(menu, group, parent)
      */
     if (gen_proc = menu->gen_proc) {
 	gen_menu = gen_proc(MENU_PUBLIC(menu), MENU_DISPLAY);
-	if (gen_menu == NULL) {
+	if (gen_menu == 0) {
 	    xv_error((Xv_opaque) menu,
 		     ERROR_STRING,
 		       XV_MSG("menu_render: menu's gen_proc failed to generate a menu"),
@@ -1237,13 +1244,13 @@ cleanup:
                notify_remove_event_func(m->window,
                    (Notify_func)menu_window_event_proc,
                    NOTIFY_IMMEDIATE);
-	    m->window = NULL;
+	    m->window = 0;
 	}
 	if (m->shadow_window) {
 	    xv_set(m->shadow_window, XV_SHOW, FALSE, 0);
 	    screen_set_cached_window_busy(xv_screen(info), m->shadow_window,
 					  FALSE);
-	    m->shadow_window = NULL;
+	    m->shadow_window = 0;
 	}
 	if (xv_get(xv_server(info), SERVER_JOURNALLING))
 	    xv_set(xv_server(info), SERVER_JOURNAL_SYNC_EVENT, 1, 0);
@@ -2513,7 +2520,7 @@ menu_shadow_paint(window)
 	    GCForeground | GCBackground | GCFunction | GCPlaneMask |
 	    GCStipple | GCFillStyle, &gc_value);
 	if (!shadow_gc) {
-	    xv_error(NULL,
+	    xv_error(0,
 		     ERROR_STRING,
 		       XV_MSG("menu_create: unable to create shadow Graphics Context"),
 		     ERROR_PKG, MENU,
@@ -2674,7 +2681,7 @@ menu_client_window_event_proc(win, event, arg, type)
 	    /* Find the menu item under the pointer */
 	    help_item = find_item_nbr(m, event, &row, &column);
 	    if (help_item > m->nitems)
-		help_item = NULL;	/* inside the menu, but not no menu items */
+		help_item = 0;	/* inside the menu, but not no menu items */
 	    /* Get the help data string for the menu item */
 	    help_data = NULL;
 	    if (help_item)

@@ -402,7 +402,7 @@ ev_view_range(view, first, last_plus_one)
  *   positions for the indicated view.
  */
 
-Pkg_private	void
+Pkg_private	int
 ev_xy_in_view(view, pos, lt_index, rect)
 	Ev_handle	 view;
 	Es_index	 pos;

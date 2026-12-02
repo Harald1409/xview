@@ -7,12 +7,21 @@ static char sccsid[] = "@(#)props.c 1.64 91/09/14";
 #include <ctype.h>
 #include <string.h>
 #include "props.h"
+#include <stdint.h>
+#include <libintl.h>
 
 #include <xview/text.h>
 #include <xview/font.h>
 #include <xview/notice.h>
 #include <xview/font.h>
 #include <xview/cms.h>
+
+void apply_colors(void);
+void reset_colors(void);
+void create_color_panel(void);
+Cms create_palette(void);
+void reset_localization(void);
+void create_localization_panel(void);
 
 #include <locale.h>
 #include <sys/param.h> 
@@ -158,8 +167,7 @@ apply_props_proc(panel_item, event)
 		    if ((Panel_item_type) xv_get(id->panel_item,
 					PANEL_ITEM_CLASS) == PANEL_TEXT_ITEM)
 			defaults_set_integer(id->name,
-					     atoi(xv_get(id->panel_item,
-							 PANEL_VALUE)));
+					     atoi((char *)xv_get(id->panel_item, PANEL_VALUE)));
 		    else
 			defaults_set_integer(id->name,
 					xv_get(id->panel_item, PANEL_VALUE));
@@ -167,8 +175,7 @@ apply_props_proc(panel_item, event)
 		case D_string:
 		    if ((Panel_item_type) xv_get(id->panel_item,
 					PANEL_ITEM_CLASS) == PANEL_TEXT_ITEM)
-			defaults_set_string(id->name,
-					xv_get(id->panel_item, PANEL_VALUE));
+			defaults_set_string(id->name, (char *)xv_get(id->panel_item, PANEL_VALUE));
 		    else {
 			int         index;
 			int         i;
@@ -221,8 +228,7 @@ set_props_values(panel_item, event)
 
 	    switch (id->type) {
 	    case D_number:
-		tmp = defaults_get_integer(id->name, id->class,
-					   id->default_value);
+		tmp = defaults_get_integer(id->name, id->class, (int)(intptr_t)id->default_value);
 		if ((Panel_item_type) xv_get(id->panel_item, PANEL_ITEM_CLASS)
 			== PANEL_TEXT_ITEM) {
 		    sprintf(number_string, "%d", tmp);
@@ -261,8 +267,7 @@ set_props_values(panel_item, event)
 		break;
 	    case D_boolean:
 		xv_set(id->panel_item, PANEL_VALUE,
-		       defaults_get_boolean(id->name, id->class,
-					    id->default_value),
+		       defaults_get_boolean(id->name, id->class, (Bool)(intptr_t)id->default_value),
 		       NULL);
 		break;
 	    default:
@@ -305,6 +310,7 @@ reset_props_proc(panel_item, event)
 }
 
 
+void
 create_icon_panel()
 {
     Panel_item  choice_item;
@@ -339,6 +345,7 @@ create_icon_panel()
 }
 
 
+void
 create_menu_panel()
 {
     Panel_item  dr_item, mp_item;
@@ -405,6 +412,7 @@ create_menu_panel()
 }
 
 
+void
 create_misc_panel()
 {
     Panel       misc_panel = panel_group[MISC_PANEL + color];
@@ -547,6 +555,7 @@ create_misc_panel()
     window_fit_width(panel_group[MISC_PANEL + color]);
 }
 
+void
 create_mouse_set_panel()
 {
     Panel_item  msg_item;
@@ -629,6 +638,7 @@ create_mouse_set_panel()
     window_fit_width(mouse_set_panel);
 }
 
+void
 add_buttons()
 {
     Font_string_dims apply_size;
@@ -683,6 +693,7 @@ add_buttons()
     }
 }
 
+void
 create_panels()
 {
     int         i;
@@ -710,6 +721,7 @@ create_panels()
 }
 
 /* ARGSUSED */
+void
 factory_choice(panel_item, event)
     Panel_item  panel_item;
     Event      *event;
@@ -742,6 +754,7 @@ factory_choice(panel_item, event)
 
 
 /* ARGSUSED */
+void
 show_props_category(panel_item, which_panel, event)
     Panel_item  panel_item;
     int         which_panel;
@@ -791,9 +804,10 @@ frame_unmap_proc(frame, event, arg, type)
     if (event_action(event) == ACTION_CLOSE) {
 	exit(0);
     }
-    return (notify_next_event_func(frame, event, arg, type));
+    return (notify_next_event_func(frame, (Notify_event)event, arg, type));
 }
 
+int
 main(argc, argv)
     int         argc;
     char       *argv[];
@@ -826,7 +840,7 @@ main(argc, argv)
         bindtextdomain("props", localepath);
     }
 
-    frame = xv_create(NULL, FRAME_CMD,
+    frame = xv_create((Xv_opaque)NULL, FRAME_CMD,
 		      XV_VISUAL_CLASS, PseudoColor,
 		      XV_DEPTH, 8,
 		      WIN_INHERIT_COLORS, TRUE,

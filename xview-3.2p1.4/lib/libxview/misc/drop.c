@@ -9,6 +9,7 @@
 #include <xview/seln.h>
 #include <xview/dragdrop.h>
 #include <xview_private/portable.h>
+#include <xview_private/win_info.h>
 #ifdef SVR4 
 #include <stdlib.h> 
 #endif /* SVR4 */
@@ -42,7 +43,7 @@ xv_decode_drop(ev, buffer, bsize)
 				       	/* Dig out the ClientMessage event. */
     cM = (XClientMessageEvent *)event_xevent(ev);
 
-    if ((window = win_data(cM->display, cM->window)) == NULL)
+    if ((window = win_data(cM->display, cM->window)) == 0)
 	return (DD_FAILED);
 
     if (cM->message_type == xv_get(XV_SERVER_FROM_WINDOW(window), SERVER_ATOM,

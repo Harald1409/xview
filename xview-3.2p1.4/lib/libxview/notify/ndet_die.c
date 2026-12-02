@@ -18,7 +18,8 @@ static char     sccsid[] = "@(#)ndet_die.c 20.14 93/06/28 Copyr 1985 Sun Micro";
 #include <xview_private/ndet.h>
 #include <xview_private/ndis.h>
 
-extern          ntfy_errno_no_print;
+extern int      ntfy_errno_no_print;
+extern int      ndet_check_status(Destroy_status);
 
 extern          Notify_error
 notify_die(status)

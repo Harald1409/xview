@@ -32,6 +32,26 @@ static char     sccsid[] = "@(#)txt_attr.c 20.127 93/04/28";
 #include <xview_private/ev_impl.h>
 #include <xview_private/draw_impl.h>
 
+/* Cross-file declarations used by Textsw attribute handling. */
+Pkg_private int textsw_format_load_error();
+extern Attr_avlist attr_copy_avlist();
+extern int win_set_kbd_focus();
+Pkg_private void textsw_setup_scrollbar();
+Pkg_private int textsw_flush_caches();
+Pkg_private Es_status es_copy();
+Pkg_private void textsw_replace_esh();
+Pkg_private void ev_update_view_display();
+Pkg_private void textsw_hide_caret();
+Pkg_private void textsw_show_caret();
+Pkg_private void ev_display_view();
+Pkg_private int textsw_reset_2();
+Pkg_private int ei_plain_text_set();
+Xv_public void window_set_cms();
+Pkg_private void textsw_repaint();
+Pkg_private int textsw_file_name();
+Pkg_private int textsw_has_been_modified();
+
+
 Pkg_private int ei_plain_text_line_height();
 Pkg_private void     ev_line_info();
 Pkg_private Es_handle es_file_create(), es_mem_create();
@@ -320,7 +340,7 @@ textsw_set_internal(textsw, view, attrs, is_folio)
 			textsw_setup_scrollbar(view->scrollbar);
 			view->state &= ~TXTSW_SCROLLBAR_DISABLED;
 		    } else {
-			view->scrollbar = NULL;
+			view->scrollbar = 0;
 			view->state |= TXTSW_SCROLLBAR_DISABLED;
 		    }
 		    /*

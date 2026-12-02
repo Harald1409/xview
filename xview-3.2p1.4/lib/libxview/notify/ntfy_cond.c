@@ -22,7 +22,7 @@ static char     sccsid[] = "@(#)ntfy_cond.c 20.19 93/06/28 Copyr 1985 Sun Micro"
 /*
  * Paranoid enumerator protection macros.
  */
-static          ntfy_paranoid_count;
+static int      ntfy_paranoid_count;
 #define	NTFY_BEGIN_PARANOID	ntfy_paranoid_count++
 #define	NTFY_IN_PARANOID	(ntfy_paranoid_count > 0)
 #define	NTFY_END_PARANOID   	ntfy_paranoid_count--;

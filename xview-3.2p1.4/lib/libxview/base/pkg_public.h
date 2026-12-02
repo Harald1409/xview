@@ -78,7 +78,7 @@ extern const char *xv_notptr_str;
 #define XV_OBJECT_TO_STANDARD(_passed_object, _caller, _object)\
 {\
       if (!_passed_object) {\
-        xv_error(NULL, ERROR_INVALID_OBJECT,xv_notptr_str,\
+        xv_error(0, ERROR_INVALID_OBJECT,xv_notptr_str,\
                  ERROR_STRING, _caller,\
                  0);\
         _object = ((Xv_opaque)0);\

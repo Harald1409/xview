@@ -28,8 +28,9 @@ static int      ndet_select_nfds, ndet_select_timeout;
 
 static Notify_client ndet_select_nclient = (Notify_client) & ndet_select_ibits;
 
-extern          errno;
 extern int      notify_exclude_fd;
+extern int      notify_select(int, fd_set *, fd_set *, fd_set *,
+                              struct timeval *);
 
 extern int
 select(nfds, readfds, writefds, exceptfds, timeout)

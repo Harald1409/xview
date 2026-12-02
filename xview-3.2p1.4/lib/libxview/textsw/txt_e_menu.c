@@ -46,6 +46,11 @@ static char     sccsid[] = "@(#)txt_e_menu.c 20.50 93/06/28";
  * <errno.h>
  */
 extern int errno;
+/* Cross-file Textsw helpers. */
+Pkg_private int textsw_flush_caches();
+Pkg_private void textsw_record_extras();
+Pkg_private int textsw_call_filter();
+
 
 #define	ERROR	-1
 
@@ -75,7 +80,7 @@ static	int      walk_getmenu();
 static	int      free_argv();
 static	int      Nargs;
 static	char	*check_filename_locale();
-static		any_shell_meta(char *s);
+static int any_shell_meta(char *s);
 
 extern int      EXTRASMENU_FILENAME_KEY;
 
@@ -216,7 +221,7 @@ extras_menufile_changed()
 	if (stat(Extras_stat_array[i].name, &statb) < 0) {
 	    if (errno == ENOENT)
 		return (TRUE);
-	    xv_error(NULL,
+	    xv_error(0,
 		     ERROR_LAYER, ERROR_SYSTEM,
 		     ERROR_STRING, Extras_stat_array[i].name,
 		     ERROR_PKG, TEXTSW,
@@ -307,7 +312,7 @@ textsw_build_extras_menu_items(textsw_view, file, menu)
 			      2);
 	strcpy(error_string, XV_MSG("extras menu file "));
 	strcat(error_string, full_file);
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_LAYER, ERROR_SYSTEM,
 		 ERROR_STRING, error_string,
 		 ERROR_PKG, TEXTSW,
@@ -320,7 +325,7 @@ textsw_build_extras_menu_items(textsw_view, file, menu)
 	(void) sprintf(dummy, 
 	XV_MSG("textsw: max number of menu files is %ld"),
 		       MAX_FILES);
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING, dummy,
 		 ERROR_PKG, TEXTSW,
 		 0);
@@ -329,7 +334,7 @@ textsw_build_extras_menu_items(textsw_view, file, menu)
 	return (ERROR);
     }
     if (stat(full_file, &statb) < 0) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_LAYER, ERROR_SYSTEM,
 		 ERROR_STRING, full_file,
 		 ERROR_PKG, TEXTSW,
@@ -386,7 +391,7 @@ walk_getmenu(textsw_view, m, file, mfd, lineno)
 		for (p = line + 2; isspace(*p); p++);
 
 		if (*p != '\0' && sscanf(p, "%[^\n]\n", help) > 0)
-		    menu_set((mi != NULL ? mi : m), XV_HELP_DATA, help, 0);
+		    menu_set((mi != 0 ? mi : m), XV_HELP_DATA, help, 0);
 	    }
 	    continue;
 	}
@@ -404,7 +409,7 @@ walk_getmenu(textsw_view, m, file, mfd, lineno)
 	    (void) sprintf(dummy, 
 	    XV_MSG("textsw: format error in %s: line %d"),
 			   file, *lineno);
-	    xv_error(NULL,
+	    xv_error(0,
 		     ERROR_STRING, dummy,
 		     ERROR_PKG, TEXTSW,
 		     0);
@@ -423,7 +428,7 @@ walk_getmenu(textsw_view, m, file, mfd, lineno)
 		strcpy(error_string, 
 		XV_MSG("textsw: icon file format error: "));
 		strcat(error_string, err);
-		xv_error(NULL,
+		xv_error(0,
 			 ERROR_STRING, error_string,
 			 ERROR_PKG, TEXTSW,
 			 0);
@@ -507,7 +512,7 @@ textsw_handle_extras_menuitem(menu, item)
 
     if AN_ERROR
 	(textsw_view == 0)
-	    return NULL;
+	    return (Menu_item) 0;
 
     view = VIEW_ABS_TO_REP(textsw_view);
     folio = FOLIO_FOR_VIEW(view);
@@ -613,7 +618,7 @@ textsw_savestr(s)
     register char  *p;
 
     if ((p = malloc((unsigned) (strlen(s) + 1))) == NULL) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_SEVERITY, ERROR_NON_RECOVERABLE,
 		 ERROR_LAYER, ERROR_SYSTEM,
 		 ERROR_STRING, XV_MSG("textsw: menu strings"),
@@ -631,7 +636,7 @@ textsw_save2str(s, t)
     register char  *p;
 
     if ((p = malloc((unsigned) (strlen(s) + strlen(t) + 1 + 1))) == NULL) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_SEVERITY, ERROR_NON_RECOVERABLE,
 		 ERROR_LAYER, ERROR_SYSTEM,
 		 ERROR_STRING, XV_MSG("textsw: menu strings"),
@@ -646,7 +651,7 @@ textsw_save2str(s, t)
 /*
  * Are there any shell meta-characters in string s?
  */
-static
+static int
 any_shell_meta(s)
     register char  *s;
 {

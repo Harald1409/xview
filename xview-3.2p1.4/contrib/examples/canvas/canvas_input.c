@@ -9,20 +9,21 @@
 #include <xview/scrollbar.h>
 #include <xview/xv_xrect.h>
 
+extern int win_set_kbd_focus(Xv_Window window, XID xid);
+
 Canvas  canvas;
 Frame   frame;
 char    msg[128];
 void    init_split(), my_event_proc(), my_repaint_proc();
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+int
+main(int argc, char *argv[])
 {
     /*
      * Initialize, create base frame (with footers) and create canvas.
      */
     xv_init(XV_INIT_ARGS, argc, argv, NULL);
-    frame = (Frame)xv_create(NULL,FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL,FRAME,
         FRAME_LABEL,            "Split View Windows.",
         FRAME_SHOW_FOOTER,      TRUE,
         NULL);
@@ -56,6 +57,7 @@ char    *argv[];
         NULL);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

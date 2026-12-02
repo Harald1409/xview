@@ -11,13 +11,14 @@
 #include <xview/cursor.h>
 #include <xview/svrimage.h>
 
-main(argc, argv)
-int argc;
-char *argv[];
+static void do_it(Panel_item item, Event *event);
+static void create_cursor(Xv_Window window);
+
+int
+main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
-    void        do_it();
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
@@ -35,6 +36,7 @@ char *argv[];
     window_fit(panel);
     window_fit(frame);
     window_main_loop(frame);
+    return 0;
 }
 
 /*
@@ -42,8 +44,8 @@ char *argv[];
  * printed relative to the panel's window and to the screen.
  * This location is governed by the hot spot on the cursor.
  */
-void
-do_it(item, event)
+static void
+do_it(Panel_item item, Event *event)
 {
     Rect *r;
     Panel panel = (Panel)xv_get(item, PANEL_PARENT_PANEL);
@@ -58,8 +60,8 @@ do_it(item, event)
  * create_cursor() creates a bull's eye cursor and assigns it
  * to the window (parameter).
  */
-create_cursor(window)
-Xv_Window window;
+static void
+create_cursor(Xv_Window window)
 {
     Xv_Cursor      cursor;
     Server_image   image;

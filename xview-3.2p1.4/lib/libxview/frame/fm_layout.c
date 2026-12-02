@@ -13,8 +13,24 @@ static char     sccsid[] = "@(#)fm_layout.c 20.51 93/06/28";
 #include <xview_private/i18n_impl.h>
 #include <xview_private/fm_impl.h>
 #include <xview_private/draw_impl.h>
+#include <xview/defaults.h>
+
+/* Declarations for functions implemented in other XView modules. */
+Xv_private void win_getrect(Xv_object window, Rect *rect);
+Xv_private void win_setrect(Xv_object window, Rect *rect);
+Xv_private void win_get_outer_rect(Xv_object window, Rect *rect);
+Xv_private void win_set_outer_rect(Xv_object window, Rect *rect);
+Xv_private void win_getsize(Xv_object window, Rect *rect);
+Xv_private void win_insert(Xv_object window);
+Xv_private void win_remove(Xv_object window);
+Xv_private int win_set_kbd_focus(Xv_object window, XID xid);
+Xv_private int window_getrelrect(Xv_object child, Xv_object source,
+                                 Rect *source_rect);
+extern int xv_deaf(Xv_window window, Bool on);
+
 
 static Xv_Window frame_prev_child();
+static int frame_adjust_rect();
 static void     expand_sw();
 static void	frame_adjust_for_footer();
 #ifdef OW_I18N
@@ -163,8 +179,8 @@ frame_layout(frame_public, child, op, d1, d2, d3, d4, d5)
 
       case WIN_DESTROY:{
 	    Xv_Window      *first_child;
-	    Xv_Window       prev_child = NULL;
-	    Xv_Window       next_child = NULL;
+	    Xv_Window       prev_child = 0;
+	    Xv_Window       next_child = 0;
 
 	    /*
 	     * we cannot rely on the is_subframe flag for destroy because the
@@ -197,9 +213,9 @@ frame_layout(frame_public, child, op, d1, d2, d3, d4, d5)
 
 	    /* don't reference the child anymore if it had the input focus */
 	    if (child == frame->focus_subwindow)
-		frame->focus_subwindow = NULL;
+		frame->focus_subwindow = 0;
 	    if (frame->primary_focus_sw == child)
-		frame->primary_focus_sw = NULL;
+		frame->primary_focus_sw = 0;
 	    break;
 	}
 

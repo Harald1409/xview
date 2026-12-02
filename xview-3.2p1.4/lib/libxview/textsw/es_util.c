@@ -20,6 +20,8 @@ static char     sccsid[] = "@(#)es_util.c 20.22 93/06/28";
 #include <xview_private/es.h>
 #include <xview_private/txt_18impl.h>
 
+Pkg_private int es_make_buf_include_index();
+
 Pkg_private     Es_index
 es_bounds_of_gap(esh, around, last_plus_one, flags)
     register Es_handle esh;

@@ -18,6 +18,12 @@
 #include <X11/keysymdef.h>
 #include <X11/XWDFile.h>
 #include "mem.h"
+#include <string.h>
+
+/* Helpers implemented in pixmap.c. */
+extern unsigned ImageSize(XImage *);
+extern int _swaplong(char *, unsigned);
+
 
 
 #define MAXCOLORMAPSIZE         256

@@ -18,10 +18,17 @@ static char     sccsid[] = "@(#)win_env.c 20.16 93/06/28";
 #include <xview/rect.h>
 #include <xview/win_env.h>
 #include <xview/win_struct.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int _we_setstrfromenvironment();
+
 
 /*
  * Public routines
  */
+void
 we_setparentwindow(windevname)
     char           *windevname;
 {
@@ -39,6 +46,7 @@ we_getparentwindow(windevname)
     return (_we_setstrfromenvironment(WE_PARENT, windevname));
 }
  
+void
 we_setgfxwindow(windevname)
     char           *windevname;
 {
@@ -56,6 +64,7 @@ we_getgfxwindow(windevname)
     return (_we_setstrfromenvironment(WE_GFX, windevname));
 }
 
+void
 we_setinitdata(initialrect, initialsavedrect, iconic) 
     struct rect    *initialrect, *initialsavedrect; 
     int             iconic; 

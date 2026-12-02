@@ -15,6 +15,8 @@ static char     sccsid[] = "@(#)ev_field.c 20.15 93/06/28";
  */
 
 #include <xview_private/primal.h>
+
+Pkg_private int es_make_buf_include_index();
 #include <xview_private/txt_impl.h>
 
 #define BUF_SIZE        256

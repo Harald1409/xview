@@ -1074,35 +1074,6 @@ Last-Update: <YYYY-MM-DD>
  		setpgrp();
  #else
  		setpgrp(0, getpid());
---- xview-3.2p1.4.orig/clients/olwm/gettext.c
-+++ xview-3.2p1.4/clients/olwm/gettext.c
-@@ -11,7 +11,7 @@
- 
- #include "gettext.h"
- 
--#if defined(__linux) && !defined(LC_MESSAGES)
-+#if defined(__linux__) && !defined(LC_MESSAGES)
- #define LC_MESSAGES LC_RESPONSE
- #endif
- 
-@@ -19,12 +19,16 @@
- #define bzero(a,b) memset(a,0,b)
- #endif
- 
-+#if !defined(__linux__) || !defined(__GLIBC__)
- char *malloc(), *strdup();
--char * dgettext();
-+#endif
-+char * dgettext(char *, char *);
- char *_gettext();
- char *in_path();
- char *fgets(), *getenv();
-+#if !defined(__linux__) || !defined(__GLIBC__)
- caddr_t mmap(), calloc();
-+#endif
- 
- static struct domain_binding *firstbind=0, *lastbind=0;
- 
 --- xview-3.2p1.4.orig/clients/olwm/screen.c
 +++ xview-3.2p1.4/clients/olwm/screen.c
 @@ -111,6 +111,12 @@ static XrmQuark reverseVideoIQ;
@@ -1884,7 +1855,8 @@ Last-Update: <YYYY-MM-DD>
 +#if !defined(__linux__) || !defined(__GLIBC__)
  char *malloc(), *strdup();
 +#endif
- char * dgettext();
+-char * dgettext();
++char * dgettext(char *, char *);
  char *_gettext();
  char *in_path();
  char *fgets(), *getenv();

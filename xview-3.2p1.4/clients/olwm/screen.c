@@ -34,6 +34,13 @@
 #include "environ.h"
 #include "win.h"
 #include "menu.h"
+/* External colormap-focus and menu-cache operations. */
+extern void ColorFocusInit();
+extern int CreateWindowMenuInfo(Display *, ScreenInfo *);
+extern int DestroyWindowMenuInfo(Display *, ScreenInfo *);
+extern int CreateUserMenuInfo(Display *, ScreenInfo *);
+extern int DestroyUserMenuInfo(Display *, ScreenInfo *);
+
 #include "slots.h"
 
 #include "iconimage.h"
@@ -111,12 +118,12 @@ static XrmQuark reverseVideoIQ;
 static XrmQuark stippledRubberBandsCQ;
 static XrmQuark stippledRubberBandsIQ;
 
-static updateScreenWorkspaceColor(Display *dpy, ScreenInfo *scrInfo);
-static updateScreenWindowColor(Display *dpy, ScreenInfo*scrInfo);
-static updateScreenForegroundColor(Display *dpy, ScreenInfo *scrInfo);
-static updateScreenBackgroundColor(Display *dpy, ScreenInfo *scrInfo);
-static updateScreenBorderColor(Display *dpy, ScreenInfo *scrInfo);
-static updateScreenGlyphFont(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenWorkspaceColor(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenWindowColor(Display *dpy, ScreenInfo*scrInfo);
+static void updateScreenForegroundColor(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenBackgroundColor(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenBorderColor(Display *dpy, ScreenInfo *scrInfo);
+static void updateScreenGlyphFont(Display *dpy, ScreenInfo *scrInfo);
 
 /*-------------------------------------------------------------------------
  *	Local Functions
@@ -1524,7 +1531,7 @@ initOLGX(dpy,scrInfo)
 /*
  * updateScreenWorkspaceColor -- change all GC/Ginfo's that use WorkspaceColor
  */
-static
+static void
 updateScreenWorkspaceColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -1546,7 +1553,7 @@ updateScreenWorkspaceColor(dpy,scrInfo)
 /*
  * updateScreenWindowColor -- change all GC/Ginfo's that use WindowColor
  */
-static
+static void
 updateScreenWindowColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -1603,7 +1610,7 @@ updateScreenWindowColor(dpy,scrInfo)
 /*
  * updateScreenForegroundColor -- change all GC/Ginfo's that use Foreground
  */
-static
+static void
 updateScreenForegroundColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -1636,7 +1643,7 @@ updateScreenForegroundColor(dpy,scrInfo)
 /*
  * updateScreenBackgroundColor -- change all GC/Ginfo's that use Background
  */
-static
+static void
 updateScreenBackgroundColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -1651,7 +1658,7 @@ updateScreenBackgroundColor(dpy,scrInfo)
 /*
  * updateScreenBorderColor -- change all GC/Ginfo's that use Border
  */
-static
+static void
 updateScreenBorderColor(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -1682,7 +1689,7 @@ initFonts(dpy,scrInfo)
 /*
  * updateScreenTitleFont -- change all GC/Ginfo's that use TitleFont
  */
-static
+static void
 updateScreenTitleFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -1712,7 +1719,7 @@ updateScreenTitleFont(dpy,scrInfo)
 /*
  * updateScreenTextFont -- change all GC/Ginfo's that use TextFont
  */
-static
+static void
 updateScreenTextFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -1731,7 +1738,7 @@ updateScreenTextFont(dpy,scrInfo)
 /*
  * updateScreenButtonFont -- change all GC/Ginfo's that use ButtonFont
  */
-static
+static void
 updateScreenButtonFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -1750,7 +1757,7 @@ updateScreenButtonFont(dpy,scrInfo)
 /*
  * updateScreenIconFont -- change all GC/Ginfo's that use IconFont
  */
-static
+static void
 updateScreenIconFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;
@@ -1767,7 +1774,7 @@ updateScreenIconFont(dpy,scrInfo)
 /*
  * updateScreenGlyphFont -- change all GC/Ginfo's that use GlyphFont
  */
-static
+static void
 updateScreenGlyphFont(dpy,scrInfo)
 	Display		*dpy;
 	ScreenInfo	*scrInfo;

@@ -29,6 +29,11 @@ static  char sccsid[] = "@(#)cmdtool.c 15.61 93/06/28";
 #include <xview/termsw.h>
 #include <xview/textsw.h>
 
+/* Public XView routines missing prototypes in the installed headers. */
+extern void xv_usage(char *toolname);
+extern int ttysw_output(Tty ttysw, char *buf, int len);
+extern int ttysw_input(Tty ttysw, char *buf, int len);
+
 #define	TEXTDOMAIN	"cmdtool"
 #define	MSG(msg)	dgettext(TEXTDOMAIN, msg)
 
@@ -60,9 +65,8 @@ static unsigned short console_mask_image[258] = {
 };
 
 
-print_usage(am_cmdtool, toolname)
-	int	 am_cmdtool;
-	char	*toolname;
+static void
+print_usage(int am_cmdtool, char *toolname)
 {
 	char	*mode_spec = (am_cmdtool)
 				? MSG("-P frequency") :
@@ -93,9 +97,8 @@ print_usage(am_cmdtool, toolname)
 	}
 }
 
-main(argc,argv)
-	int argc;
-	char **argv;
+int
+main(int argc, char **argv)
 {
 	int	am_cmdtool;
 	Frame	base_frame;
@@ -163,7 +166,7 @@ main(argc,argv)
 	icon_label[0] = 0177;	/* del, highly unlikely as cmd arg */
 	icon_label[1] = '\0';
 
-        cmd_pixmap = (Server_image)xv_create(NULL, SERVER_IMAGE,
+        cmd_pixmap = (Server_image)xv_create((Xv_opaque)0, SERVER_IMAGE,
                    	                     XV_WIDTH,  64,
 		                             XV_HEIGHT, 64,
 		                             SERVER_IMAGE_BITS,      
@@ -171,7 +174,7 @@ main(argc,argv)
                                              am_cmdtool ? cmd_image : tty_image,
 		                             NULL);
 
-        cmd_mask_pixmap = (Server_image)xv_create(NULL, SERVER_IMAGE,
+        cmd_mask_pixmap = (Server_image)xv_create((Xv_opaque)0, SERVER_IMAGE,
 		                                 XV_WIDTH,  64,
 		                                 XV_HEIGHT, 64,
 		                                 SERVER_IMAGE_BITS,
@@ -180,7 +183,7 @@ main(argc,argv)
                                                               tty_mask_image,
 		                                 NULL);
 
-	tool_icon = (Icon)xv_create(NULL, ICON,
+	tool_icon = (Icon)xv_create((Xv_opaque)0, ICON,
             WIN_RETAINED, TRUE,				    
             ICON_IMAGE, cmd_pixmap,
             ICON_MASK_IMAGE, cmd_mask_pixmap,
@@ -193,7 +196,7 @@ main(argc,argv)
 		        HELP_STRING_FILENAME,	"manpage_synopsis_help_index",
 			0);
 			
-	if (base_frame == NULL) {
+	if (base_frame == (Frame)0) {
 	    fprintf(stderr, MSG("Cannot create base frame.  Process aborted.\n"));
 	    exit(1);
 	}		

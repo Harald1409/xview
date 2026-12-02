@@ -30,6 +30,7 @@ static char     sccsid[] = "@(#)txt_input.c 20.109 93/06/28";
 #include <pixrect/memvar.h>
 
 #include <xview/notice.h>
+#include "../help/help.h"
 #include <xview/frame.h>
 #include <xview/win_struct.h>
 #include <xview/win_input.h>	/* needed for event_shift_is_down() */
@@ -56,6 +57,54 @@ static	void	textsw_do_undo();
 #ifdef OW_I18N
 Pkg_private     void textsw_implicit_commit_doit();
 #endif
+
+/*
+ * Explicit declarations for helpers used by this translation unit.
+ */
+Xv_public void textsw_set_selection();
+Pkg_private int textsw_abort();
+Pkg_private void textsw_resize();
+Pkg_private int textsw_mouseless_scroll_event();
+Pkg_private int textsw_mouseless_select_event();
+Pkg_private int textsw_mouseless_misc_event();
+Pkg_private int textsw_track_selection();
+Pkg_private int textsw_empty_document();
+Pkg_private int textsw_possibly_edited_now_notify();
+Pkg_private int textsw_do_newline();
+Pkg_private void textsw_record_filter();
+Pkg_private int textsw_find_pattern();
+Pkg_private int es_make_buf_include_index();
+Pkg_private int ev_remove_finger();
+Pkg_private void input_imnull();
+Pkg_private void win_keymap_set_smask_class();
+Pkg_private void win_setinputmask();
+Pkg_private void textsw_do_again();
+Pkg_private void textsw_checkpoint_again();
+Pkg_private int textsw_inform_seln_svc();
+Pkg_private int textsw_func_selection();
+Pkg_private void ev_update_after_edit();
+Pkg_private void ev_update_chain_display();
+Pkg_private int textsw_has_been_modified();
+Pkg_private int textsw_file_name();
+Pkg_private void textsw_scroll();
+Pkg_private int textsw_begin_find();
+Pkg_private int textsw_end_find();
+Pkg_private int ev_get_selection();
+Pkg_private Es_index ev_resolve_xy();
+Pkg_private void textsw_start_seln_tracking();
+Pkg_private void textsw_do_drag_copy_move();
+Pkg_private void textsw_do_remote_drag_copy_move();
+Pkg_private int textsw_end_quick_move();
+Pkg_private int textsw_begin_get();
+Pkg_private int textsw_end_get();
+Pkg_private int textsw_begin_put();
+Pkg_private int textsw_end_put();
+Pkg_private int textsw_match_selection_and_normalize();
+Pkg_private void textsw_set_dir_str();
+Pkg_private void textsw_get_and_set_selection();
+Pkg_private void textsw_create_popup_frame();
+Pkg_private void textsw_post_need_selection();
+Pkg_private int textsw_do_edit();
 
 #define SPACE_CHAR 0x20
 
@@ -289,7 +338,7 @@ textsw_process_event(view_public, ie, arg)
 	       action == ACTION_INPUT_FOCUS_HELP) {
 	if (down_event)
 	    xv_help_show(WINDOW_FROM_VIEW(view),
-			 xv_get(view_public, XV_HELP_DATA), ie);
+			 (char *) xv_get(view_public, XV_HELP_DATA), ie);
 #ifdef GPROF
     } else if (action == KEY_RIGHT(13)) {
 	if (down_event) {
@@ -605,7 +654,7 @@ textsw_do_newline(view, action)
     CHAR            newline_str[2];
     
     newline_str[0] = action; /* 1030878 */
-    newline_str[1] = NULL;
+    newline_str[1] = '\0';
 
     textsw_flush_caches(view, TFC_INSERT | TFC_PD_SEL);
     if (folio->state & TXTSW_AUTO_INDENT)
@@ -858,7 +907,7 @@ textsw_end_function(view, function)
     textsw_end_selection_function(folio);
 }
 
-static
+static void
 textsw_begin_again(view)
     Textsw_view_handle view;
 {
@@ -873,7 +922,7 @@ textsw_begin_again(view)
     textsw_begin_function(view, TXTSW_FUNC_AGAIN);
 }
 
-static
+static void
 textsw_end_again(view, x, y)
     Textsw_view_handle view;
     int             x, y;
@@ -896,7 +945,7 @@ textsw_again(view, x, y)
     textsw_end_again(view, x, y);
 }
 
-static
+static void
 textsw_begin_delete(view)
     Textsw_view_handle view;
 {
@@ -1341,7 +1390,7 @@ textsw_mouse_event(view, ie)
 	/* Menus */
       case TXTSW_MENU:
 	if (down_event) {
-	    Pkg_private          textsw_do_menu();
+	    Pkg_private void       textsw_do_menu();
 	    textsw_flush_caches(view, TFC_STD);
 
 	    textsw_do_menu(view, ie);

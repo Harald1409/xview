@@ -20,6 +20,8 @@
 #include "i18n.h"
 #include "olwm.h"
 #include "win.h"
+
+extern void WinCallSelect(Client *, Bool);
 #include "list.h"
 #include "mem.h"
 
@@ -316,13 +318,13 @@ AddSelection(cli, timestamp)
 		XSetSelectionOwner(cli->dpy, XA_PRIMARY,
 				   NoFocusWin, timestamp);
 		if (NoFocusWin != XGetSelectionOwner(cli->dpy, XA_PRIMARY))
-		    return;
+		    return 0;
 	} else {
 		/* First look to see if window is already listed. */
 		for(tc = ListEnum(&l); tc != NULL; tc = ListEnum(&l))
 		{
 			if (tc == cli)
-				return;
+				return 0;
 		}
 	}
 
@@ -333,6 +335,7 @@ AddSelection(cli, timestamp)
 	/* Tell the window it is selected. */
 	WinCallSelect(cli, True);
 	SelectionTime = timestamp;
+	return 1;
 }
 
 

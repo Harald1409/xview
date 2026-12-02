@@ -18,6 +18,14 @@ static char     sccsid[] = "@(#)fmcmd_set.c 1.46 93/06/28";
 #include <xview/panel.h>
 #include <xview/server.h>
 
+Xv_private void wmgr_set_rescale_state(Frame frame_public, int state);
+Xv_private int wmgr_set_win_attr(Frame frame_public, WM_Win_Type *win_attr);
+Xv_private int wmgr_add_decor(Frame frame_public, Atom *decor_list, int num_of_decor);
+Xv_private int wmgr_delete_decor(Frame frame_public, Atom *decor_list, int num_of_decor);
+Xv_private void win_change_property(
+    Xv_object window, Server_attr property_name, Atom property_type,
+    int data_size, unsigned char *property_data, int data_count);
+
 static int update_default_pin_state();
 
 Pkg_private     Xv_opaque
@@ -224,7 +232,7 @@ frame_cmd_set_avlist(frame_public, avlist)
 
 		        default_panel_item = (Panel_item) xv_get(frame->panel,
 							    PANEL_DEFAULT_ITEM);
-		        if (default_panel_item == NULL)
+		        if (default_panel_item == 0)
 		            break;
 		        rect = (Rect *) xv_get(default_panel_item,
 							       PANEL_ITEM_RECT);
@@ -241,7 +249,7 @@ frame_cmd_set_avlist(frame_public, avlist)
 
 		        win_change_property(frame_public, 
 		                            SERVER_WM_DEFAULT_BUTTON,
-		                                      XA_INTEGER, 32,  data, 6);
+		                                      XA_INTEGER, 32, (unsigned char *) data, 6);
 #ifdef OW_I18N
                         }
 #endif

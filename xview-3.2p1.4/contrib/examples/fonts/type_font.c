@@ -13,9 +13,7 @@ Display *dpy;
 GC      gc;
 XFontStruct *font_info;
 
-main(argc, argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -63,6 +61,7 @@ char    *argv[];
         GCForeground | GCBackground | GCFont | GCGraphicsExposures, &gcvalues);
 
     xv_main_loop(frame);
+    return 0;
 }
 
 void

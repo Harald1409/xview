@@ -10,9 +10,9 @@
 Textsw  textsw;
 Tty     ttysw;
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+extern int ttysw_output(Tty ttysw_public, char *addr, int len);
+
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -48,6 +48,7 @@ char    *argv[];
 
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

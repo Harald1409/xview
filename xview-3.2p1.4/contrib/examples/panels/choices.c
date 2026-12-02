@@ -9,14 +9,12 @@
 
 Panel panel;
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame	frame;
     Menu	menu;
     void	quit(); 
-    int		numeric_text();
+    int		numeric_text(Panel_item item, Event *event);
     int		selected(), toggle_selected();
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
@@ -78,6 +76,7 @@ char *argv[];
 	PANEL_CLIENT_DATA,	frame,
 	NULL);
     xv_main_loop(frame);
+    return 0;
 }
 
 int
@@ -120,9 +119,7 @@ Event *event;
 }
 
 
-numeric_text(item, event)
-Panel_item item;
-Event *event;
+int numeric_text(Panel_item item, Event *event)
 {
     char buf[32];
 

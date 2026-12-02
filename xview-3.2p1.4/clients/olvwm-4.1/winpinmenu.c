@@ -63,6 +63,13 @@ static ClassPinMenu classPinMenu;
  * afterMenuShow - called after MenuShowSync has finished showing
  *		   and possibly executing the menu.
  */
+extern void DrawLocCursor();
+extern Bool StartMenuGrabs();
+extern void MenuMakeFirst();
+extern int MenuTrack();
+extern Bool MenuHandleKeyEvent();
+extern void DestroyClient();
+
 static void
 afterMenuShow(win)
     WinPinMenu	*win;
@@ -91,11 +98,12 @@ eventButtonPress(dpy, event, winInfo)
     WinPinMenu		*winInfo;
 {
     if (! StartMenuGrabs(dpy, winInfo))
-	return;
+	return 0;
 
     MenuMakeFirst(winInfo->menuInfo, afterMenuShow, winInfo);
 
     MenuTrack(dpy, event, winInfo, winInfo);
+    return 0;
 }
 
 
@@ -109,8 +117,9 @@ eventKeyEvent(dpy, event, winInfo)
 
     if (MenuHandleKeyEvent(dpy, event, winInfo, winInfo)) {
 	if (! StartMenuGrabs(dpy, winInfo))
-	    return;
+	    return 0;
     }
+    return 0;
 }
 
 /* 

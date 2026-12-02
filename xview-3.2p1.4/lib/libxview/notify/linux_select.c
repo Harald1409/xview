@@ -19,6 +19,7 @@
 
 #include <sys/time.h>
 #include <sys/types.h>
+#include <sys/select.h>
 #include <unistd.h>
                      
 #ifndef __GLIBC__
@@ -31,16 +32,25 @@
 #endif
 #endif
 
+#include <stdint.h>
+#include <sys/syscall.h>
+
 #ifdef __GLIBC__
 
 int linux_select(int width, fd_set *readfds, fd_set *writefds,
                  fd_set *exceptfds, struct timeval *timeout) {
-  static struct timeval tout_copy;
+  struct {
+    int64_t tv_sec;
+    int64_t tv_nsec;
+  } tout_copy;
 
   if (timeout != NULL) {
-    tout_copy = *timeout;
+    tout_copy.tv_sec = (int64_t)timeout->tv_sec;
+    tout_copy.tv_nsec = (int64_t)timeout->tv_usec * 1000;
   }
-  return __select(width, readfds, writefds, exceptfds, timeout ? &tout_copy : NULL);
+
+  return (int)syscall(SYS_pselect6_time64, width, readfds, writefds,
+                      exceptfds, timeout != NULL ? &tout_copy : NULL, NULL);
 }
 
 #else /* __GLIBC__ */

@@ -24,6 +24,24 @@ static char     sccsid[] = "@(#)txt_edit.c 20.58 93/06/28";
 #include <xview/frame.h>
 #include <xview/server.h>
 
+/*
+ * Explicit declarations for editing and view helpers.
+ */
+Xv_public void textsw_set_selection();
+Pkg_private int ev_delete_span();
+Pkg_private void textsw_record_delete();
+Pkg_private void textsw_record_edit();
+Pkg_private void textsw_record_piece_insert();
+Pkg_private void textsw_record_input();
+Pkg_private int ev_get_selection();
+Pkg_private int ev_check_cached_pos_info();
+Pkg_private void ev_check_insert_visibility();
+Pkg_private int ev_input_partial();
+Pkg_private int ev_input_after();
+Pkg_private void ev_update_chain_display();
+Pkg_private void ev_scroll_if_old_insert_visible();
+Pkg_private int textsw_possibly_edited_now_notify();
+
 #define THRESHOLD  20
 #define UPDATE_SCROLLBAR(_delta, _old_length)\
 	((THRESHOLD * _delta) >= _old_length)

@@ -17,6 +17,7 @@ static char     sccsid[] = "@(#)getlogindr.c 20.18 93/06/28 Copyr 1984 Sun Micro
 
 #include <stdio.h>
 #include <pwd.h>
+#include <unistd.h>
 #include <xview_private/i18n_impl.h>
 #include <xview/xv_error.h>
 
@@ -39,14 +40,14 @@ xv_getlogindir()
     else
 	passwdent = getpwnam(loginname);
     if (passwdent == NULL) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING,
 		     XV_MSG("xv_getlogindir: couldn't find user in password file"),
 		 0);
 	return (NULL);
     }
     if (passwdent->pw_dir == NULL) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING,
 		     XV_MSG("xv_getlogindir: no home directory in password file"),
 		 0);

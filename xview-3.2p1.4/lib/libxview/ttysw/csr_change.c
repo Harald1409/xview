@@ -66,6 +66,10 @@ extern int      cursor;		/* NOCURSOR, UNDERCURSOR, BLOCKCURSOR */
 /* static */ void ttysw_convert_string();
 #endif
 static void ttysw_paintCursor();
+Xv_private void tty_synccopyarea();
+Xv_private void win_bell();
+void ttyhiliteselection();
+
 
 static int      caretx, carety, lxhome;
 static short    charcursx, charcursy;
@@ -124,12 +128,14 @@ ttysw_getboldstyle()
 }
 
 /* NOT USED */
+Pkg_private int
 ttysw_get_inverse_mode()
 {
     return inverse_mode;
 }
 
 /* NOT USED */
+Pkg_private int
 ttysw_get_underline_mode()
 {
     return underline_mode;
@@ -138,11 +144,13 @@ ttysw_get_underline_mode()
 
 Pkg_private void
 ttysw_setleftmargin(left_margin)
+    int left_margin;
 {
     chrleftmargin = left_margin > 0 ? left_margin : 0;
 }
 
 /* NOT USED */
+Pkg_private int
 ttysw_getleftmargin()
 {
     return chrleftmargin;
@@ -566,6 +574,7 @@ ttysw_prepair(eventp)
 
 Pkg_private void
 ttysw_drawCursor(yChar, xChar)
+    int yChar, xChar;
 {
 #ifdef  OW_I18N
     int         offset;

@@ -11,6 +11,12 @@
 
 Frame	frame;
 
+int my_notify_proc(Menu menu, Menu_item menu_item);
+void my_menu_done(Menu menu, Xv_opaque result);
+void my_event_proc(Xv_Window window, Event *event);
+void create_pin_win(Menu menu);
+void pin_btn_notify(Panel_item item, Event *event);
+
 /*
  * main -
  *	Create a frame, canvas and menu.
@@ -20,26 +26,22 @@ Frame	frame;
  *	Each menu item specifies an action proc to be called when the
  *	item is chosen, regardless of whether or not menu is pinned.
  */
-main(argc,argv)
-int	argc;
-char	*argv[];
+int main(int argc, char *argv[])
 {
     Canvas	canvas;
     Menu	menu;
-    int		my_notify_proc();
-    void	my_event_proc(), my_menu_done();
     extern void	exit();
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME,
 	FRAME_LABEL,	argv[0],
 	NULL);
     canvas = (Canvas)xv_create(frame, CANVAS,
 	XV_WIDTH,	300,
 	XV_HEIGHT,	200,
 	NULL);
-    menu = (Menu)xv_create(NULL, MENU,
+    menu = (Menu)xv_create((Xv_opaque)NULL, MENU,
 	MENU_GEN_PIN_WINDOW,	frame, "Junk",
 	MENU_DONE_PROC,		my_menu_done,
 	/*
@@ -75,16 +77,14 @@ char	*argv[];
 
     window_fit(frame);
     window_main_loop(frame);
+    return 0;
 }
 
 /*
  * my_menu_done - menu has been popped-down.  Make sure the command frame panel
  * matches the menu.
  */
-void
-my_menu_done(menu, result)
-Menu menu;
-Xv_opaque result;
+void my_menu_done(Menu menu, Xv_opaque result)
 {
     int default_item, i;
     Frame pin_frame;
@@ -113,10 +113,7 @@ Xv_opaque result;
  * my_notify_proc - Display menu selection in frame header.
  */
 /*ARGSUSED*/
-int
-my_notify_proc(menu, menu_item)
-Menu menu;
-Menu_item menu_item;
+int my_notify_proc(Menu menu, Menu_item menu_item)
 {
     xv_set(frame,
 	FRAME_LABEL,	xv_get(menu_item, MENU_STRING),
@@ -127,10 +124,7 @@ Menu_item menu_item;
 /*
  * my_event_proc - Call menu_show() to display menu on right mouse button push.
  */
-void
-my_event_proc(window, event)
-Xv_Window window;
-Event *event;
+void my_event_proc(Xv_Window window, Event *event)
 {
     if (event_action(event) == ACTION_MENU && event_is_down(event)) {
 	Menu menu = (Menu)xv_get(window, WIN_CLIENT_DATA);
@@ -146,8 +140,7 @@ Event *event;
 
 #define nullstr "(null)"
 
-create_pin_win(menu)
-Menu menu;
+void create_pin_win(Menu menu)
 {
     int i;
     void pin_btn_notify();
@@ -178,10 +171,7 @@ Menu menu;
 }
 
 /*ARGSUSED*/
-void
-pin_btn_notify(item, event)
-Panel_item item;
-Event *event;
+void pin_btn_notify(Panel_item item, Event *event)
 {
     Menu	menu = (Menu)xv_get(item, XV_KEY_DATA, MENU_KEY);
     Menu_item	mi = (Menu)xv_get(item, XV_KEY_DATA, MENU_ITEM_KEY);

@@ -21,6 +21,7 @@ Xv_private void 	server_journal_sync_event();
 Xv_private int		server_parse_keystr();
 Xv_private void		server_semantic_map_offset();
 Xv_private char		*xv_strtok();
+Xv_private int server_set_atom_data(Server_info *, Atom, Xv_opaque);
 /* ACC_XVIEW */
 static int server_add_xevent_proc ();
 static int server_add_xevent_mask ();
@@ -376,7 +377,7 @@ server_add_xevent_proc (server, func, pkg_id, external)
     return error;
 }
 
-static
+static int
 server_add_xevent_mask (server, xid, mask, pkg_id, external)
     Server_info    *server;
     Xv_opaque	xid;

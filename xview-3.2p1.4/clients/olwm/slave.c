@@ -23,6 +23,7 @@
 #include <stdio.h>
 
 #include "cmdstream.h"
+#include <stdlib.h>
 #include "error.h"
 
 

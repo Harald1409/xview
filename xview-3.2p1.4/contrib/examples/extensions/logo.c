@@ -3,8 +3,8 @@
 #include <xview/cms.h>
 #include "logo.h"
 
-main(argc, argv)
-char *argv[];
+int
+main(int argc, char **argv)
 {
     Frame frame;
     Cms cms;
@@ -12,8 +12,8 @@ char *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME, NULL);
-    cms = xv_create(NULL, CMS,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, NULL);
+    cms = xv_create((Xv_opaque)NULL, CMS,
         CMS_SIZE,       2,
         CMS_NAMED_COLORS, "powder blue", "maroon", NULL,
         NULL);
@@ -25,4 +25,5 @@ char *argv[];
 
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }

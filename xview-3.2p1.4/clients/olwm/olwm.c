@@ -13,6 +13,7 @@
 #include <memory.h>
 #include <signal.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include <sys/time.h>
@@ -30,6 +31,10 @@
 #include <X11/Xresource.h>
 
 #include "i18n.h"
+#ifdef OW_I18N_L3
+extern char *bindtextdomain(const char *, const char *);
+extern char *textdomain(const char *);
+#endif
 #include "ollocale.h"
 #include "events.h"
 #include "mem.h"
@@ -88,6 +93,27 @@ static Display *openDisplay();
 static void	parseCommandline();
 static void	sendSyncSignal();
 static void	initWinClasses();
+
+/* External OLWM subsystem entry points. */
+extern void InitAtoms(Display *);
+extern void WIInit(Display *);
+extern void InitClients(Display *);
+extern int ReparentScreens(Display *);
+extern pid_t SlaveStart(char **);
+extern void SlaveStop(void);
+extern void SlaveStopped(void);
+extern void DestroyPinnedMenuClients(void);
+extern void FrameInit(Display *);
+extern void ResizeInit(Display *);
+extern void ColormapInit(Display *);
+extern void ButtonInit(Display *);
+extern void BusyInit(Display *);
+extern void MenuInit(Display *);
+extern void PinMenuInit(Display *);
+extern void RootInit(Display *);
+extern void PushPinInit(Display *);
+extern void PaneInit(Display *);
+extern void IconPaneInit(Display *);
 
 
 /*
@@ -170,9 +196,8 @@ static char	**argVec;
 /*
  * main	-- parse arguments, perform initialization, call event-loop
  */
-main(argc, argv)
-	int argc;
-	char **argv;
+int
+main(int argc, char **argv)
 {
 	int			ExitOLWM();
 	XrmDatabase		commandlineDB = NULL;
@@ -534,8 +559,8 @@ Display *dpy;
 /*
  * Exit -- kill the slave process, kill all running applications, then exit.
  */
-Exit(dpy)
-Display	*dpy;
+void
+Exit(Display *dpy)
 {
 	extern void *ClientShutdown();
 	

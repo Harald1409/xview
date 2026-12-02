@@ -13,6 +13,17 @@ static char     sccsid[] = "@(#)fm_rescale.c 20.21 93/06/28";
 #include <xview_private/fm_impl.h>
 #include <xview/font.h>
 
+Xv_private Notify_value window_default_event_func(
+    Xv_Window window, Event *event, Notify_arg arg, Notify_event_type type);
+Xv_private void window_calculate_new_size(
+    Xv_Window parent, Xv_Window window, int *new_width, int *new_height);
+Xv_private void window_set_rescale_state(Xv_Window window, int state);
+Xv_private void window_start_rescaling(Xv_Window window);
+Xv_private void window_adjust_rects(
+    Window_rescale_rect_obj *rect_obj_list, Xv_Window parent,
+    int num_elems, int parent_width, int parent_height);
+Xv_private void window_end_rescaling(Xv_Window window);
+
 /*
  * rescale the sub_tree
  */
@@ -62,7 +73,7 @@ frame_rescale_subwindows(frame_public, scale)
     window_add_to_rect_list(rect_obj_list, sw, (Rect *) xv_get(sw, WIN_RECT), i);
     i++;
     FRAME_END_EACH
-	window_adjust_rects(rect_obj_list, num_sws, frame_width, frame_height);
+	window_adjust_rects(rect_obj_list, frame_public, num_sws, frame_width, frame_height);
     FRAME_EACH_SUBWINDOW(frame, sw)
 	if (!window_rect_equal_ith_obj(rect_obj_list, &new_rect, i))
 	xv_set(sw, WIN_RECT, &new_rect, 0);

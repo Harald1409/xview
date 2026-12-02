@@ -17,6 +17,10 @@ static char     sccsid[] = "@(#)fmhlp_set.c 1.26 93/06/28";
 #include <xview_private/wmgr_decor.h>
 #include <xview/server.h>
 
+Xv_private int wmgr_set_win_attr(Frame frame_public, WM_Win_Type *win_attr);
+Xv_private int wmgr_add_decor(Frame frame_public, Atom *decor_list, int num_of_decor);
+Xv_private int wmgr_delete_decor(Frame frame_public, Atom *decor_list, int num_of_decor);
+
 #ifdef OW_I18N
      /*
       * Following is NOT hard code limits, but for optimization to

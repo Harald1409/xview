@@ -39,6 +39,10 @@
 extern int Resize_width, Resize_height;
 extern void FrameAllowEvents();
 
+extern SemanticAction ResolveMouseBinding(Display *, XEvent *, unsigned long);
+extern void ClientResize();
+extern void MapRaised();
+
 /***************************************************************************
 * private data
 ***************************************************************************/
@@ -81,7 +85,7 @@ WinResize	*winInfo;
 
         if (ResolveMouseBinding(dpy, event, ignoremask) != ACTION_SELECT) {
 	    FrameAllowEvents(winInfo->core.client, event->xbutton.time);
-	    return;
+	    return 0;
 	}
 
 	/* draw depressed corner */
@@ -91,6 +95,7 @@ WinResize	*winInfo;
 	/* resize function will eat button release */
 	ClientResize(winInfo->core.client,event,winInfo->which,
 		     resizeCallback,winInfo);
+	return 0;
 }
 
 

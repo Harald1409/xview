@@ -52,6 +52,9 @@ extern char    *textsw_checkpoint_undo();
 extern Textsw_index textsw_insert();
 extern Textsw_index textsw_erase_i18n();
 extern void     textsw_display();
+Pkg_private void textsw_checkpoint_again();
+Pkg_private int ttysw_copy_to_input_buffer();
+Pkg_private int textsw_screen_column_count();
 
 #ifdef DEBUG
 #define ERROR_RETURN(val)	abort();	/* val */

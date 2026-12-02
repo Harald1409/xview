@@ -64,9 +64,9 @@ va_dcl
         va_end(valist);
     }
     else
-        avlist[0] = NULL;
+        avlist[0] = 0;
 
-    return (Icon) xv_create_avlist(NULL, ICON, avlist);
+    return (Icon) xv_create_avlist(0, ICON, avlist);
 }
 
 /*ARGSUSED*/
@@ -108,10 +108,11 @@ icon_init(parent, object, avlist)
 /*****************************************************************************/
 /* icon_destroy	                                                             */
 /*****************************************************************************/
+int
 icon_destroy(icon_public)
     Icon            icon_public;
 {
-    xv_destroy(icon_public);
+    return xv_destroy(icon_public);
 }
 
 
@@ -464,12 +465,12 @@ Icon            icon_public;
 	  sprintf( msg,
 		  XV_MSG("icon: color name \"%s\" not in database"),
 		  color_name );
-	  xv_error( NULL, ERROR_SEVERITY, ERROR_RECOVERABLE,
+	  xv_error( 0, ERROR_SEVERITY, ERROR_RECOVERABLE,
 		   ERROR_STRING, msg,
 		   ERROR_PKG, ICON,
 		   NULL );
       } else if ( !XAllocColor( display, cmap, &color ) )  {
-	  xv_error( NULL, ERROR_SEVERITY, ERROR_RECOVERABLE,
+	  xv_error( 0, ERROR_SEVERITY, ERROR_RECOVERABLE,
 		   ERROR_STRING, 
 		   XV_MSG("icon: all color cells are allocated"),
 		   ERROR_PKG, ICON,

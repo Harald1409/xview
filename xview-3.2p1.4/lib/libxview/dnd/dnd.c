@@ -18,6 +18,8 @@ static char     sccsid[] = "@(#)dnd.c 1.30 93/06/28";
 #include <xview/dragdrop.h>
 #include <xview_private/dndimpl.h>
 #include <xview_private/windowimpl.h>
+#include <xview_private/win_info.h>
+#include <xview/win_notify.h>
 
 static int  SendDndEvent(),
 	    Verification(),
@@ -38,6 +40,12 @@ static void UpdateGrabCursor();
 extern int  DndContactDSDM();
 extern int  DndFindSite();
 extern XID  DndGetCursor();
+
+Xv_private int DndGetSelection();
+Xv_private int DndSendPreviewEvent();
+Pkg_private int DndWaitForEvent();
+Pkg_private int DndSendEvent();
+Xv_object xview_x_input_readevent();
 
 static int SendTrigger(
     Dnd_info		*dnd,
@@ -146,7 +154,7 @@ dnd_send_drop(dnd_public)
 	  case ACTION_STOP:
 	      /* Send LeaveNotify if necessary */
 	      if (dsdm_present) 
-		  (void)DndSendPreviewEvent(dnd, DND_NO_SITE, ev);
+		  (void)DndSendPreviewEvent(dnd, DND_NO_SITE, (XButtonEvent *)ev);
 	      stop = True;
 	      break;
 	  default:
@@ -171,7 +179,7 @@ dnd_send_drop(dnd_public)
 
     if ((status = Verification(ev, dnd)) == DND_SUCCEEDED) {
 	                    /* If drop site is within same process, optimize! */
-	status = SendTrigger(dnd, info, ev, win_data(dpy,dnd->dropSite.window));
+	status = SendTrigger(dnd, info, (XButtonEvent *)ev, win_data(dpy,dnd->dropSite.window));
     }
 
 BreakOut:

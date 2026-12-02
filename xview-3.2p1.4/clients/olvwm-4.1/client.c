@@ -33,11 +33,35 @@
 #include "mem.h"
 #include "olwm.h"
 #include "win.h"
+#include "properties.h"
 #include "group.h"
 #include "globals.h"
 #include "dsdm.h"
 #include "resources.h"
 #include "virtual.h"
+
+/* Explicit declarations required by modern C compilers. */
+extern void FrameUnparentPane(Client *, WinPaneFrame *, WinPane *);
+extern void FrameFlashTitleBar(WinPaneFrame *);
+
+extern Bool BoolString(char *, Bool);
+
+extern void WinCallDestroy(Client *);
+extern void WinCallConfig(Display *, WinGeneric *, XConfigureRequestEvent *);
+extern void WinCallDraw(WinGeneric *);
+
+extern void StateIconic(Client *, Time);
+extern void StateNormal(Client *, Time);
+extern int MakeSticky(Client *, Bool);
+
+extern int RaiseWindow(WinGeneric *);
+extern int LowerWindow(WinGeneric *);
+extern int ConfigureWindow(Display *, WinGeneric *, int, XWindowChanges *);
+extern int DeleteProperty(Display *, WinGenericFrame *, Atom);
+extern int ChangeProperty(Display *, WinGenericFrame *, Atom, Atom,
+                          int, int, unsigned char *, int);
+
+extern void PushPinTogglePinState(Display *, WinPushPin *, Bool);
 
 /***************************************************************************
 * global data
@@ -883,9 +907,9 @@ Client *cli;
 	WinPane *wp;
 
 	if ((wf = cli->framewin) == NULL)
-		return NULL;
+		return None;
 	if ((wp = (WinPane *)(wf->fcore.panewin)) == NULL)
-		return NULL;
+		return None;
 	return wp->core.self;
 }
 
@@ -999,7 +1023,7 @@ ClientRaiseTransients(cli)
 
     while (tc = ListEnum(&l)) {
 	if (tc->transientFor == PANEWINOFCLIENT(cli)) {
-	    RaiseWindow(tc->framewin);
+	    RaiseWindow((WinGeneric *)tc->framewin);
 	    if (first == NULL)
 		first = tc;
 	}
@@ -1033,7 +1057,7 @@ ClientLowerTransients(cli)
     xwc.sibling = cli->framewin->core.self;
     while (tc = ListEnum(&l)) {
 	if (tc->transientFor == PANEWINOFCLIENT(cli)) {
-	    ConfigureWindow(tc->dpy, tc->framewin,
+	    ConfigureWindow(tc->dpy, (WinGeneric *)tc->framewin,
 			     CWSibling | CWStackMode, &xwc);
 	}
     }
@@ -1059,14 +1083,14 @@ Client	*cli;
 		if (firsttransient != NULL) {
 		    xwc.sibling = firsttransient->framewin->core.self;
 		    xwc.stack_mode = Below;
-		    ConfigureWindow(cli->dpy, cli->framewin,
+		    ConfigureWindow(cli->dpy, (WinGeneric *)cli->framewin,
 				     CWSibling | CWStackMode, &xwc);
 		} else {
-		    RaiseWindow(cli->framewin);
+		    RaiseWindow((WinGeneric *)cli->framewin);
 		}
 		break;
 	case IconicState:
-		RaiseWindow(cli->iconwin);
+		RaiseWindow((WinGeneric *)cli->iconwin);
 		break;
 	default:
 		break;
@@ -1098,21 +1122,21 @@ Client	*cli;
 		    owner = WIGetInfo(cli->transientFor);
 		    if (owner == NULL ||
 			    owner->core.kind != WIN_PANE) {
-			LowerWindow(cli->framewin);
+			LowerWindow((WinGeneric *)cli->framewin);
 		    } else {
 			ownerwin = owner->core.client->framewin->core.self;
-			LowerWindow(owner->core.client->framewin);
+			LowerWindow((WinGeneric *)owner->core.client->framewin);
 			xwc.sibling = ownerwin;
 			xwc.stack_mode = Above;
-			ConfigureWindow(cli->dpy, cli->framewin,
+			ConfigureWindow(cli->dpy, (WinGeneric *)cli->framewin,
 					 CWSibling | CWStackMode, &xwc);
 		    }
 		} else {
-		    LowerWindow(cli->framewin);
+		    LowerWindow((WinGeneric *)cli->framewin);
 		}
 		break;
 	case IconicState:
-		LowerWindow(cli->iconwin);
+		LowerWindow((WinGeneric *)cli->iconwin);
 		break;
 	default:
 		break;
@@ -1210,7 +1234,7 @@ Client	*cli;
 {
 	Client  *cliLead = GroupLeader(cli->groupid);
 	if (cliLead && cliLead->framewin) {
-		RaiseWindow(cliLead->framewin);
+		RaiseWindow((WinGeneric *)cliLead->framewin);
 		WinCallDraw((WinGeneric *)cliLead->framewin);
 		FrameFlashTitleBar(cliLead->framewin);
 	}

@@ -19,10 +19,12 @@ static char     sccsid[] = "@(#)sys_read.c 20.13 93/06/28 Copyr 1985 Sun Micro";
 #include <syscall.h>
 #else
 #include "linux_select.h"
+#include <sys/syscall.h>
 #endif
 #else /* SVR4 */
 #include <sys/syscall.h>
 #endif /* SVR4 */
+#include <unistd.h>
 #include <xview_private/ntfy.h>
 
 pkg_private int
@@ -35,7 +37,7 @@ notify_read(fd, buf, nbytes)
     return (syscall(SYS_read, fd, buf, nbytes));
 #else
 #ifdef __GLIBC__
-    return (__read(fd, buf, (off_t)nbytes));
+    return (syscall(SYS_read, fd, buf, nbytes));
 #else
     return (sys_read(fd, buf, (off_t)nbytes));
 #endif

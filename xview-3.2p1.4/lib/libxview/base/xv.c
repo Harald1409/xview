@@ -40,6 +40,8 @@ Xv_private  Xv_object	xv_find_avlist( /* parent, pkg, avlist */ );
 Xv_private  Xv_opaque	xv_set_avlist( /* object, avlist */ );
 Xv_private  Xv_opaque	xv_get_varargs( /* object, attribute, varargs */ );
 Xv_private  int	    	xv_destroy_status( /* object, status */ );
+Xv_private  void        xv_connection_error();
+extern Xv_opaque        generic_get();
 Xv_private  Attr_avlist attr_customize(/* obj,pkg,instance_name,owner,avlist_copy,size,avlist */);
 
 typedef int     (*int_fnp) ();
@@ -57,7 +59,7 @@ void *xv_alloc_save_ret;
 
 void xv_alloc_error()
 {
-   xv_error(NULL,
+   xv_error(0,
             ERROR_LAYER, ERROR_SYSTEM,
             ERROR_STRING, "call to alloc function returned NULL pointer",
             0);
@@ -72,7 +74,7 @@ void *xv_calloc( num, size )
       return ptr;
    else
    {
-      xv_error(NULL,
+      xv_error(0,
                ERROR_LAYER, ERROR_SYSTEM,
                ERROR_STRING, "call to calloc function returned NULL pointer",
                0);
@@ -238,7 +240,7 @@ xv_find_avlist(parent, pkg, avlist)
 {
     register Xv_pkg *find_pkg;
     Attr_avlist     attrs;
-    Xv_object       object = NULL;
+    Xv_object       object = 0;
     int             auto_create = TRUE, auto_create_seen = FALSE;
 
     for (attrs = (Attr_avlist) avlist;
@@ -400,7 +402,7 @@ xv_create_avlist(parent, pkg, avlist)
 	    ccom_object->pkg = ccom_object->pkg->parent_pkg;
 	    (void) xv_destroy_status(object, DESTROY_CLEANUP);
 	}
-	object = NULL;
+	object = 0;
     } else {
 	/*
 	 * Pass the avlist back to object to allow "normal" xv_set processing
@@ -428,7 +430,7 @@ xv_create_avlist(parent, pkg, avlist)
 
 		  default:
 		    (void) xv_destroy_status(object, DESTROY_CLEANUP);
-		    return (NULL);
+		    return (0);
 		}
 	    }
 	}
@@ -452,8 +454,8 @@ va_dcl
     Attr_attribute	flat_avlist[ATTR_STANDARD_SIZE];
     va_list         args;
 
-    if (object == NULL) {
-	xv_error(NULL,
+    if (object == 0) {
+	xv_error(0,
 	    ERROR_SEVERITY, ERROR_NON_RECOVERABLE,
 	    ERROR_STRING,
 		XV_MSG("NULL pointer passed to xv_set"),
@@ -835,7 +837,7 @@ xv_check_bad_attr(pkg, attr)
 	 || pkg == XV_GENERIC_OBJECT
 #endif
 	) && !ATTR_CONSUMED(attr)) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_BAD_ATTR, attr,
 		 0);
 	return XV_OK;

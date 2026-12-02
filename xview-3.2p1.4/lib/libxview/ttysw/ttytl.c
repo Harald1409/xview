@@ -35,6 +35,13 @@ static char     sccsid[] = "@(#)ttytl.c 20.42 93/06/28";
 #include <xview_private/tty_impl.h>
 #include <xview_private/term_impl.h>
 #include <xview_private/charscreen.h>
+/* Declarations for window, frame, and textsw helpers. */
+extern int win_getrect();
+extern int win_setrect();
+Pkg_private int frame_width_from_columns();
+Pkg_private int frame_height_from_lines();
+Pkg_private int textsw_screen_column_count();
+
 
 
 /* BUG ALERT: This entire procedure should be rewritten! */

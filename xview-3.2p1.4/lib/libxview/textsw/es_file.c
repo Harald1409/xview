@@ -123,6 +123,9 @@ extern char    *sys_errlist[];
 static void update_read_buf();  /* update the read buf if overlaps write buf */
 static Es_status es_file_commit();
 static Es_handle es_file_destroy();
+
+Pkg_private int es_copy_status();
+Pkg_private int es_copy_fd();
 static Es_index es_file_get_length();
 static Es_index es_file_get_position();
 static Es_index es_file_set_position();
@@ -235,7 +238,7 @@ es_file_append_error(error_buf, file_name, status)
     static int init_msg = 0;
 
     if (error_buf == 0)
-	return;			/* Caller is fouled up. */
+	return 0;		/* Caller is fouled up. */
 
     if (! init_msg)  {
 #ifdef OW_I18N
@@ -265,7 +268,7 @@ es_file_append_error(error_buf, file_name, status)
 		       XV_MSG("INTERNAL error for file '%s', status is %ld"),
 #endif
 		       file_name, status);
-	return;
+	return 0;
     }
     switch (ES_BASE_STATUS(status)) {
       case ES_SUCCESS:
@@ -326,6 +329,7 @@ Default:
 	(void) sprintf(first_free_in_buf, file_name_only_msgs[msg_index],
 		       file_name);
     }
+    return 0;
 }
 
 Pkg_private     Es_handle
@@ -339,7 +343,6 @@ es_file_create(name, options, status)
     int             options;
     Es_status      *status;
 {
-    extern          fstat();
     Es_handle       esh = NEW(Es_object);
     register Es_file_data private;
     int             open_option;

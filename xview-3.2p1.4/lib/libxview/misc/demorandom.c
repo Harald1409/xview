@@ -33,7 +33,7 @@ static unsigned short    Table[P] = {
     0052022, 0022564, 0135512, 0021760, 0006743, 0006451, 0067445, 0106210, 0025417,
     0066566, 0062723, 0124224, 0144643, 0164502, 0025342, 0003521, 0024050,
 };
-static
+static unsigned short
 demo_random()
 {
     if (I == Pm1)
@@ -48,14 +48,16 @@ demo_random()
     return (Table[I]);
 }
 
-xv_initrandom(r)
+void
+xv_initrandom(int r)
 {
-    register        i;
+    register int    i;
     for (i = 0; i != P; i++)
 	Table[i] ^= r;
 }
 
-xv_random(i, j)
+int
+xv_random(int i, int j)
 {
     int             k;
     k = demo_random() % (j - i + 1);
@@ -64,10 +66,11 @@ xv_random(i, j)
     return (k + i);
 }
 
+int
 xv_sqroot(a)
-    register        a;
+    register int    a;
 {
-    register        x, y;
+    register int    x, y;
     if (a <= 0)
 	return (0);
     for (y = a, x = 1; y != 0; y >>= 2, x <<= 1);

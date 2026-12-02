@@ -5,9 +5,7 @@
 #include <xview/xview.h>
 #include <xview/screen.h>
 
-main(argc, argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame               frame;
     Xv_Screen           screen;
@@ -30,4 +28,5 @@ char    *argv[];
         DisplayWidth(dpy, screen_no),
         DisplayHeight(dpy, screen_no),
         DefaultDepth(dpy, screen_no));
+    return 0;
 }

@@ -34,6 +34,7 @@ Pkg_private Xv_opaque 	panel_mltxt_set_avlist();
 Pkg_private Xv_opaque 	panel_mltxt_get_attr();
 Pkg_private int 	panel_mltxt_destroy();
 Xv_private void 	win_ungrab_quick_sel_keys();
+Xv_private void win_grab_quick_sel_keys();
 
 /* Panel Item Operations */
 static void mltxt_paint();
@@ -703,7 +704,7 @@ mltxt_yield_kbd_focus(item_public)
 	    xv_set(dp->focus_pw, WIN_SET_FOCUS, 0);
 	    win_ungrab_quick_sel_keys( dp->view );
 	    win_grab_quick_sel_keys( dp->focus_pw );
-	    dp->focus_pw = NULL;
+	    dp->focus_pw = 0;
 	}
 }
 

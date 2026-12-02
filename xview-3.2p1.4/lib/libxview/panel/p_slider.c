@@ -17,6 +17,8 @@ static char     sccsid[] = "@(#)p_slider.c 20.84 93/06/28 Copyr 1984 Sun Micro";
 #include <xview/font.h>
 #include <xview_private/draw_impl.h>
 
+Xv_private void screen_adjust_gc_color();
+
 #define SLIDER_PRIVATE(item)	\
 	XV_PRIVATE(Slider_info, Xv_panel_slider, item)
 #define SLIDER_PUBLIC(item)	XV_PUBLIC(item)

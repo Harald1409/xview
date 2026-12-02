@@ -36,9 +36,7 @@ Server_image	stencil_image;
  *	in canvas_repaint_proc().
  *      Start the event loop.
  */
-main(argc,argv)
-    int	    argc;
-    char    *argv[];
+int main(int argc, char *argv[])
 {
 	Frame	frame;
 	Canvas  canvas;
@@ -47,7 +45,7 @@ main(argc,argv)
 	xv_init(XV_INIT_ARGS, argc, argv, 0);
 
 	/* Create a frame and a canvas */
-	frame = xv_create(NULL, FRAME,
+	frame = xv_create((Xv_opaque)NULL, FRAME,
 			  FRAME_LABEL, 	"xv_canvas_pw_draw",
 			  XV_WIDTH, 	734,
 			  XV_HEIGHT, 	448,
@@ -58,19 +56,20 @@ main(argc,argv)
 			   0);
 
 	/* By default, server images are created with depth 1 */
-	chess_image = xv_create(NULL,SERVER_IMAGE,
+	chess_image = xv_create((Xv_opaque)NULL,SERVER_IMAGE,
 				XV_WIDTH,		64,
 				XV_HEIGHT,		64,
 				SERVER_IMAGE_BITS,	chess_bits,
 				0);
 
-	stencil_image = xv_create(NULL,SERVER_IMAGE,
+	stencil_image = xv_create((Xv_opaque)NULL,SERVER_IMAGE,
 			      	  XV_WIDTH,		64,
 			      	  XV_HEIGHT,		64,
 			      	  SERVER_IMAGE_BITS,	gray_bits,
 			      	  0);
 
 	xv_main_loop(frame);
+	return 0;
 	return(0);
 }
 
@@ -93,42 +92,42 @@ canvas_repaint_proc(canvas, canvas_pw, repaint_area)
 	static	int		num_points[] = {3};
 
 	/* Rop the chess_image icon onto the canvas */
-	pw_text((Xv_opaque)canvas_pw, 64, 58, PIX_SRC, NULL, "pw_rop");
+	pw_text((Xv_opaque)canvas_pw, 64, 58, PIX_SRC, (Xv_opaque)NULL, "pw_rop");
 	pw_rop((Xv_opaque)canvas_pw, 64, 64, 64, 64, PIX_SET, chess_image, 0, 0);
 
 	/* Draw the chess_image icon using the stencil_image as a mask */
-	pw_text((Xv_opaque)canvas_pw, 192, 58, PIX_SRC, NULL, "pw_stencil");
+	pw_text((Xv_opaque)canvas_pw, 192, 58, PIX_SRC, (Xv_opaque)NULL, "pw_stencil");
 	pw_stencil((Xv_opaque)canvas_pw, 192, 64, 64, 64, PIX_SRC,
 		   (Pixrect *)stencil_image, 0, 0, (Pixrect *)chess_image, 0, 0);
 
 	/* Replicate the chess_image icon within the specified rectangle */
-	pw_text((Xv_opaque)canvas_pw, 352, 58, PIX_SRC, NULL,"pw_replrop");
+	pw_text((Xv_opaque)canvas_pw, 352, 58, PIX_SRC, (Xv_opaque)NULL,"pw_replrop");
 	pw_replrop((Xv_opaque)canvas_pw, 320, 64, 128, 128, PIX_SRC,
 		   (Pixrect *)chess_image, 0, 0);
 
 	/* Fill the specified polygon with the chess_image icon */
-	pw_text((Xv_opaque)canvas_pw, 542, 58, PIX_SRC, NULL,"pw_polygon_2");
+	pw_text((Xv_opaque)canvas_pw, 542, 58, PIX_SRC, (Xv_opaque)NULL,"pw_polygon_2");
 	pw_polygon_2((struct pixwin *)canvas_pw, 512, 64, 1, num_points, points,
 		     PIX_SRC, (Pixrect *)chess_image, 0, 0);
 
-	pw_text((Xv_opaque)canvas_pw, 64, 312, PIX_SRC, NULL, "pw_vector");
+	pw_text((Xv_opaque)canvas_pw, 64, 312, PIX_SRC, (Xv_opaque)NULL, "pw_vector");
 	pw_vector((Xv_opaque)canvas_pw, 64, 320, 128, 384, PIX_SRC, 1);
 	pw_vector((Xv_opaque)canvas_pw, 64, 384, 128, 320, PIX_SRC, 1);
 	
 	/* Draw a dashed line with the specifed line pattern & thickness */
-	pw_text((Xv_opaque)canvas_pw, 192, 312, PIX_SRC, NULL, "pw_line");
+	pw_text((Xv_opaque)canvas_pw, 192, 312, PIX_SRC, (Xv_opaque)NULL, "pw_line");
 	pw_line((struct pixwin *)canvas_pw, 192, 320, 256, 384, &brush, &tex,
 		PIX_SET);
 	pw_line((struct pixwin *)canvas_pw, 192, 384, 256, 320, &brush, &tex,
 		PIX_SET);
 	
 	/* Draw a set of lines */
-	pw_text((Xv_opaque)canvas_pw, 320, 312, PIX_SRC, NULL, "pw_polyline");
+	pw_text((Xv_opaque)canvas_pw, 320, 312, PIX_SRC, (Xv_opaque)NULL, "pw_polyline");
 	pw_polyline((Xv_opaque)canvas_pw, 320, 320, 4, lines, POLY_CLOSE,
 		    NULL, NULL, PIX_SET);
 
 	/* Copy from one region of the canvas to another */
-	pw_text((Xv_opaque)canvas_pw, 512, 312, PIX_SRC, NULL, "pw_copy"); 
+	pw_text((Xv_opaque)canvas_pw, 512, 312, PIX_SRC, (Xv_opaque)NULL, "pw_copy"); 
 	pw_copy((Xv_opaque)canvas_pw, 448, 320, 192, 64, PIX_SRC, canvas_pw,
 		400, 96);
 }

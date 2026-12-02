@@ -35,10 +35,10 @@ Event           *event;
 
     if (bitmap_private->bitmap &&
         xevent->xany.type == Expose && xevent->xexpose.count == 0) {
-        Display *dpy = (Display *)xv_get(bitmap_public, XV_DISPLAY);
-        Window window = (Window)xv_get(bitmap_public, XV_XID);
-        int width = (int)xv_get(bitmap_public, XV_WIDTH);
-        int height = (int)xv_get(bitmap_public, XV_HEIGHT);
+        Display *dpy = (Display *)xv_get((Xv_opaque)bitmap_public, XV_DISPLAY);
+        Window window = (Window)xv_get((Xv_opaque)bitmap_public, XV_XID);
+        int width = (int)xv_get((Xv_opaque)bitmap_public, XV_WIDTH);
+        int height = (int)xv_get((Xv_opaque)bitmap_public, XV_HEIGHT);
         int x = (width - bitmap_private->width)/2;
         int y = (height - bitmap_private->height)/2;
 
@@ -46,8 +46,8 @@ Event           *event;
             bitmap_private->gc, 0, 0, bitmap_private->width,
             bitmap_private->height, x, y, 1L);
     } else if (xevent->xany.type == ConfigureNotify)
-        XClearArea(xv_get(bitmap_public, XV_DISPLAY),
-            xv_get(bitmap_public, XV_XID), 0, 0,
+        XClearArea((Display *)xv_get((Xv_opaque)bitmap_public, XV_DISPLAY),
+            xv_get((Xv_opaque)bitmap_public, XV_XID), 0, 0,
             xevent->xconfigure.width, xevent->xconfigure.height,
             True);
 }
@@ -77,7 +77,7 @@ Attr_avlist     avlist; /* ignored here */
     bitmap_private->public_self = (Xv_opaque)bitmap_public;
 
     /* set up event handlers to get resize and repaint events */
-    xv_set(bitmap_public,
+    xv_set((Xv_opaque)bitmap_public,
         WIN_NOTIFY_SAFE_EVENT_PROC,      bitmap_redraw,
         WIN_NOTIFY_IMMEDIATE_EVENT_PROC, bitmap_redraw,
         NULL);
@@ -102,15 +102,15 @@ Attr_avlist avlist;
             case BITMAP_FILE : {
                 int val, x, y;
                 Display *dpy =
-                    (Display *)xv_get(bitmap_public, XV_DISPLAY);
+                    (Display *)xv_get((Xv_opaque)bitmap_public, XV_DISPLAY);
                 Window window =
-                    (Window)xv_get(bitmap_public, XV_XID);
+                    (Window)xv_get((Xv_opaque)bitmap_public, XV_XID);
                 Pixmap old = bitmap_private->bitmap;
-                if (XReadBitmapFile(dpy, window, attrs[1],
+                if (XReadBitmapFile(dpy, window, (const char *)attrs[1],
                     &bitmap_private->width, &bitmap_private->height,
                     &bitmap_private->bitmap, &x, &y) != BitmapSuccess)
                 {
-                    xv_error(bitmap_public,
+                    xv_error((Xv_object)bitmap_public,
                         ERROR_STRING, "Unable to load bitmap file",
                         ERROR_PKG,    BITMAP,
                         NULL);
@@ -119,7 +119,7 @@ Attr_avlist avlist;
                 break;
             }
             case BITMAP_PIXMAP :
-                xv_error(bitmap_public,
+                xv_error((Xv_object)bitmap_public,
                     ERROR_CANNOT_SET, attrs[0],
                     ERROR_PKG,        BITMAP,
                     NULL);
@@ -129,17 +129,17 @@ Attr_avlist avlist;
                  * routine because the CMS is not loaded into the
                  * window object until the "set" routines are called.
                  */
-                Cms cms = xv_get(bitmap_public, WIN_CMS);
+                Cms cms = xv_get((Xv_opaque)bitmap_public, WIN_CMS);
                 XGCValues gcvalues;
                 Display *dpy =
-                    (Display *)xv_get(bitmap_public, XV_DISPLAY);
+                    (Display *)xv_get((Xv_opaque)bitmap_public, XV_DISPLAY);
                 gcvalues.foreground =
                     (unsigned long)xv_get(cms, CMS_FOREGROUND_PIXEL);
                 gcvalues.background =
                     (unsigned long)xv_get(cms, CMS_BACKGROUND_PIXEL);
                 gcvalues.graphics_exposures = False;
                 bitmap_private->gc =
-                    XCreateGC(dpy, xv_get(bitmap_public, XV_XID),
+                    XCreateGC(dpy, xv_get((Xv_opaque)bitmap_public, XV_XID),
                         GCForeground|GCBackground|GCGraphicsExposures,
                         &gcvalues);
             }
@@ -179,9 +179,9 @@ Destroy_status   status;
 
     if (status == DESTROY_CLEANUP) {
         if (bitmap_private->bitmap)
-            XFreePixmap(xv_get(bitmap_public, XV_DISPLAY),
+            XFreePixmap((Display *)xv_get((Xv_opaque)bitmap_public, XV_DISPLAY),
                 bitmap_private->bitmap);
-        XFreeGC(xv_get(bitmap_public, XV_DISPLAY),
+        XFreeGC((Display *)xv_get((Xv_opaque)bitmap_public, XV_DISPLAY),
             bitmap_private->gc);
         free(bitmap_private);
     }

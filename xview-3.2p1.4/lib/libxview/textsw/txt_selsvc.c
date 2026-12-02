@@ -26,6 +26,26 @@ static char     sccsid[] = "@(#)txt_selsvc.c 20.64 93/06/29";
 
 
 static int textsw_should_ask_seln_svc(Textsw_folio textsw);
+/* Cross-file declarations used by the selection service. */
+Xv_public void textsw_set_selection();
+
+Pkg_private int textsw_sync_with_seln_svc();
+Pkg_private int ev_remove_finger();
+Pkg_private void textsw_clear_move();
+Pkg_private void textsw_clear_duplicate();
+Pkg_private int textsw_clear_pending_func_state();
+Pkg_private int textsw_flush_caches();
+Pkg_private int ev_get_selection();
+Pkg_private int textsw_input_partial();
+Pkg_private int textsw_end_get();
+Pkg_private void textsw_set_cursor();
+Pkg_private int textsw_end_put();
+Pkg_private int textsw_end_find();
+Pkg_private void textsw_possibly_edited_now_notify();
+Pkg_private unsigned ev_span();
+Pkg_private int textsw_file_name();
+Pkg_private int ev_newlines_in_esh();
+
 
 Pkg_private Es_status es_copy();
 static Seln_result textsw_seln_yield();

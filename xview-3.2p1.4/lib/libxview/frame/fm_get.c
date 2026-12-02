@@ -12,7 +12,11 @@ static char     sccsid[] = "@(#)fm_get.c 20.62 93/06/28";
 
 #include <xview_private/fm_impl.h>
 #include <xview_private/draw_impl.h>
+#include <ctype.h>
 #include <xview/server.h>
+
+Xv_private void win_getrect(Xv_object window, Rect *rect);
+Xv_private void win_get_outer_rect(Xv_object window, Rect *rect);
 
 static int      			frame_fit_direction();
 /* ACC_XVIEW */
@@ -93,7 +97,7 @@ frame_get_attr(frame_public, status, attr, valist)
 		if (--n == 0)
 		return sw;
 	    FRAME_END_EACH
-		return NULL;
+		return 0;
 	}
 
       case FRAME_OLD_RECT:
@@ -182,7 +186,7 @@ frame_get_attr(frame_public, status, attr, valist)
 		if (--n == 0)
 		return sw;
 	    FRAME_END_EACH
-		return NULL;
+		return 0;
 	}
 
       case FRAME_CLOSED:
@@ -426,7 +430,7 @@ frame_get_attr(frame_public, status, attr, valist)
 	    
 	    /* subframes don't have a closed rect */
 	    if (is_subframe)
-	      return NULL;
+	      return 0;
 	    (void) win_getrect(frame->icon, &rect_local);
 	    return (Xv_opaque) & rect_local;
 	}

@@ -18,7 +18,9 @@ static char     sccsid[] = "@(#)rectlist.c 20.19 93/06/28";
 #include <stdio.h>
 #include <xview_private/i18n_impl.h>
 #include <xview/base.h>
+#define _OTHER_RECT_FUNCTIONS
 #include <xview/rect.h>
+#define xview_other_rl_funcs
 #include <xview/rectlist.h>
 #include <xview/xv_error.h>
 
@@ -38,6 +40,17 @@ extern struct rectlist rl_null;
 
 struct rectnode *_rl_getrectnode(), **_rl_removerectnode();
 unsigned        rl_boundintersectsrect();
+
+void _rl_appendrect();
+void _rl_append();
+void _rl_appendrectnode();
+void _rl_makebound();
+void _rl_difrects();
+int  _rl_equal();
+void _rl_freerectnode();
+void _rl_removerect();
+void _rl_union();
+void _rl_replacernbyrl();
 
 /*
  * rectlist geometry functions
@@ -85,6 +98,7 @@ rl_intersection(rl1, rl2, rl)
     *rl = rlresult;
 }
 
+void
 rl_sort(rl1, rl, sortorder)
     register struct rectlist *rl1, *rl;
     int             sortorder;
@@ -130,6 +144,7 @@ rl_sort(rl1, rl, sortorder)
     *rl = rlresult;
 }
 
+void
 rl_union(rl1, rl2, rl)
     register struct rectlist *rl1, *rl2, *rl;
 {
@@ -143,6 +158,7 @@ rl_union(rl1, rl2, rl)
     }
 }
 
+void
 rl_difference(rl1, rl2, rl)
     register struct rectlist *rl1, *rl2, *rl;
 {
@@ -245,6 +261,7 @@ rl_rectintersects(r, rl)
     return (FALSE);
 }
 
+void
 rl_rectintersection(r, rl1, rl)
     register struct rect *r;
     register struct rectlist *rl1, *rl;
@@ -265,6 +282,7 @@ rl_rectintersection(r, rl1, rl)
     *rl = rlresult;
 }
 
+void
 rl_rectunion(r, rl1, rl)
     register struct rect *r;
     register struct rectlist *rl1, *rl;
@@ -284,6 +302,7 @@ rl_rectunion(r, rl1, rl)
     _rl_append(rl, &rlresult);
 }
 
+void
 rl_rectdifference(r, rl1, rl)
     register struct rect *r;
     register struct rectlist *rl1, *rl;
@@ -316,6 +335,7 @@ rl_rectdifference(r, rl1, rl)
  * rectlist initialization functions
  */
 
+void
 rl_initwithrect(r, rl)
     register struct rect *r;
     struct rectlist *rl;
@@ -328,6 +348,7 @@ rl_initwithrect(r, rl)
 /*
  * rectlist List Memory Management functions
  */
+void
 rl_copy(rl1, rl)
     register struct rectlist *rl1, *rl;
 {
@@ -343,6 +364,7 @@ rl_copy(rl1, rl)
     }
 }
 
+void
 rl_free(rl)
     register struct rectlist *rl;
 {
@@ -362,6 +384,7 @@ rl_free(rl)
     *rl = rl_null;
 }
 
+void
 rl_coalesce(rl)
     register struct rectlist *rl;
 {
@@ -390,6 +413,7 @@ rl_coalesce(rl)
     }
 }
 
+void
 rl_normalize(rl)
     register struct rectlist *rl;
 {
@@ -407,6 +431,7 @@ rl_normalize(rl)
 
 /* Debug Utilities	 */
 
+void
 rl_print(rl, tag)
     struct rectlist *rl;
     char           *tag;
@@ -432,6 +457,7 @@ rl_print(rl, tag)
 /*
  * Create node for r and app to rl
  */
+void
 _rl_appendrect(r, rl)
     register struct rect *r;
     register struct rectlist *rl;
@@ -445,6 +471,7 @@ _rl_appendrect(r, rl)
     _rl_appendrectnode(rl, rn);
 }
 
+void
 _rl_append(rlBase, rlAdd)
     struct rectlist *rlBase, *rlAdd;
 {
@@ -490,6 +517,7 @@ _rl_getrectnode(r)
     return (rn);
 }
 
+void
 _rl_appendrectnode(rl, rn)
     register struct rectlist *rl;
     register struct rectnode *rn;
@@ -507,6 +535,7 @@ _rl_appendrectnode(rl, rn)
     rl->rl_bound = rect_bounding(&rn->rn_rect, &rl->rl_bound);
 }
 
+void
 _rl_makebound(rl)
     struct rectlist *rl;
 {
@@ -518,6 +547,7 @@ _rl_makebound(rl)
     rl_coordoffset(rl, &rl->rl_bound.r_left, &rl->rl_bound.r_top);
 }
 
+void
 _rl_difrects(r1, r2, rl)
     register struct rect *r1, *r2;
     register struct rectlist *rl;
@@ -559,6 +589,7 @@ _rl_difrects(r1, r2, rl)
     }
 }
 
+int
 _rl_equal(rl1, rl2)
     register struct rectlist *rl1, *rl2;
 {
@@ -571,6 +602,7 @@ _rl_equal(rl1, rl2)
 	return (FALSE);
 }
 
+void
 _rl_freerectnode(rn)
     register struct rectnode *rn;
 {
@@ -579,6 +611,7 @@ _rl_freerectnode(rn)
     rnFree = rn;
 }
 
+void
 _rl_removerect(r, rl)
     register struct rect *r;
     register struct rectlist *rl;
@@ -607,6 +640,7 @@ _rl_removerect(r, rl)
     }
 }
 
+void
 _rl_union(rlBase, rlAdd)
     register struct rectlist *rlBase, *rlAdd;
 {
@@ -646,6 +680,7 @@ _rl_removerectnode(rl, rnPtr)
     }
 }
 
+void
 _rl_replacernbyrl(rlBase, rnAxe, rlAdd)
     register struct rectlist *rlBase;
     register struct rectnode *rnAxe;

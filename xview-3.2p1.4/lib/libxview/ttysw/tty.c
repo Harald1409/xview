@@ -44,6 +44,8 @@ static char     sccsid[] = "@(#)tty.c 20.64 93/06/28";
 
 #include <xview_private/draw_impl.h>
 
+extern int win_set_kbd_focus();
+
 #define HELP_INFO(s) XV_HELP_DATA, s,
 
 extern char    *getenv();
@@ -530,7 +532,7 @@ ttysw_view_get(ttysw_view_public, status, attr, args)
 
 
 /* ARGSUSED */
-static
+static int
 tty_quit_on_death(client, pid, status, rusage)
     caddr_t         client;
     int             pid;
@@ -582,7 +584,7 @@ tty_quit_on_death(client, pid, status, rusage)
 }
 
 /* ARGSUSED */
-static
+static int
 tty_handle_death(tty_folio_private, pid, status, rusage)
     Ttysw_folio     tty_folio_private;
     int             pid;

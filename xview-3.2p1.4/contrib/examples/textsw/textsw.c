@@ -9,9 +9,7 @@ Textsw		textsw;
 Panel           panel;
 Icon		icon;
 
-main(argc,argv)
-int		argc;
-char	*argv[];
+int main(int argc, char *argv[])
 {
     Frame	frame;
     int		textsw_width;
@@ -28,4 +26,5 @@ char	*argv[];
 
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }

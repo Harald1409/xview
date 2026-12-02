@@ -16,9 +16,7 @@ Xv_Window pw;
 	PIX_SET, &grey, 0, 0);
 }
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame	frame;
     Panel       panel;
@@ -42,9 +40,9 @@ char *argv[];
     exit(0);
 }
 
-quit(item)
-Panel_item item;
+int quit(Panel_item item)
 {
     Frame frame = xv_get(item, PANEL_CLIENT_DATA);
     xv_destroy_safe(frame);
+    return 0;
 }

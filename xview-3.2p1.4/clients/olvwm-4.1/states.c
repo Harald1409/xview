@@ -37,6 +37,32 @@
 #include "globals.h"
 #include "properties.h"
 #include "virtual.h"
+#include "slots.h"
+
+/* Explicit interfaces for functions used by states.c. */
+extern void UnmapWindow();
+extern void MapWindow();
+extern void MapRaised();
+extern int RaiseWindow();
+extern int ConfigureWindow();
+
+extern void ClientSetWMState();
+extern void ClientSetInstanceVars();
+extern void ClientProcessDragDropInterest();
+extern void ClientGetWindowState();
+extern void DestroyClient();
+
+extern void SearchProgString();
+extern void WinCallConfig();
+extern int MakeSticky();
+extern void MakeVirtual();
+extern void LockColormap();
+extern void VDMGoto();
+extern void FrameUnparentPane();
+extern void PushPinSetPinState();
+
+extern void GrabVKeys();
+extern void SetProgKeys();
 
 /***************************************************************************
 * global data

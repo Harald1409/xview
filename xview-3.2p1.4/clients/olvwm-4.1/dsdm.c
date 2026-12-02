@@ -26,6 +26,7 @@
  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include <X11/Xlib.h>
@@ -38,6 +39,7 @@
 #include "olwm.h"
 #include "properties.h"
 #include "win.h"
+#include "selection.h"
 #include "error.h"
 #include "dsdm.h"
 
@@ -477,7 +479,7 @@ FindDropSites(dpy)
 		paneInfo = (WinPane *) PANEOFCLIENT(winInfo->core.client);
 		sitedata = GetInterestProperty(dpy, paneInfo->core.self,
 		    &datalen);
-		WinRootPos(paneInfo, &xoff, &yoff);
+		WinRootPos((WinGeneric *)paneInfo, &xoff, &yoff);
 		if (sitedata != NULL) {
 		    ProcessInterestProperty(dpy, paneInfo, s, sitedata,
 					    datalen, visrgn, xoff, yoff);

@@ -39,6 +39,8 @@ void *c;
     return ST_CONTINUE;
 }
 
+extern int ShowHelpWindow(int, int, int, char *);
+
 static void
 callSelectTree(dpy,win,sel)
 Display *dpy;

@@ -45,6 +45,24 @@ static void 	frame_set_icon();
 
 extern unsigned short default_frame_icon_image[256];
 
+/* Declarations for functions implemented in other XView modules. */
+Xv_private void win_getrect(Xv_object window, Rect *rect);
+Xv_private void win_setrect(Xv_object window, Rect *rect);
+extern int xv_deaf(Xv_window window, Bool on);
+Xv_private void wmgr_set_rescale_state(Frame frame, int state);
+Pkg_private Xv_window frame_create_footer(Frame_class_info *frame);
+Xv_private void menu_set_acc_on_frame(Frame frame, Menu menu,
+                                      Menu_item item, int set);
+Xv_private int window_get_map_cache(Xv_Window window);
+Pkg_private int frame_all_set_cmdline_options(Frame frame);
+Pkg_private void frame_set_position(unsigned long parent,
+                                    Frame_class_info *frame);
+Pkg_private void frame_update_status_win_color(
+    Frame frame, Xv_Window status_window, Cms cms,
+    unsigned long foreground, short foreground_set,
+    int *repaint_needed);
+
+
 /*
  * Note: When the size of this struct is changed, please check
  * function frame_update_compose_led() to see if any size related
@@ -76,7 +94,7 @@ frame_set_avlist(frame_public, avlist)
     static Rect		 icon_rect;	
     Bool		 update_hints = FALSE;
     Cms			 new_frame_cms = (Cms)NULL;
-    unsigned long	 new_frame_fg = NULL;
+    unsigned long     new_frame_fg = 0;
     Bool		 new_frame_fg_set = FALSE;
     Bool		 update_footer_color = FALSE;
 #ifdef OW_I18N
@@ -604,7 +622,7 @@ frame_set_avlist(frame_public, avlist)
 		if (status_get(frame, show_footer) != show_footer) {
 		    if (status_get(frame, created)) {
 			if (show_footer) {
-			    if (frame->footer == NULL) {
+			    if (frame->footer == 0) {
 				frame->footer = frame_create_footer(frame);
 			    } else {
 				xv_set(frame->footer, XV_SHOW, TRUE, 0);
@@ -613,7 +631,7 @@ frame_set_avlist(frame_public, avlist)
 					 (int)xv_get(frame->footer, XV_HEIGHT),
 					 &update_hints);
 			} else {
-			    if (frame->footer != NULL) {
+			    if (frame->footer != 0) {
 				xv_set(frame->footer, XV_SHOW, FALSE, 0);
 			        frame_adjust_normal_hints(frame,
 					-(int)xv_get(frame->footer, XV_HEIGHT),
@@ -1238,7 +1256,7 @@ frame_set_avlist(frame_public, avlist)
 
 		    icon_id = (unsigned long) xv_get(frame->icon, XV_XID);
 		    if (set_icon_rect) {
-		        (void) win_setrect(frame->icon, icon_rect);
+		        (void) win_setrect(frame->icon, &icon_rect);
 		    }
 		    frame->wmhints.flags |= IconWindowHint;
 		    frame->wmhints.icon_window = icon_id;
@@ -1253,7 +1271,7 @@ frame_set_avlist(frame_public, avlist)
 		}
 		if (set_icon_rect) {
 		    set_icon_rect = FALSE;
-		    (void) win_setrect(frame->icon, icon_rect);
+		    (void) win_setrect(frame->icon, &icon_rect);
 	    	    frame->wmhints.flags |= IconPositionHint;
 	    	    frame->wmhints.icon_x = icon_rect.r_left;
 	    	    frame->wmhints.icon_y = icon_rect.r_top;
@@ -1515,7 +1533,7 @@ frame_set_icon(frame, icon, set_icon_rect, icon_rect)
 
     if ((frame->default_icon) && (frame->default_icon != icon)) {
 	xv_destroy(frame->default_icon);
-	frame->default_icon = NULL;
+	frame->default_icon = 0;
     }
 		
     if (frame->icon == icon) {
@@ -1543,7 +1561,7 @@ frame_set_icon(frame, icon, set_icon_rect, icon_rect)
     xv_set(frame->icon, XV_OWNER, FRAME_PUBLIC(frame), 0);
     icon_id = (unsigned long) xv_get(frame->icon, XV_XID);
     if (*set_icon_rect) {
-        (void) win_setrect(frame->icon, icon_rect);
+        (void) win_setrect(frame->icon, &icon_rect);
     }
 		
     if (!sameicon) {

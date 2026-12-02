@@ -41,6 +41,8 @@ static char     sccsid[] = "@(#)tty_init.c 20.71 93/06/28";
 #endif
 #include <stdio.h>
 #include <pwd.h>
+#include <time.h>
+#include <unistd.h>
 #include <ctype.h>
 #include <fcntl.h>
 
@@ -91,7 +93,7 @@ static char     sccsid[] = "@(#)tty_init.c 20.71 93/06/28";
 #endif
 
 
-extern long     lseek();
+
 char           *textsw_checkpoint_undo();
 
 /* static */ void ttysw_parseargs();
@@ -109,6 +111,9 @@ char           *textsw_checkpoint_undo();
 
 
 char           *getenv();
+Xv_private void xv_cmdline_scrunch();
+extern int updateutmp();
+
 
 extern Xv_opaque xv_pf_open();
 Xv_private char *xv_font_monospace();
@@ -231,9 +236,9 @@ Pkg_private     Xv_opaque
 ttysw_init_folio_internal(tty_public)
     Tty             tty_public;
 {
-    extern          ttysw_eventstd();
+    extern int      ttysw_eventstd();
     Ttysw_folio     ttysw;
-    Xv_opaque       font = NULL;
+    Xv_opaque       font = 0;
     int             is_client_pane;
     char            *font_name = NULL;
 

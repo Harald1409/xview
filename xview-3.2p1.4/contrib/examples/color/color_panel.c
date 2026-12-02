@@ -16,9 +16,8 @@
 /* Create a frame, panel, and a colormap segment and assign the
  * cms to the panel.
  */
-main(argc,argv)
-int     argc;
-char    *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -33,7 +32,7 @@ char    *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    cms = (Cms) xv_create(NULL, CMS,
+    cms = (Cms) xv_create((Xv_opaque)NULL, CMS,
         CMS_CONTROL_CMS,        TRUE,
         CMS_SIZE,               CMS_CONTROL_COLORS + 4,
         CMS_COLORS,             colors,
@@ -72,6 +71,7 @@ char    *argv[];
     window_fit(panel);
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }
 
 void

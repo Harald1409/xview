@@ -197,7 +197,7 @@ item_get_attr(item_public, status, which_attr, valist)	/*ARGSUSED*/
 
       case XV_OWNER:
 	return ((Xv_opaque) (ip->panel != NULL) ? PANEL_PUBLIC(ip->panel) :
-		NULL);
+		0);
 
       case PANEL_BUSY:
 	return (Xv_opaque) busy(ip);

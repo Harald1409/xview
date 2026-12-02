@@ -39,6 +39,7 @@ Xv_private void		win_change_property();
  */
 Pkg_private int		notice_subframe_layout();
 Pkg_private int		notice_determine_font();
+Pkg_private int		notice_create_base();
 Pkg_private void	notice_draw_borders();
 Pkg_private int		notice_center();
 Pkg_private void	notice_get_notice_size();
@@ -89,13 +90,17 @@ Bool		do_msg;
 Bool		do_butt;
 {
     if (notice->lock_screen)  {
-	return;
+	return (XV_OK);
     }
 
     /*
      * Create base frame and panel for notice
      */
-    notice_create_base(notice);
+    {
+        int result = notice_create_base(notice);
+        if (result != XV_OK)
+            return (result);
+    }
 
     /*
      **********************************************************
@@ -160,6 +165,7 @@ Bool		do_butt;
     }
 
     notice->need_layout = 0;
+    return (XV_OK);
 }
 
 /*
@@ -1058,7 +1064,7 @@ notice_handle   notice;
                                 NULL);
 
     if (font == NULL) {
-        xv_error(NULL,
+        xv_error(0,
             ERROR_STRING,
                 XV_MSG("Unable to find \"fixed\" font. (Notice package)"),
         NULL);
@@ -1112,7 +1118,7 @@ notice_handle 	notice;
 	     * If all the above fails, return error code
 	     */
 	    if (!default_font) {
-	        xv_error(NULL,
+	        xv_error(0,
 	                ERROR_STRING,
 	        XV_MSG("Unable to find \"fixed\" font."),
 	                 ERROR_PKG, NOTICE,
@@ -1332,7 +1338,7 @@ notice_offset_from_baseline(font)
     XFontStruct		*x_font_info;
 #endif /* OW_I18N */
 
-    if (font == NULL)
+    if (font == 0)
 	return (0);
 
 #ifdef OW_I18N

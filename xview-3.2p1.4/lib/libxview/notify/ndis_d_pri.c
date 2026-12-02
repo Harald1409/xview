@@ -113,7 +113,7 @@ ndis_send_ascending_fd(nclient, nbits, bits_ptr, func)
     fd_set         *bits_ptr;
     Notify_error_func func;
 {
-    register        fd, i, byteNum;
+    register int    fd, i, byteNum;
     unsigned long   byte;
 
     /* Send fd (by ascending numbers) */
@@ -140,7 +140,7 @@ ndis_send_ascending_sig(nclient, nbits, bits_ptr, func)
     register sigset_t    *bits_ptr;
     Notify_error_func func;
 {
-    register        sig;
+    register int    sig;
 
     /* Send func (by ascending numbers) */
     for (sig = 1; sig < nbits; sig++) {

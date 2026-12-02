@@ -42,9 +42,7 @@
 /* panel items contain the x,y info for outputting text to the ttysw */
 Panel_item  x, y, text;
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -116,6 +114,7 @@ char    *argv[];
     xv_set(frame, FRAME_RIGHT_FOOTER, buf, NULL);
 
     xv_main_loop(frame);
+    return 0;
 }
 /*
  * callback routine for the <print> panel button.  Get the coordinates

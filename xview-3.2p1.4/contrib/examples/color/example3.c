@@ -29,6 +29,8 @@ GC      gc;
 /* conversion table for pixel values from XView to X11 */
 unsigned long     pixel_table[NUM_COLORS];
 
+void initialize_cms_colors(Xv_Singlecolor *colors);
+
 /*
  *              main()
  *    Create a frame and a canvas.
@@ -41,9 +43,8 @@ unsigned long     pixel_table[NUM_COLORS];
  *    CMS_INDEX_TABLE attribute returns the actual colormap indices. 
  *    The indices are returned as an array of unsigned long.
  */
-main(argc,argv)
-    int         argc;
-    char                *argv[];
+int
+main(int argc, char *argv[])
 {
 	Frame   	frame;
 	Canvas         	canvas;
@@ -95,7 +96,7 @@ main(argc,argv)
 	/* create the stipple xlogo */
 	xlogo = XCreateBitmapFromData(display, xid, (char *)xlogo64_bits,
 				      xlogo64_width, xlogo64_height);
-	if( xlogo == NULL ) {
+	if( xlogo == None ) {
 		printf( "Error allocating Pixmap for logo!\n");
 		exit(1);
 	}
@@ -169,8 +170,8 @@ canvas_repaint_proc(canvas, pw, display, xid, xrects)
 	xlogo64_height);
 }
 
-initialize_cms_colors(colors)
-    Xv_Singlecolor      *colors;
+void
+initialize_cms_colors(Xv_Singlecolor *colors)
 {
     colors[WHITE].red = 255;
     colors[WHITE].green = 255;

@@ -85,6 +85,8 @@ extern struct pr_size   xv_pf_textwidth();
 #endif /* OW_I18N */
 extern void             screen_adjust_gc_color();
 extern int		panel_item_destroy_flag;
+Pkg_private void panel_free_choices();
+Pkg_private void panel_fix_label_position();
 
 
 /*
@@ -939,7 +941,7 @@ choice_accept_menu(item_public, event)
 	dp->display_level != PANEL_CURRENT)
 	return;
 
-    if (ip->menu == NULL || paint_window == NULL)
+    if (ip->menu == 0 || paint_window == 0)
 	return;
 
     /* Invert the abbreviated menu button */
@@ -1307,13 +1309,13 @@ choice_images_to_menu_items(ip, images, mitems, last)
 	switch (image_type(image)) {
 	  case PIT_STRING:
 #ifdef OW_I18N
-            mitems[i] = xv_create(NULL, MENUITEM,
+            mitems[i] = xv_create(0, MENUITEM,
                                   MENU_STRING_ITEM_WCS, image_string_wc(image), i,
                                   MENU_COLOR, color_index,
 				  MENU_RELEASE,
                                   0);
 #else
-	    mitems[i] = xv_create(NULL, MENUITEM,
+	    mitems[i] = xv_create(0, MENUITEM,
 				  MENU_STRING_ITEM, image_string(image), i,
 		    		  MENU_COLOR, color_index,
 				  MENU_RELEASE,
@@ -1325,7 +1327,7 @@ choice_images_to_menu_items(ip, images, mitems, last)
 	    break;
 
 	  case PIT_SVRIM:
-	    mitems[i] = xv_create(NULL, MENUITEM,
+	    mitems[i] = xv_create(0, MENUITEM,
 		    		  MENU_IMAGE_ITEM, image_svrim(image), i,
 		    		  MENU_COLOR, color_index,
 				  MENU_RELEASE,
@@ -1604,6 +1606,7 @@ static struct pr_size
 image_size(image, above_baseline, max_width)
     register Panel_image *image;
     register int   *above_baseline;
+    register int     max_width;
 {
 #ifdef OW_I18N
     XFontSet            font_set;

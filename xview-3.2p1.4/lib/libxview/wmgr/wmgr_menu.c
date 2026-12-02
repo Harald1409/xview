@@ -24,6 +24,12 @@ static char     sccsid[] = "@(#)wmgr_menu.c 20.42 93/06/28";
 
 #include <xview/frame.h>
 #include <xview/wmgr.h>
+
+/* Cross-module declarations. */
+Xv_public void win_setlink();
+void we_setinitdata();
+Pkg_private int wmgr_constructargs();
+
 #include <xview/icon.h>
 #include <X11/Xlib.h>
 #include <xview_private/draw_impl.h>
@@ -159,13 +165,13 @@ wmgr_constructargs(args, programname, otherargs, maxargcount)
     char           *args[], *programname, *otherargs;
     int             maxargcount;
 {   
-#define terminatearg() {*cpt = NULL;needargstart = 1;}
+#define terminatearg() {*cpt = '\0';needargstart = 1;}
 #define STRINGQUOTE     '"'
     int             argindex = 0, needargstart = 1, quotedstring = 0;
     register char  *cpt;
      
     args[argindex++] = programname;
-    for (cpt = otherargs; (cpt != 0) && (*cpt != NULL); cpt++) {
+    for (cpt = otherargs; (cpt != 0) && (*cpt != '\0'); cpt++) {
         if (quotedstring) {
             if (*cpt == STRINGQUOTE) {
                 terminatearg();

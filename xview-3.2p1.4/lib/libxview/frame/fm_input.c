@@ -14,6 +14,11 @@ static char     sccsid[] = "@(#)fm_input.c 20.59 93/06/28";
 #include <xview_private/draw_impl.h>
 #include <xview/notice.h>
 #include <xview/sel_svc.h>
+#include <xview/defaults.h>
+#include "../help/help.h"
+
+Xv_private void win_getsize(Xv_object window, Rect *rect);
+Xv_private void frame_handle_props(Frame frame_public);
 
 static int frame_set_focus();
 
@@ -363,6 +368,7 @@ frame_set_accept_default_focus(frame_public, flag)
 #if 1
     Frame frame_public;
 #endif
+    int flag;
 {
     Frame_class_info *frame = FRAME_CLASS_PRIVATE(frame_public);
 

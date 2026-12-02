@@ -535,6 +535,7 @@ Bool snaptogrid;
  * Note that if this code is changed, the similar code in SlotSetLocations
  * may need to be changed also.
  */
+Bool
 SlotFree(winicon)
 WinIconFrame *winicon;
 {
@@ -542,7 +543,7 @@ WinIconFrame *winicon;
 
 	if (winicon->iconslot == NULL)
 	{
-		return;
+		return False;
 	}
 
 	incrRegion(iconGrid,winicon->iconslot,-1);
@@ -554,6 +555,7 @@ WinIconFrame *winicon;
 #ifdef DEBUG
 	dumpocc(iconGrid);
 #endif
+	return True;
 }
 
 /* sets the order in which slots are allocated for icons which are
@@ -566,6 +568,7 @@ WinIconFrame *winicon;
  * in the new order.
  */
 /*ARGSUSED*/
+Bool
 SlotSetLocations(dpy,iconGrid)
 Display *dpy;
 IconGrid *iconGrid;
@@ -627,7 +630,7 @@ IconGrid *iconGrid;
 		for (ima = 0; ima<iconGrid->maslots; ima++)
 		    for (imi = 0; imi<iconGrid->mislots; imi++)
 			OCCUPANCY(iconGrid,ima,imi)=0;
-		return;
+		return True;
 	}
 
 	/* partition existing icons */
@@ -675,4 +678,5 @@ IconGrid *iconGrid;
 	    }
 	}
 	ListDestroy(lauto);
+	return True;
 }

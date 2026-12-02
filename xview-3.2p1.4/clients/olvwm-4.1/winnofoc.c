@@ -28,6 +28,12 @@
 #include "mem.h"
 #include "olwm.h"
 #include "win.h"
+
+extern void DestroyWindow();
+extern Bool KeyMoveVDM(Display *, XEvent *);
+extern void ClientDefaultWindowState();
+extern void InstallDefaultColormap();
+extern void KeyBeep();
 #include "globals.h"
 #include "selection.h"
 
@@ -41,7 +47,7 @@ extern void ClientSetCurrent();
 * global data
 ***************************************************************************/
 
-Window NoFocusWin = NULL;
+Window NoFocusWin = None;
 WinNoFocus *NoFocusWinInfo;
 
 /***************************************************************************
@@ -239,7 +245,7 @@ WinGeneric *winInfo;
         XEvent dummy;
 
 	if (FindModifierMask(event->xkey.keycode) != 0)
-		return;
+		return 0;
 
         XSync(dpy,0);
         /*

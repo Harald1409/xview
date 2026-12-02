@@ -20,8 +20,8 @@ static char     sccsid[] = "@(#)ndet_read.c 20.12 93/06/28 Copyr 1985 Sun Micro"
 #include <xview_private/ndis.h>	/* For ndis_client == NTFY_CLIENT_NULL check */
 #include <errno.h>
 
-extern          errno;
 extern int      notify_exclude_fd;
+extern int      notify_read(int, char *, int);
 
 static Notify_value ndet_read_in_func();
 

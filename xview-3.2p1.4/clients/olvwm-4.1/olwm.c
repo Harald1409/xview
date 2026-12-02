@@ -20,6 +20,7 @@
 #include <memory.h>
 #include <signal.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include <sys/time.h>
@@ -53,6 +54,34 @@
 #include "dsdm.h"
 
 #include "patchlevel.h"
+
+/* Explicit interfaces for OLvWM initialization and slave management. */
+extern void InitAtoms(Display *);
+extern void WIInit(Display *);
+extern void InitClients(Display *);
+extern void InitOlvwmRC(Display *, char *);
+extern int ReparentScreens(Display *);
+extern void CreateAutoRootMenu(Display *);
+extern int SlaveStart(char **);
+extern void SlaveStop(void);
+extern void SlaveStopped(void);
+
+extern void FrameInit(Display *);
+extern void ResizeInit(Display *);
+extern void ColormapInit(Display *);
+extern void ButtonInit(Display *);
+extern void BusyInit(Display *);
+extern void MenuInit(Display *);
+extern void PinMenuInit(Display *);
+extern void RootInit(Display *);
+extern void PushPinInit(Display *);
+extern void PaneInit(Display *);
+extern void IconPaneInit(Display *);
+extern void VirtualInit(Display *);
+
+extern void DestroyPinnedMenuClients(void);
+extern void VirtualCleanup(Display *);
+
 
 typedef	void	(*VoidFunc)();
 

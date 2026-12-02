@@ -233,5 +233,7 @@ Pkg_private Atom	seln_rank_to_selection();
 Pkg_private void	selection_agent_get_holder();
 Pkg_private int		seln_equal_agent();
 Pkg_private Xv_opaque	seln_agent_client();
+Pkg_private int seln_equal_access();
+Pkg_private int selection_equal_agent();
 
 #endif

@@ -36,6 +36,12 @@ Pkg_private void     ev_check_insert_visibility();
 Pkg_private int      ev_clear_rect();
 Pkg_private struct rect ev_rect_for_line();
 Pkg_private void ev_update_after_edit();
+Pkg_private int ev_lt_delta();
+Pkg_private void ev_lt_format();
+Pkg_private void ev_lt_paint();
+Pkg_private void ev_find_in_esh();
+Pkg_private void ev_set_start();
+Pkg_private Es_index ev_index_for_line();
 
 
 Pkg_private unsigned
@@ -110,7 +116,7 @@ ev_update_lt_after_edit(table, before_edit, delta)
      * (before_edit+delta..before_edit] mapped to before_edit+delta,
      * (before_edit..EOS) decremented by ABS(delta).
      */
-    register        lt_index;
+    register int    lt_index;
     Ev_impl_line_seq line_seq = (Ev_impl_line_seq) table->seq;
 
     if (delta > 0) {
@@ -482,7 +488,7 @@ ev_make_visible(view, position, lower_context, auto_scroll_by, delta)
     CHAR            newline_str[2];
 
     newline_str[0] = '\n';
-    newline_str[1] = NULL;
+    newline_str[1] = '\\0';
  
     line_seq = (Ev_impl_line_seq) view->line_table.seq;
     top_of_lc = MAX(1,

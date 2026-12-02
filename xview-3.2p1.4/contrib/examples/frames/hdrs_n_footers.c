@@ -1,19 +1,16 @@
 #include <xview/xview.h>
 
-args_proc(prog)
-char *prog;
+static void args_proc(char *prog)
 {
     printf("%s: invalid argument.\\n", prog);
     exit(1);
 }
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame frame;
 
-    frame = xv_create(NULL, FRAME,
+    frame = xv_create((Xv_opaque)NULL, FRAME,
         FRAME_ARGC_PTR_ARGV,    &argc, argv,
         FRAME_CMDLINE_HELP_PROC,  args_proc,
         FRAME_LABEL,              argv[0],
@@ -27,4 +24,5 @@ char *argv[];
     xv_set(frame, FRAME_SHOW_HEADER, TRUE, NULL);
 
     xv_main_loop(frame);
+    return 0;
 }

@@ -28,6 +28,7 @@ static char     sccsid[] = "@(#)txt_tool.c 20.26 93/06/28";
 
 Xv_public Notify_error win_post_event();
 Pkg_private Textsw_view_handle textsw_init_internal();
+Pkg_private int textsw_has_been_modified();
 
 Pkg_private int
 textsw_default_notify(abstract, attrs)

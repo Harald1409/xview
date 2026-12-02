@@ -14,9 +14,8 @@ short cursor_bits[] = {
     0x0180,0x0240,0x0520,0x0810,0x1108,0x23C4,0x47E2,0x7FFE
 };
 
-main(argc, argv)
-int argc;
-char *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame        frame;
     Canvas       canvas;
@@ -58,4 +57,5 @@ char *argv[];
 
     window_fit(frame);
     window_main_loop(frame);
+    return 0;
 }

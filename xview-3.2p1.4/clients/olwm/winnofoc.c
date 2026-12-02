@@ -31,12 +31,16 @@ extern Atom AtomProtocols;
 extern Atom AtomOlwmNoFocusWin;
 extern Atom AtomTakeFocus;
 extern void ClientSetCurrent();
+extern void ClientDefaultWindowState(Display *);
+extern void InstallDefaultColormap(Display *, WinRoot *, Bool);
+extern void KeyBeep(Display *, XEvent *);
+extern int olwm_usleep(unsigned int);
 
 /***************************************************************************
 * global data
 ***************************************************************************/
 
-Window NoFocusWin = NULL;
+Window NoFocusWin = None;
 WinNoFocus *NoFocusWinInfo;
 
 /***************************************************************************
@@ -219,7 +223,7 @@ WinGeneric *winInfo;
         XEvent dummy;
 
 	if (FindModifierMask(event->xkey.keycode) != 0)
-		return;
+		return 0;
 
         XSync(dpy,0);
         /*
@@ -243,6 +247,7 @@ WinGeneric *winInfo;
 	    /*EMPTY*/
             ;
 	KeyBeep(dpy,event);
+	return 0;
 }
 
 

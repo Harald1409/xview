@@ -3,15 +3,13 @@
  */
 #include <xview/xview.h>
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame frame, subframe;
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME,
         XV_WIDTH,       100,
         XV_HEIGHT,      100,
         FRAME_LABEL,    "Base Frame",
@@ -26,4 +24,5 @@ char *argv[];
     xv_set(subframe, XV_SHOW, TRUE, NULL);
 
     xv_main_loop(frame);
+    return 0;
 }

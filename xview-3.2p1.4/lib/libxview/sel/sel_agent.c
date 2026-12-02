@@ -25,6 +25,8 @@ static char     sccsid[] = "@(#)sel_agent.c 1.81 93/06/29";
 #include <xview_private/i18n_impl.h>
 #include <xview_private/portable.h>
 #include <xview_private/seln_impl.h>
+#include <xview_private/sel_impl.h>
+#include <xview/defaults.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/file.h>
@@ -126,7 +128,7 @@ selection_init_agent(server, screen)
 #endif
 
     if ((window = xv_create(root_window, WINDOW, WIN_SELECTION_WINDOW,
-			    XV_SHOW, FALSE, 0)) == NULL) {
+			    XV_SHOW, FALSE, 0)) == 0) {
 	complain("Could not create window");
 	exit(1);
     }
@@ -484,7 +486,7 @@ sel_get_wcs(server, selection, replier_data, length, target)
  
 #ifdef DEBUG                     
         if (bytes_remaining != 0)
-            xv_error(NULL,
+            xv_error(0,
                 ERROR_STRING, "Property not deleted on server during selection",                0);
 #endif /* DEBUG */
  
@@ -1778,7 +1780,7 @@ register Atom  *current_value;
 
 				    /* else, lets get it's value.             */
         if ((*current_value = XInternAtom(dpy, prop_name, 0)) == None) 
-                xv_error(NULL,
+                xv_error(0,
                         ERROR_STRING,
 		    XV_MSG("Couldn't get selection atom, selections may not work. (Selection package)"),
 			0);

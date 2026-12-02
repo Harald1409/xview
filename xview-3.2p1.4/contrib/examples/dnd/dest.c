@@ -32,9 +32,10 @@ Selection_requestor  sel;
 
 int		inverted;
 
-main(argc, argv)
-    int argc;
-    char **argv;
+static void UpdatePanel(Xv_Server server, Selection_requestor sel);
+
+int
+main(int argc, char **argv)
 {
     void	EventProc(),
 		PaintCanvas(),
@@ -94,11 +95,11 @@ main(argc, argv)
 				WIN_EVENT_PROC, 	EventProc,
 				0);
 
-    drop_image = xv_create(NULL, SERVER_IMAGE, 
+    drop_image = xv_create((Xv_opaque)NULL, SERVER_IMAGE, 
 				SERVER_IMAGE_BITMAP_FILE, "./bullseye.bm",
 				0);
 
-    drop_image_inv = xv_create(NULL, SERVER_IMAGE, 
+    drop_image_inv = xv_create((Xv_opaque)NULL, SERVER_IMAGE, 
 				SERVER_IMAGE_BITMAP_FILE, "./bullseyeI.bm",
 				0);
 
@@ -207,9 +208,8 @@ EventProc(window, event)
 }
 
 
-UpdatePanel(server, sel)
-    Xv_Server		server;
-    Selection_requestor	sel;
+static void
+UpdatePanel(Xv_Server server, Selection_requestor sel)
 {
     int 	 length,
 		 format,

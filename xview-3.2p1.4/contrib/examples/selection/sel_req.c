@@ -30,9 +30,11 @@ Selection_requestor  sel;
 
 #define ATOM(server, name)	(Atom)xv_get(server, SERVER_ATOM, name)
 
-main(argc, argv)
-    int    argc;
-    char **argv;
+extern int sel_post_req(Selection_requestor sel);
+
+static void SelectionError(Selection_requestor sel, Atom target, int errorCode);
+
+int main(int argc, char **argv)
 {
     void	MakeRequest(),
 		SelectionReplyProc(),
@@ -228,10 +230,8 @@ SelectionReplyProc(sel, target, type, value, length, format)
     textsw_insert(textsw, LINE, strlen(LINE));
 }
 
-SelectionError(sel, target, errorCode)
-    Selection_requestor	 sel;
-    Atom	 	 target;
-    int		 	 errorCode;
+static void
+SelectionError(Selection_requestor sel, Atom target, int errorCode)
 {
     Atom     rank;
     char    *rank_string;

@@ -30,6 +30,8 @@ static char     sccsid[] = "@(#)ow_view.c 1.43 91/04/24";
 
 Attr_attribute  openwin_view_context_key;
 
+Pkg_private void openwin_view_rect_from_avail_rect();
+
 /*
  * Declaration of Functions Defined in This File (in order):
  */
@@ -45,19 +47,19 @@ int             openwin_fill_view_gap();
 void            openwin_copy_scrollbar();
 void            openwin_remove_split();
 
-static          openwin_init_view();
-static          openwin_free_view();
-static          openwin_remove_scrollbars();
-static          openwin_create_viewwindow();
-static          openwin_test_for_sb();
-static          openwin_link_view();
+static void     openwin_init_view();
+static void     openwin_free_view();
+static void     openwin_remove_scrollbars();
+static void     openwin_create_viewwindow();
+static int      openwin_test_for_sb();
+static void     openwin_link_view();
 static int      openwin_unlink_view();
-static          openwin_locate_right_viewers();
-static          openwin_locate_left_viewers();
-static          openwin_locate_bottom_viewers();
-static          openwin_locate_top_viewers();
-static          openwin_expand_viewers();
-static          openwin_register_initial_sb();
+static int      openwin_locate_right_viewers();
+static int      openwin_locate_left_viewers();
+static int      openwin_locate_bottom_viewers();
+static int      openwin_locate_top_viewers();
+static void     openwin_expand_viewers();
+static void     openwin_register_initial_sb();
 static int      openwin_check_view(Openwin_view_info *view);
 
 
@@ -78,11 +80,11 @@ openwin_create_initial_view(owin)
     /* add scrollbars if we have seen them */
     if (owin->vsb_on_create) {
 	openwin_register_initial_sb(owin, new_view, owin->vsb_on_create, SCROLLBAR_VERTICAL);
-	owin->vsb_on_create = NULL;
+	owin->vsb_on_create = 0;
     }
     if (owin->hsb_on_create) {
 	openwin_register_initial_sb(owin, new_view, owin->hsb_on_create, SCROLLBAR_HORIZONTAL);
-	owin->hsb_on_create = NULL;
+	owin->hsb_on_create = 0;
     }
 }
 
@@ -142,6 +144,7 @@ openwin_count_views(owin)
 Pkg_private Openwin_view_info *
 openwin_nth_view(owin, place)
     Xv_openwin_info *owin;
+    int             place;
 {
     int             i = 0;
     Openwin_view_info *view = owin->views;
@@ -195,7 +198,7 @@ openwin_viewdata_for_sb(owin, sb, view, sb_direction, last_sb)
     return (openwin_test_for_sb(owin, sb, *sb_direction, view, last_sb));
 }
 
-static
+static int
 openwin_test_for_sb(owin, sb, sb_direction, view, last_sb)
     Xv_openwin_info *owin;
     Scrollbar       sb;
@@ -211,7 +214,7 @@ openwin_test_for_sb(owin, sb, sb_direction, view, last_sb)
 	test_sb = openwin_sb(test_view, sb_direction);
 	if (test_sb == sb) {
 	    *view = test_view;
-	} else if (test_sb != NULL) {
+	} else if (test_sb != 0) {
 	    *last_sb = FALSE;
 	}
     }
@@ -257,7 +260,7 @@ openwin_split_view(owin, view, direction, pos, view_start)
     openwin_adjust_view(owin, view, &r);
 
     /* add needed scrollbars */
-    if ((sb = openwin_sb(view, SCROLLBAR_VERTICAL)) != NULL) {
+    if ((sb = openwin_sb(view, SCROLLBAR_VERTICAL)) != 0) {
 	openwin_copy_scrollbar(owin, sb, new_view);
 	if (direction == OPENWIN_SPLIT_HORIZONTAL) {
 	    sb = openwin_sb(new_view, SCROLLBAR_VERTICAL);
@@ -265,7 +268,7 @@ openwin_split_view(owin, view, direction, pos, view_start)
 		   view_start / (int) xv_get(sb, SCROLLBAR_PIXELS_PER_UNIT), 0);
 	}
     }
-    if ((sb = openwin_sb(view, SCROLLBAR_HORIZONTAL)) != NULL) {
+    if ((sb = openwin_sb(view, SCROLLBAR_HORIZONTAL)) != 0) {
 	openwin_copy_scrollbar(owin, sb, new_view);
 	if (direction == OPENWIN_SPLIT_VERTICAL) {
 	    sb = openwin_sb(new_view, SCROLLBAR_HORIZONTAL);
@@ -364,7 +367,7 @@ openwin_remove_split(owin, view)
     openwin_remove_scrollbars(view);
 }
 
-static
+static void
 openwin_init_view(owin, twin, direction, r, new_view)
     Xv_openwin_info *owin;
     Openwin_view_info *twin;
@@ -414,7 +417,7 @@ openwin_init_view(owin, twin, direction, r, new_view)
 }
 
 
-static
+static void
 openwin_free_view(view)
     Openwin_view_info *view;
 {
@@ -424,7 +427,7 @@ openwin_free_view(view)
     free((char *) view);
 }
 
-static
+static void
 openwin_remove_scrollbars(view)
     Openwin_view_info *view;
 {
@@ -433,15 +436,15 @@ openwin_remove_scrollbars(view)
     vsb = openwin_sb(view, SCROLLBAR_VERTICAL);
     hsb = openwin_sb(view, SCROLLBAR_HORIZONTAL);
 
-    if (vsb != NULL) {
+    if (vsb != 0) {
 	xv_destroy_status(vsb, DESTROY_CLEANUP);
     }
-    if (hsb != NULL) {
+    if (hsb != 0) {
 	xv_destroy_status(hsb, DESTROY_CLEANUP);
     }
 }
 
-static
+static void
 openwin_create_viewwindow(owin, from_view, view, r)
     Xv_openwin_info *owin;
     Openwin_view_info *from_view, *view;
@@ -515,7 +518,7 @@ openwin_create_viewwindow(owin, from_view, view, r)
     }
 }
 
-static
+static void
 openwin_link_view(owin, view)
     Xv_openwin_info *owin;
     Openwin_view_info *view;
@@ -562,12 +565,12 @@ openwin_check_view(view)
     if (ret != XV_OK)
 	return (ret);
 
-    if ((sb = openwin_sb(view, SCROLLBAR_VERTICAL)) != NULL) {
+    if ((sb = openwin_sb(view, SCROLLBAR_VERTICAL)) != 0) {
 	ret = xv_destroy_status(sb, DESTROY_CHECKING);
 	if (ret != XV_OK)
 	    return (ret);
     }
-    if ((sb = openwin_sb(view, SCROLLBAR_HORIZONTAL)) != NULL) {
+    if ((sb = openwin_sb(view, SCROLLBAR_HORIZONTAL)) != 0) {
 	ret = xv_destroy_status(sb, DESTROY_CHECKING);
 	if (ret != XV_OK)
 	    return (ret);
@@ -736,7 +739,7 @@ openwin_locate_top_viewers(views, r, bounders)
     return (found_min && found_max);
 }
 
-static
+static void
 openwin_expand_viewers(owin, old_view, viewers, r, direction)
     Xv_openwin_info *owin;
     Openwin_view_info *old_view;
@@ -772,7 +775,7 @@ openwin_expand_viewers(owin, old_view, viewers, r, direction)
     }
 }
 
-static
+static void
 openwin_register_initial_sb(owin, view, sb, direction)
     Xv_openwin_info *owin;
     Openwin_view_info *view;

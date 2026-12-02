@@ -9,6 +9,7 @@
 #ident	"@(#)helpwin.c	1.13 93/06/28 helpwin.c SMI"
 
 #include <stdio.h>
+#include <X11/Xutil.h>
 #include <xview/xview.h>
 #include <xview/panel.h>
 #include <xview/text.h>
@@ -464,6 +465,7 @@ TextHelpWindow(hw,helpkey)
 static	Bool
 ImageHelpWindow(hw,mousex,mousey)
 	HelpWindow	*hw;
+	int		mousex,mousey;
 {
 	XImage		*scrimage;
 	XID		renderxid;

@@ -71,7 +71,7 @@ expand_path(nm, buf)
 		break;
 	} else if (*s++ == '$') {
 	    register char  *start = d;
-	    register        braces = *s == '{';
+	    register int    braces = *s == '{';
 	    register char  *value;
 	    while (*d++ = *s)
 		if (braces ? *s == '}' : !(isalnum(*s) || *s == '_') )

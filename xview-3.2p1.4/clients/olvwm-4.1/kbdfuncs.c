@@ -41,6 +41,24 @@ extern Client *ClientGetLastCurrent();
 extern void ClientLowerTransients();
 extern Client *ClientRaiseTransients();
 extern void ClientSetCurrent();
+extern int LowerWindow();
+extern int ConfigureWindow();
+extern void ClientOpenCloseToggle();
+extern Bool ClientTogglePin();
+extern void ClientRefresh();
+extern void ClientFront();
+extern void ClientBack();
+extern void ClientFullRestoreSizeToggle();
+extern void *ClientKill();
+extern void ClientFlashOwner();
+extern void ClientMove();
+extern void ClientResize();
+extern void ClientStickUnstickToggle();
+extern void RootMenuShow();
+extern void StateInvisible();
+extern void StateNormal();
+extern int SaveWorkspaceFunc();
+extern WinGeneric *lookupWindow();
 
 /* ===== private functions ================================================ */
 

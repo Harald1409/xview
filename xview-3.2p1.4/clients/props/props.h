@@ -9,6 +9,7 @@
 #include <xview/xview.h>
 #include <xview/panel.h>
 #include <xview/defaults.h>
+#include <libintl.h>
 
 #define BORDER_WIDTH	1
 

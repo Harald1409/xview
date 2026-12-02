@@ -19,9 +19,7 @@
 /* panel items contain the x,y info for outputting text to the ttysw */
 Panel_item  x_item, y_item, text_item;
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -85,6 +83,7 @@ char    *argv[];
     xv_set(frame, FRAME_RIGHT_FOOTER, buf, NULL);
 
     xv_main_loop(frame);
+    return 0;
 }
 /*
  * callback routine for the <print> panel button.  Get the corrdinates

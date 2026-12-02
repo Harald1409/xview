@@ -40,6 +40,11 @@
 
 extern void	ReapChildren();
 
+extern Bool DispatchVirtual(Display *, XEvent *);
+extern void ClientConfigure(Client *, WinGeneric *, XConfigureRequestEvent *);
+extern void CheckOlvwmRC(Display *);
+
+
 /* ===== globals ========================================================== */
 
 Time LastEventTime = (Time) 0;
@@ -61,7 +66,7 @@ static void *timeoutClosure = NULL;
 
 static XModifierKeymap *ModMap = NULL;
 
-static explicitPointerGrab = False;
+static int explicitPointerGrab = False;
 
 /* ===== private functions ================================================ */
 
@@ -184,7 +189,7 @@ WinGeneric *winInfo;
 		    if (event->xany.type == MapRequest) {
 			StateNew(dpy,None,event->xmaprequest.window,False,NULL);
 		    } else if (event->xany.type == ConfigureRequest) {
-			ClientConfigure(NULL, NULL, event);
+			ClientConfigure(NULL, NULL, (XConfigureRequestEvent *)event);
 		    }
 		}
 
@@ -488,6 +493,7 @@ EventLoop( dpy )
  * Propagate an event to this window's parent.  REMIND: doesn't update the 
  * event fields or the event coordinates.
  */
+int
 PropagateEventToParent(dpy,event,win)
 Display *dpy;
 XEvent *event;

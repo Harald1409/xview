@@ -44,6 +44,14 @@
 #include "mem.h"
 #include "menu.h"
 #include "virtual.h"
+#include "slots.h"
+
+/* Explicit interfaces used by resource update callbacks. */
+extern void FrameSetupGrabs(Client *, Window, Bool);
+extern void WinCallDraw(WinGeneric *);
+extern void ReInitUserMenu(Display *, ScreenInfo *, Bool);
+extern void RedrawVDM(VirtualDesktop *);
+extern Bool SlotSetLocations(Display *, IconGrid *);
 #include "error.h"
 
 /* static data */

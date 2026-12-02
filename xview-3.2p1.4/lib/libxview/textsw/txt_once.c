@@ -51,6 +51,15 @@ static char	sccsid[] = "@(#)txt_once.c 20.131 93/06/28";
 #endif /* SVR4 */
 
 Pkg_private void textsw_destroy_esh(), textsw_notify_replaced();
+Pkg_private void textsw_free_again();
+Pkg_private int textsw_set_base_mask();
+Pkg_private void textsw_set_null_view_avlist();
+Pkg_private int textsw_parse_rc();
+Pkg_private Menu textsw_menu_init();
+Pkg_private void ev_destroy();
+Pkg_private int textsw_has_been_modified();
+Pkg_private int textsw_file_name();
+Xv_private PIXFONT *xv_pf_open();
 Pkg_private Es_status textsw_checkpoint();
 Pkg_private long textsw_get_from_defaults();
 Pkg_private Es_handle ps_create(),
@@ -207,7 +216,7 @@ textsw_read_defaults(textsw, defaults)
 {
     char           *def_str;	/* Strings owned by defaults. */
     register Attr_attribute attr;
-    Xv_opaque       font = NULL;
+    Xv_opaque       font = 0;
     char	   *name;
     Xv_opaque       textsw_public = TEXTSW_PUBLIC(textsw);
     int             is_client_pane = xv_get(textsw_public,
@@ -483,7 +492,7 @@ textsw_set_cursor(textsw, cursor_type)
 	/*
 	 * BUG: Should print out error message
 	 */
-	if (cursor == NULL)
+	if (cursor == 0)
 	    return;
 	FORALL_TEXT_VIEWS(folio, view) {
 	    xv_set(VIEW_REP_TO_ABS(view), WIN_CURSOR, cursor, 0);
@@ -1357,7 +1366,7 @@ contents or store the contents as a new file."),
 	    
 	xv_destroy(view->drop_site);
 	textsw_view_cleanup(view);
-	((Xv_textsw_view*)view_public)->private_data = NULL; /* WG Mar '95 */
+	((Xv_textsw_view*)view_public)->private_data = 0; /* WG Mar '95 */
 	break;
 
       default:			/* Conservative in face of new cases. */

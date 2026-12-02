@@ -61,6 +61,27 @@ extern int      errno, sys_nerr;
 extern char    *sys_errlist[];
 #endif
 
+/* Cross-file declarations used by txt_file.c. */
+Xv_public char *xv_getlogindir();
+Xv_public void textsw_set_selection();
+
+Pkg_private int textsw_get_selection_as_filename();
+Pkg_private int textsw_load_file();
+Pkg_private int es_file_append_error();
+Pkg_private int textsw_file_name();
+Pkg_private int textsw_flush_caches();
+Pkg_private int ev_input_partial();
+Pkg_private int textsw_esh_failed_msg();
+Pkg_private int textsw_expand_filename();
+Pkg_private int es_file_copy_status();
+Pkg_private int textsw_has_been_modified();
+Pkg_private void textsw_init_again();
+Pkg_private int textsw_get_selection_as_string();
+Pkg_private unsigned ev_span();
+Pkg_private int textsw_set_dir_str();
+Pkg_private int textsw_get_and_set_selection();
+Pkg_private void textsw_create_popup_frame();
+
 Pkg_private int textsw_change_directory();
 Pkg_private void textsw_display(), textsw_display_view_margins();
 Pkg_private void textsw_input_before();
@@ -72,7 +93,7 @@ Pkg_private void textsw_invalid_data_notice();
 #endif
 
 static unsigned tmtn_counter;
-static
+static void
 textsw_make_temp_name(in_here)
     CHAR           *in_here;
 /* *in_here must be at least MAXNAMLEN characters long */
@@ -989,7 +1010,7 @@ textsw_cd(textsw, locx, locy)
 				    textsw, buf, SIZEOF(buf), locx, locy)) {
 	(void) textsw_change_directory(textsw, buf, FALSE, locx, locy);
     }
-    return;
+    return (0);
 }
 
 Pkg_private     Textsw_status
@@ -1087,7 +1108,7 @@ textsw_file_stuff(view, locx, locy)
 	if (status != ES_SUCCESS && status != ES_SHORT_WRITE)
 	    goto InternalError;
     }
-    return;
+    return (0);
 InternalError:
     if (cannot_open) {
 	CHAR           *full_pathname;

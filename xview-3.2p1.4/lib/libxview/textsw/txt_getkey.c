@@ -23,6 +23,20 @@ static char     sccsid[] = "@(#)txt_getkey.c 20.36 93/06/29";
 
 extern int      errno;
 
+/* Cross-file declarations used by GET processing. */
+Pkg_private int textsw_inform_seln_svc();
+Pkg_private int ev_delete_span();
+Xv_public void textsw_set_selection();
+Pkg_private void textsw_record_trash_insert();
+Pkg_private void textsw_record_piece_insert();
+Pkg_private void textsw_stuff_selection();
+Pkg_private void ev_update_chain_display();
+Pkg_private void ev_update_after_edit();
+Pkg_private int ev_get_selection();
+Pkg_private void textsw_put();
+Pkg_private void ev_remove_finger();
+
+
 static void     textsw_do_get();
 Pkg_private Es_index textsw_find_mark_internal();
 Pkg_private Es_index textsw_insert_pieces();

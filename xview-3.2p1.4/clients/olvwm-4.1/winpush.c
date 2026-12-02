@@ -38,6 +38,14 @@ extern Atom AtomDeleteWindow;
 extern Atom AtomPushpinState;
 extern void FrameAllowEvents();
 
+extern SemanticAction ResolveMouseBinding(Display *, XEvent *, unsigned long);
+extern void MapRaised();
+extern void *ClientKill();
+
+static int eventButtonPress();
+static int eventButtonRelease();
+static int eventMotionNotify();
+
 /***************************************************************************
 * private data
 ***************************************************************************/
@@ -90,6 +98,7 @@ WinPushPin	*winInfo;
 	    currentAction = a;
 	    break;
 	}
+	return 0;
 }
 
 /* 
@@ -103,7 +112,7 @@ WinPushPin	*winInfo;
 {
 	FrameAllowEvents(winInfo->core.client, event->xbutton.time);
 	if (!AllButtonsUp(event))
-	    return;
+	    return 0;
 
 	/*
 	 * If pushpinStateAfterPress equals the current pin state, we know 
@@ -116,6 +125,7 @@ WinPushPin	*winInfo;
 			       currentAction == ACTION_SELECT);
 	}
 	currentAction = ACTION_NONE;
+	return 0;
 }
 
 /* 
@@ -131,9 +141,9 @@ WinPushPin	*winInfo;
 	Graphics_info	*gisNormal = WinGI(winInfo,NORMAL_GINFO);
 
 	if (!event->xmotion.same_screen)
-	    return;
+	    return 0;
 	if (currentAction != ACTION_SELECT && currentAction != ACTION_ADJUST)
-	    return;
+	    return 0;
 
         /* When the user moves the cursor off the pushpin
          * while s/he has the button down we should pull
@@ -152,6 +162,7 @@ WinPushPin	*winInfo;
              (event->xmotion.y >= PushPinOut_Height(gisNormal)));
         locallyChangePushPinState(dpy, winInfo,
                 fInWindow?pushpinStateAfterPress:!pushpinStateAfterPress);
+	return 0;
 }
 
 
@@ -327,7 +338,7 @@ int x,y;
 	/* register the window */
 	WIInstallInfo(w);
 
-        MapRaised(w);
+        MapRaised((WinGeneric *)w);
 
 	return w;
 }

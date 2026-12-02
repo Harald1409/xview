@@ -45,6 +45,10 @@ Xv_public struct pr_size  xv_pf_textwidth();
 #endif /*OW_I18N*/
 Xv_private void	    screen_adjust_gc_color();
 Xv_private void	    win_grab_quick_sel_keys();
+extern int win_set_kbd_focus(Xv_object window, XID xid);
+extern void win_bell(Xv_object window, struct timeval tv, Xv_object pw);
+Pkg_private int panel_x_to_col();
+Pkg_private int panel_event_is_xview_semantic();
 
 /* XView functions */
 Pkg_private int text_init();
@@ -270,7 +274,7 @@ text_init(panel_public, item_public, avlist)
     /* If the pixmap used to save and restore the pixels underneath the
      * caret hasn't been created yet, then do so now.
      */
-    if (panel->caret_bg_pixmap == NULL) {
+    if (panel->caret_bg_pixmap == 0) {
 	DRAWABLE_INFO_MACRO(panel_public, info);
 	panel->caret_bg_pixmap = XCreatePixmap(xv_display(info),
 	    xv_get(xv_get(xv_screen(info), XV_ROOT), XV_XID),
@@ -2363,7 +2367,7 @@ paint_caret(ip, on)
 
     if ((on && (panel->caret_on || (dp->flags & TEXT_SELECTED))) ||
 	(!on && !panel->caret_on) ||
-	panel->caret == NULL)
+	panel->caret == 0)
 	return;
     panel->caret_on = on;
 
@@ -2401,7 +2405,7 @@ paint_caret(ip, on)
 		XChangeGC(display, gc_list[SCREEN_GLYPH_GC],
 			  GCForeground, &gc_values);
 		str[0] = panel->caret;
-		str[1] = NULL;
+		str[1] = 0;
 		XDrawString(display, pw_xid, gc_list[SCREEN_GLYPH_GC],
 			    x, y, str, 1);
 #ifdef OW_I18N
@@ -3330,7 +3334,7 @@ length:
 #endif /* OW_I18N */
 Done:
     *type = panel->atom.null;
-    *data = NULL;
+    *data = 0;
     *length = 0;
     *format = 32;
     return TRUE;
@@ -4588,7 +4592,7 @@ error:
 		    char    buf[64];
 		    sprintf(buf, XV_MSG("Unable to get contents of %s selection"),
 			    xv_get(panel->sel_req, SEL_RANK_NAME));
-		    xv_error(NULL,
+		    xv_error(0,
 			     ERROR_STRING, buf,
 			     ERROR_PKG, PANEL,
 			     0);

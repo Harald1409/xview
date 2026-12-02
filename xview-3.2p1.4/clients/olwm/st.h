@@ -30,8 +30,10 @@ struct st_table {
 
 enum st_retval {ST_CONTINUE, ST_STOP, ST_DELETE};
 
-int st_delete(), st_insert(), st_foreach(), st_free_table();
-int st_lookup(), st_find_or_add(), st_add_direct();
+int st_delete(), st_insert();
+void st_foreach(), st_free_table();
+int st_lookup(), st_find_or_add();
+void st_add_direct();
 st_table *st_init_table(), *st_init_table_with_params();
 
 #define ST_NUMCMP	((int (*)()) 0)

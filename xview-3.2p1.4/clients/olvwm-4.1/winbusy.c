@@ -49,6 +49,9 @@ static Bool busyDisabled = True;
  * DestroyBusy -- destroy the busy window resources and free any allocated
  *	data.
  */
+extern int PaintVirtualWindow(WinGenericFrame *);
+extern void MapRaised(WinGeneric *);
+
 static int
 destroyBusy(dpy, winInfo)
 Display	*dpy;
@@ -59,7 +62,7 @@ WinBusy *winInfo;
 	WinRemoveChild(winInfo->core.parent,winInfo);
 	ScreenDestroyWindow(winInfo->core.client->scrInfo, winInfo->core.self);
 	WIUninstallInfo(winInfo->core.self);
-	PaintVirtualWindow(winInfo->core.parent);
+	PaintVirtualWindow((WinGenericFrame *)winInfo->core.parent);
 	MemFree(winInfo);
 }
 
@@ -202,7 +205,7 @@ WinGenericFrame *par;
 	/* fill out remaining fields */
 	w->core.self = win;
 	WIInstallInfo(w);
-        MapRaised(w);
+        MapRaised((WinGeneric *)w);
 	PaintVirtualWindow(par);
 
 	return w;

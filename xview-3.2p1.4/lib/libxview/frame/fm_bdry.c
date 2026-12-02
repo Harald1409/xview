@@ -16,6 +16,8 @@ static char     sccsid[] = "@(#)fm_bdry.c 20.22 93/06/28";
 
 #include <xview_private/fm_impl.h>
 
+Xv_private void win_get_outer_rect(Xv_object window, Rect *rect);
+
 Pkg_private void     frame_compute_constraint();
 static void     compute_shadows();
 

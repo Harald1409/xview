@@ -6,6 +6,15 @@ static char     sccsid[] = "@(#)msgfmt.c 1.3 91/09/14";
 
 #include "msgfmt.h"
 
+
+#include <stdlib.h>
+#include <string.h>
+int read_psffm(char *);
+int istail(char *, char *);
+off_t sortit(char *, char *, int);
+void output_file(char *);
+void printlist(void);
+void freelist(void);
 /*
  * msgfmt - Generate binary tree for runtime gettext() using psffm:
  *           "Portable Source File Format for Messages" file template.
@@ -17,14 +26,9 @@ static char     sccsid[] = "@(#)msgfmt.c 1.3 91/09/14";
 
 char	*consume_whitespace();
 char	expand_meta();
-char    *calloc();
 off_t    tellpt;
-off_t    sortit();
 char    *mktemp();
 char    *savestr();
-char    *strcat();
-char    *strcpy();
-
 off_t    mesgpt;
 
 /*
@@ -43,6 +47,7 @@ int    readstd;
 
 struct list_struct list;
 
+int
 main(argc, argv)
     int argc;
     char *argv[];
@@ -117,6 +122,7 @@ main(argc, argv)
  *		file <domain>
 */
 
+int
 read_psffm(filename)
     char *filename;
 {
@@ -446,6 +452,7 @@ sortit(msgid, msgstr, new)
     return(hp->hpt);
 }
 
+void
 printlist()
 {
     struct list_struct *hp1;
@@ -489,6 +496,7 @@ binary_compute(i, j, more, less)
  * Write out static_message File contains static structure of messages.
  */
 #ifdef USE_MMAP
+void
 output_file(file)
     char *file;
 {
@@ -574,6 +582,7 @@ output_file(file)
 #else
 
 
+void
 output_file(file)
     char *file;
 {
@@ -631,6 +640,7 @@ output_file(file)
  *		changing domains and when exiting the program
 */
 
+void
 freelist()
 {
     register struct list_struct *hp, *hp0;
@@ -661,6 +671,7 @@ savestr(cp)
 }
 
 
+int
 istail(str, of)
     register char *str, *of;
 {

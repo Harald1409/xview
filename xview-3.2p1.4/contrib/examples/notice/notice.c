@@ -23,9 +23,7 @@
 #define NOTICE_PROMPT   11
 #define CALLBACK_FUNC   12
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -82,6 +80,7 @@ char    *argv[];
     window_fit(panel);
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

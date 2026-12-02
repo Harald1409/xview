@@ -17,6 +17,9 @@ static char     sccsid[] = "@(#)wmgr_decor.c 1.27 93/06/28";
 #include <X11/Xlib.h>
 #include <xview_private/wmgr_decor.h>
 #include <xview/server.h>
+/* Defined in lib/libxview/screen/screen.c. */
+Xv_private int screen_check_sun_wm_protocols();
+
 #include <xview_private/fm_impl.h>
 #include <xview_private/draw_impl.h>
 

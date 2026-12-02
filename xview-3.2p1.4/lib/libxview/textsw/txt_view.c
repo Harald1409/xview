@@ -24,6 +24,11 @@ static char     sccsid[] = "@(#)txt_view.c 1.32 93/06/28";
 
 Pkg_private Textsw_view_handle textsw_view_init_internal();
 Pkg_private Notify_value textsw_event();
+extern int win_getsize();
+Xv_private void win_grab_quick_sel_keys();
+Pkg_private int ev_line_for_y();
+Pkg_private Es_index ev_index_for_line();
+
 
 Pkg_private int textsw_view_init();
 Pkg_private Xv_opaque textsw_view_set();

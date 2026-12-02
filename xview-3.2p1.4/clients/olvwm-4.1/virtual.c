@@ -23,6 +23,32 @@
 #include "st.h"
 #include "globals.h"
 #include "win.h"
+
+/* Explicit interfaces supplied by other OLvWM modules. */
+extern void VDMMoveTo();
+extern SemanticAction FindKeyboardAction(Display *, XEvent *);
+extern Bool KeyMoveVDM(Display *, XEvent *);
+extern void FrameSetPosAbsolute();
+extern SemanticAction ResolveMouseBinding(Display *, XEvent *, unsigned long);
+extern void MenuShowSync();
+extern void StateUpdateWMNormalHints();
+extern void FrameUpdateHeader();
+extern Bool MakePixmap();
+extern void VirtualSetGeometry();
+extern void FreePixmapColors();
+extern void VInstallInfo();
+extern void MakeVirtualIcon(Client *);
+extern Bool PaintVirtualWindow();
+extern void CheckBindingState();
+extern SemanticAction FindNewKeyboardAction(Display *, XEvent *);
+extern int CheckForKeyProg(Display *, XEvent *);
+extern void WinCallConfig();
+extern void ClientRefresh(Client *);
+extern void MenuInfoDestroy();
+extern Bool VUninstallInfo(Window);
+extern void ErrorWarning();
+extern void ConfigureWindow();
+extern void RaiseWindow();
 #include "menu.h"
 #include "virtual.h"
 #include "patchlevel.h"
@@ -53,13 +79,14 @@
 #define PEEKC()     (*sp)
 #define UNGETC(c)   (--sp)
 #define RETURN(c)   return;
-static regexp_err(int val);
+static void regexp_err(int val);
 #define ERROR(val)  regexp_err(val)
 #define TRUE 1
 #define FALSE 0
 
 #if 1
 #include <regex.h>
+#include <stdlib.h>
 #define POSIX_REGEXP
 #else
 #include <regexp.h>
@@ -123,8 +150,8 @@ static unsigned char pixdata[] = { 0xaa, 0x55 };
 
 #define CEIL(a,b)	(((a)+(b)-1)/(b))
 
-static rexMatch(char *string);
-static rexInit(char *pattern);
+static Bool rexMatch(char *string);
+static void rexInit(char *pattern);
 
 /*
  * ==========================================================================
@@ -672,6 +699,7 @@ SemanticAction	action;
  * Event functions for the VDM
  */
 static
+int
 vdmExpose(dpy, event, winInfo)
     Display	*dpy;
     XEvent	*event;
@@ -680,13 +708,14 @@ vdmExpose(dpy, event, winInfo)
 XEvent	dummy;
 
     if (event->xexpose.count)
-	return;
+	return 0;
     drawVDMGrid(dpy, winInfo->core.client->scrInfo->vdm);
     while (XCheckTypedWindowEvent(dpy, event->xany.window, Expose, &dummy))
 	;	/* empty */
 }
 
 static
+int
 vdmKeyPress(dpy, ev, winInfo)
     Display	*dpy;
     XEvent	*ev;
@@ -698,6 +727,7 @@ vdmKeyPress(dpy, ev, winInfo)
 }
 
 static
+int
 vdmConfigure(dpy, event, winInfo)
     Display		*dpy;
     XConfigureEvent	*event;
@@ -751,6 +781,7 @@ struct deltas	deltas;
 }
 
 static
+int
 vdmNewConfigure(winInfo, pxcre)
     WinVirtual			*winInfo;
     XConfigureRequestEvent	*pxcre;
@@ -761,7 +792,7 @@ WinPaneFrame	*winFrame = cli->framewin;
 
     if (!pxcre)
 	return winInfo->core.dirtyconfig;
-    WinRootPos(winInfo, &oldX, &oldY);
+    WinRootPos((WinGeneric *)winInfo, &oldX, &oldY);
     oldWidth = winInfo->core.width;
     oldHeight = winInfo->core.height;
 
@@ -785,6 +816,7 @@ WinPaneFrame	*winFrame = cli->framewin;
 }
 	
 static
+int
 vdmButtonPress(dpy, event, winInfo)
     Display	*dpy;
     XEvent	*event;
@@ -821,6 +853,7 @@ ScreenInfo	*scrInfo = winInfo->core.client->scrInfo;
 
 static
 /* ARGSUSED */
+int
 vdmRedraw(dpy, win)
     Display	*dpy;
     WinGeneric	*win;
@@ -829,12 +862,14 @@ vdmRedraw(dpy, win)
 }
 
 static
+int
 vdmExit()
 {
     fprintf(stderr, "VDM destroy\n");
 }
 
 static
+int
 vdmButtonRelease()
 {
 /*
@@ -843,6 +878,7 @@ vdmButtonRelease()
 }
 
 static
+int
 vdmSetConfigure(dpy, winInfo)
     Display	*dpy;
     WinVirtual	*winInfo;
@@ -863,7 +899,7 @@ XWindowChanges	xwc;
     ce.serial = 0L;
     ce.event = winInfo->core.self;
     ce.window = winInfo->core.self;
-    WinRootPos(winInfo, &ce.x, &ce.y);
+    WinRootPos((WinGeneric *)winInfo, &ce.x, &ce.y);
     ce.width = winInfo->core.width;
     ce.height = winInfo->core.height;
     ce.border_width = 0;
@@ -877,6 +913,7 @@ XWindowChanges	xwc;
 }
 
 static
+int
 vdmButtonMotion()
 {
 /*
@@ -885,6 +922,7 @@ vdmButtonMotion()
 }
 
 static
+int
 vdmNewpos(win, x, y)
     WinVirtual	*win;
     int		x, y;
@@ -901,6 +939,7 @@ vdmNewpos(win, x, y)
 }
 
 static
+int
 vdmSelect()
 {
 }
@@ -928,6 +967,7 @@ int w, h;
  * Callback function when VDM frame is mapped
  */
 static
+int
 vdmSetupFrame(win, cli, frame)
     WinGeneric		*win;
     Client		*cli;
@@ -951,6 +991,7 @@ vdmSetupFrame(win, cli, frame)
 
 static
 /* ARGSUSED */
+int
 vdmComputeWidth(dpy, event, winInfo)
     Display	*dpy;
     XEvent	*event;
@@ -960,6 +1001,7 @@ vdmComputeWidth(dpy, event, winInfo)
 
 static
 /* ARGSUSED */
+int
 vdmComputeHeight(dpy, event, winInfo)
     Display	*dpy;
     XEvent	*event;
@@ -968,6 +1010,7 @@ vdmComputeHeight(dpy, event, winInfo)
 }
 
 static
+int
 vdmProperty(dpy, event, winInfo)
 Display *dpy;
 XPropertyEvent *event;
@@ -1163,7 +1206,7 @@ static XTextProperty	iName = {(unsigned char *) "Desktop",
     w->core.dirtyconfig = CWX | CWY | CWWidth | CWHeight;
     w->core.exposures = NULL;
     w->core.helpstring = "olvwm:VDM";
-    w->core.colormap = NULL;		/* initialized in callback */
+    w->core.colormap = None;		/* initialized in callback */
 
     w->core.self = XCreateWindow(dpy, RootWindow(dpy, scrInfo->screen),
 	    			sizeHints->x, sizeHints->y,
@@ -1193,9 +1236,9 @@ static XTextProperty	iName = {(unsigned char *) "Desktop",
 					v->client->wmHints->icon_pixmap;
     ((WinIconPane *) v->client->iconwin->fcore.panewin)->iconMask =
 					v->client->wmHints->icon_mask;
-    VirtualSetGeometry(v->client->framewin,
+    VirtualSetGeometry((WinGeneric *)v->client->framewin,
 		       v->client->scrInfo->vdm->resources->geometry);
-    VirtualSetGeometry(v->client->iconwin,
+    VirtualSetGeometry((WinGeneric *)v->client->iconwin,
 		       v->client->scrInfo->vdm->resources->iconGeometry);
 #if 1
 /* If a geometry for the virtual desktop icon was specified, treat the icon as
@@ -1298,6 +1341,7 @@ Window	virtual;
     MakeVirtualIcon(cli);
 }
 
+void
 MakeVirtualIcon(cli)
     Client	*cli;
 
@@ -1373,7 +1417,7 @@ int	length;
 	    length = ((WinPaneFrame *) win)->nameLength;
 	    break;
 	default:
-	    return;
+	    return False;
     }
     XClearArea(cli->dpy, win->core.virtual, 0, 0, 0, 0, False);
     if (cli->isBusy)
@@ -1389,6 +1433,7 @@ int	length;
 /*
  * Dispatch the event to its virtual window if it belongs to a virtual window
  */
+Bool
 DispatchVirtual(dpy, event)
     Display	*dpy;
     XEvent	*event;
@@ -1479,6 +1524,7 @@ unsigned int    ignoremask;
     return True;
 }
 
+Bool
 MakeSticky(cli, sticky)
     Client	*cli;
     Bool	sticky;
@@ -1515,12 +1561,13 @@ int	x, y;
 	IconSetPos(cli->iconwin, x + ICON_HORZBORDER, y + ICON_VERTBORDER);
 	WinCallConfig(cli->dpy, cli->iconwin, NULL);
     }
-    return NULL;
+    return False;
 }
 
 /*
  * Return true if the given key action should affect the VDM
  */
+Bool
 KeyMoveVDM(dpy, ev)
     Display *dpy;
     XEvent  *ev;
@@ -1558,6 +1605,7 @@ SemanticAction	a;
 /*
  * Update the selection state of the given window's virtual representation
  */
+void
 VirtualSelect(win, sel)
     WinGeneric	*win;
     Bool	sel;
@@ -1573,6 +1621,7 @@ VirtualSelect(win, sel)
  * is called so that all the coordinates will be correct for startup
  * position
  */
+void
 VirtualSaveDesktops(dpy, x, y)
     Display	*dpy;
     int		x, y;
@@ -1590,6 +1639,7 @@ List		*l = ScreenInfoList;
     }
 }
 
+void
 VirtualRestoreDesktops(dpy)
     Display	*dpy;
 {
@@ -1604,6 +1654,7 @@ List		*l = ScreenInfoList;
     }
 }
 
+void
 VirtualCleanup(dpy)
     Display	*dpy;
 
@@ -1611,6 +1662,7 @@ VirtualCleanup(dpy)
     VirtualSaveDesktops(dpy, 0, 0);
 }
 
+void
 ResizeVDM(vdm, size)
     VirtualDesktop	*vdm;
     char		*size;
@@ -1689,6 +1741,7 @@ Display	*dpy = cli->dpy;
 /*
  * Resize the VDM with the new scale
  */
+void
 RescaleVDM(vdm, scale)
     VirtualDesktop	*vdm;
     int			scale;
@@ -1713,6 +1766,7 @@ WinGenericFrame	*win;
     ListApply(ActiveClientList, remakeVirtual, 0);
 }
 
+void
 VirtualUpdateVirtualWindows(cli)
     Client	*cli;
 {
@@ -1720,6 +1774,7 @@ VirtualUpdateVirtualWindows(cli)
     ClientRefresh(cli);
 }
 
+void
 VirtualUpdateDrawSticky(cli)
     Client	*cli;
 {
@@ -1730,6 +1785,7 @@ VirtualUpdateDrawSticky(cli)
 /*
  * Size the VDM with the new geometry
  */
+void
 VirtualSetGeometry(win, geom)
     WinGeneric	*win;
     char	*geom;
@@ -1786,6 +1842,7 @@ VDMMenuAction(dpy, winInfo, menuInfo, btn)
  * This move is constrained to a logical screen, even if the grid is
  * off.
  */
+void
 VDMMoveTo(dpy, client, x, y)
     Display	*dpy;
     Client	*client;
@@ -1808,6 +1865,7 @@ struct deltas	deltas;
  * Goto logical screen passed 
  */
 
+void
 VDMGoto(dpy, client, screen)
     Display	*dpy;
     Client	*client;
@@ -1824,6 +1882,7 @@ int	dw, dh;
 					client->scrInfo->vdm->offsetY);
 }
 
+int
 MoveDesktopFunc(dpy, wininfo, menuinfo, btn)
     Display	*dpy;
     WinGeneric	*wininfo;
@@ -1854,6 +1913,7 @@ int	n, x, y;
  * X window and its virtual representation.
  */
 
+void
 MapWindow(win)
     WinGeneric	*win;
 {
@@ -1866,6 +1926,7 @@ MapWindow(win)
 	RaiseWindow(win->core.client->scrInfo->vdm->client->framewin);
 }
 
+void
 UnmapWindow(win)
     WinGeneric	*win;
 {
@@ -1874,6 +1935,7 @@ UnmapWindow(win)
         XUnmapWindow(win->core.client->dpy, win->core.virtual);
 }
 
+void
 MapRaised(win)
     WinGeneric	*win;
 {
@@ -1886,6 +1948,7 @@ MapRaised(win)
 	RaiseWindow(win->core.client->scrInfo->vdm->client->framewin);
 }
 
+void
 RaiseWindow(win)
     WinGeneric	*win;
 {
@@ -1898,6 +1961,7 @@ RaiseWindow(win)
 	RaiseWindow(win->core.client->scrInfo->vdm->client->framewin);
 }
 
+void
 LowerWindow(win)
     WinGeneric	*win;
 {
@@ -1907,6 +1971,7 @@ LowerWindow(win)
 	RaiseWindow(win->core.client->scrInfo->vdm->client->framewin);
 }
 
+void
 DestroyWindow(win)
     WinGeneric	*win;
 {
@@ -1916,6 +1981,7 @@ DestroyWindow(win)
 	XDestroyWindow(win->core.client->dpy, win->core.virtual);
 }
 
+void
 DeleteProperty(dpy, win, atom)
     Display		*dpy;
     WinGenericFrame	*win;
@@ -1927,6 +1993,7 @@ DeleteProperty(dpy, win, atom)
 	XDeleteProperty(dpy, win->core.virtual, atom);
 }
 
+void
 ChangeProperty(dpy, win, property, type, format, mode, data, nelements)
    Display		*dpy;
    WinGenericFrame	*win;
@@ -1943,6 +2010,7 @@ ChangeProperty(dpy, win, property, type, format, mode, data, nelements)
 		    mode, data, nelements);
 }
 
+void
 ConfigureWindow(dpy, win, mask, values)
     Display	*dpy;
     WinGeneric	*win;
@@ -2018,6 +2086,7 @@ cmpButton(b1, b2)
  *
  */
 /* ARGSUSED */
+int
 GenDirMenuFunc(dpy, menuInfo, bindex, cache, winInfo, depth)
     Display	*dpy;
     MenuInfo	*menuInfo;
@@ -2073,7 +2142,7 @@ int		slot;
 	    ErrorWarning(gettext("An invalid directory was named for DIRMENU"));
 	    menuInfo->buttons[bindex].subMenu =
 			MenuInfoCreate(cache, winInfo, menu, depth, slot);
-	    return;
+	    return 0;
 	}
     }
     while (ent = readdir(dir)) {
@@ -2109,7 +2178,7 @@ int		slot;
 				MenuInfoCreate(cache, winInfo, menu, depth, slot);
 }
 
-static regexp_err(val)
+static void regexp_err(val)
 int val;
 {
     switch(val) {
@@ -2157,6 +2226,7 @@ int val;
 }
 
 static
+Bool
 rexMatch(string)
     char *string;
 {
@@ -2170,6 +2240,7 @@ rexMatch(string)
 }
 
 static
+void
 rexInit(pattern)
     char *pattern;
 {

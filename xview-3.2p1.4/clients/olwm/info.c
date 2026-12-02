@@ -49,8 +49,8 @@ wiHash( w1, modulus )
  *	    False	- failure
  */
 /*ARGSUSED*/	/* dpy arg will be used when multiple Displays supported */
-WIInit( dpy )
-Display	*dpy;
+void
+WIInit(Display *dpy)
 {
 	wiHashTable = st_init_table(wiCompare, wiHash);
 }

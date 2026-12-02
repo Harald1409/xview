@@ -14,6 +14,7 @@ static char     sccsid[] = "@(#)sel_req.c 1.43 93/06/29";
 #include <xview_private/svr_impl.h>
 #include <xview/server.h>
 #include <xview/window.h>
+#include <xview_private/win_info.h>
 #include <xview/notify.h>
 #include <sys/time.h>
 
@@ -38,6 +39,8 @@ Pkg_private int xv_sel_check_property_event();
 Xv_private Time xv_sel_get_last_event_time();
 Pkg_private Sel_owner_info  *xv_sel_find_selection_data();
 Pkg_private Notify_value xv_sel_handle_sel_timeout();
+Pkg_private int xv_sel_handle_error(int, Sel_req_info *, Sel_reply_info *, Atom);
+Pkg_private int xv_sel_end_request(Sel_reply_info *);
 
 static void XvGetSeln();
 static void SetExtendedData();
@@ -207,7 +210,7 @@ Attr_avlist	    avlist;
 	    sel_req->typeIndex = (int) attrs[1];
 	    sel_req->typeTbl[sel_req->typeIndex].propInfo = xv_alloc( Sel_prop_info);
 	    propInfo = sel_req->typeTbl[sel_req->typeIndex].propInfo;
-	    propInfo->data = NULL;
+	    propInfo->data = 0;
 	    propInfo->format = 8;
 	    propInfo->length = 0;
 	    propInfo->type = XA_STRING;
@@ -393,7 +396,7 @@ Sel_req_info         *selReq;
 
     replyInfo->property = xv_sel_get_property( selection->dpy );
     replyInfo->requestor = win;
-    if ( time == NULL )
+    if ( time == 0 )
 	replyInfo->time = xv_sel_get_last_event_time( selection->dpy, win );
     else
     	replyInfo->time = time;
@@ -401,7 +404,7 @@ Sel_req_info         *selReq;
     replyInfo->timeout = xv_get( req, SEL_TIMEOUT_VALUE );
     replyInfo->multiple = 0;
     replyInfo->data = (Xv_opaque) NULL;
-    replyInfo->format = NULL;
+    replyInfo->format = 0;
     replyInfo->incr = 0;
     replyInfo->status = 0;
     replyInfo->length = (long) NULL;
@@ -419,6 +422,7 @@ CheckSelectionNotify( selReq, replyInfo, ev, blocking )
 Sel_req_info    *selReq;
 Sel_reply_info  *replyInfo;
 XSelectionEvent *ev;
+int blocking;
 {
     if (ev->time != replyInfo->time) {
         xv_sel_handle_error( SEL_BAD_TIME, selReq, replyInfo, *replyInfo->target );
@@ -1165,7 +1169,7 @@ int   *format;
 
     XTime = xv_sel_cvt_timeval_to_xtime( time );
     
-    if ( XTime == NULL )  {
+    if ( XTime == 0 )  {
         XTime = xv_sel_get_last_event_time( dpy, xid );
 	xv_set( requestor, SEL_TIME, xv_sel_cvt_xtime_to_timeval( XTime ), 0 );
     }
@@ -1218,7 +1222,7 @@ Selection_requestor  sel;
 
     XTime = xv_sel_cvt_timeval_to_xtime( time );
     
-    if ( XTime == NULL )  {
+    if ( XTime == 0 )  {
         XTime = xv_sel_get_last_event_time( dpy, xid );
 	xv_set( sel, SEL_TIME, xv_sel_cvt_xtime_to_timeval( XTime ), 0 );
     }

@@ -17,6 +17,8 @@ static char     sccsid[] = "@(#)ndet_fcntl.c 20.13 93/06/28 Copyr 1985 Sun Micro
 
 #include <xview_private/ntfy.h>
 #include <xview_private/ndet.h>
+
+extern int notify_fcntl(int, int, int);
 #include <signal.h>
 #include <fcntl.h>
 #ifdef SVR4

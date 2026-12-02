@@ -95,6 +95,7 @@
 #endif
 #include <errno.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <ctype.h>
 #ifdef SYSV
 #include <string.h>
@@ -137,6 +138,22 @@ typedef unsigned long	Pixel;	    /* Index into colormap		*/
 #include "mem.h"
 #include "win.h"
 #include "menu.h"
+
+/* Explicit interfaces for menu and screen-menu helpers. */
+extern void SetWindowMenuTitle(ScreenInfo *);
+extern void CreateScreenWindowMenuInfo(Display *);
+extern void DestroyScreenWindowMenuInfo(Display *);
+extern void DestroyPinnedMenuClients(void);
+extern void DestroyScreenUserMenuInfo(Display *);
+extern void CreateScreenUserMenuInfo(Display *);
+
+extern void MenuShowSync(Display *, WinGeneric *, Menu *, XEvent *,
+                         void (*)(), void *, Bool, Bool);
+extern void SetMenuHier(Menu *, int, Menu *);
+extern void InitVDMMenu(Display *, ScreenInfo *);
+
+extern void ReplaceChars(char *, char *, char);
+extern Bool MakePixmap(Display *, ScreenInfo *, char *, PixInfo *);
 
 static char *menuFileName	= "openwin-menu";
 static char *workspaceHelpStub	= "workspace";
@@ -734,7 +751,7 @@ ExpandPath(pin, messages)
 
     orig = pin;
 
-    *pathname = NULL;
+    *pathname = '\0';
 
     len = strlen(pin);
 
@@ -760,7 +777,7 @@ ExpandPath(pin, messages)
 		}
 		tmp = pend - pin;
 		memcpy(envbuff, pin, tmp);
-		envbuff[tmp] = NULL;
+		envbuff[tmp] = '\0';
 		pin = pend;
 		len -= tmp;
 		ppw = getpwnam(envbuff);
@@ -810,7 +827,7 @@ ExpandPath(pin, messages)
 		}
 		tmp = pend - pin;
 		memcpy(envbuff, pin, tmp);
-		envbuff[tmp] = NULL;
+		envbuff[tmp] = '\0';
 		len -= (2 + tmp + 1);
 		pin = pend+1;
 	    } else {
@@ -819,12 +836,12 @@ ExpandPath(pin, messages)
 		if (pend) {
 		    int tmp = pend - pin;
 		    memcpy(envbuff, pin, tmp);
-		    envbuff[tmp] = NULL;
+		    envbuff[tmp] = '\0';
 		    len -= tmp;
 		    pin = pend;
 		} else {
 		    memcpy(envbuff, pin, len);
-		    envbuff[len] = NULL;
+		    envbuff[len] = '\0';
 		    len = 0;
 		}
 	    }
@@ -868,9 +885,9 @@ ExpandPath(pin, messages)
 	    --len;
 	}
     }
-    *p = NULL;
+    *p = '\0';
     if (haveslash)
-	pathname[strlen(pathname)-1] = NULL;
+	pathname[strlen(pathname)-1] = '\0';
 
     return MemNewString(pathname);
 }
@@ -2024,6 +2041,7 @@ SetWindowMenuLabels()
 	moveHomeButton.label[0].string = GetText("Move Home");
 }
 
+void
 SetWindowMenuTitle(scrInfo)
     ScreenInfo *scrInfo;
 {
@@ -2265,7 +2283,7 @@ ShowStandardMenuSync(win, eve, flbutton, proc, data)
     if (proc != NULL) {
 	SetClickCallback(doClickCallback, &sdi);
     }
-    MenuShowSync(win->core.client->dpy, win, sdi.menu, eve, setFrameDefault, &sdi, 
+    MenuShowSync(win->core.client->dpy, (WinGeneric *)win, sdi.menu, eve, setFrameDefault, &sdi, 
 		 (eve->type == KeyPress) || (eve->type == KeyRelease),
 		 flbutton);
 }

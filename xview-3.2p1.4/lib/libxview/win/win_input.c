@@ -59,6 +59,8 @@ static void     tvdiff();
 static void     win_handle_quick_selection();
 static int      BlockForEvent();
 static int      GetButtonEvent();
+int chording();
+
 static int      win_translate_KP_keysym();
 static int 	translate_key();
 
@@ -68,6 +70,13 @@ extern Xv_opaque server_get_timestamp();
 extern Xv_object win_data();
 extern void     window_update_cache_rect();
 extern char    *xv_app_name;
+extern void     window_set_parent();
+extern int      win_do_expose_event();
+extern int      xv_sel_handle_property_notify();
+extern void     win_set_clip();
+extern void     win_clear_damage();
+extern int      win_translate_xy_internal();
+extern void     xv_destroy_save_yourself();
 
 Xv_private void xv_get_cmdline_str();
 Xv_private void xv_get_cmdline_argv();
@@ -87,7 +96,7 @@ FILE           *fopen(), *fexp;
 #endif
 
 Xv_object       xview_x_input_readevent();
-extern          input_imnull();
+extern void     input_imnull();
 
 static int      process_clientmessage_events();
 static int      process_property_events();
@@ -320,6 +329,7 @@ Return:
 /*
  * Utilities
  */
+void
 input_imnull(im)
     struct inputmask *im;
 {
@@ -330,6 +340,7 @@ input_imnull(im)
 	im->im_keycode[i] = 0;
 }
 
+void
 input_imall(im)
     struct inputmask *im;
 {
@@ -367,12 +378,14 @@ input_readevent(window, event)
 /* BUG: implement or throw out all this focus stuff */
 
 /* ARGSUSED */
+void
 win_refuse_kbd_focus(window)
     Xv_object       window;
 {
 }
 
 /* ARGSUSED */
+void
 win_release_event_lock(window)
     Xv_object       window;
 {
@@ -613,12 +626,12 @@ xevent_to_event(display, xevent, event, pwindow)
     register int    	 event_type = (xevent->type & 0177);
     register unsigned 	 temp;
     XAnyEvent      	*any = (XAnyEvent *) xevent;
-    Xv_object       	 window = NULL;
+    Xv_object       	 window = 0;
     Xv_Drawable_info 	*info;
     Xv_opaque       	 server_public;
     static XID      	 pointer_window_xid;
     static short    	 nbuttons = 0;
-    static Xv_opaque 	 last_server_public = NULL;
+    static Xv_opaque 	 last_server_public = 0;
     static unsigned int  but2_mod,
 			 but3_mod,
 			 chord,
@@ -2329,6 +2342,7 @@ win_event_to_proc_with_ptr(window_public, event_type, sender_id, x, y)
 }
 
 
+int
 chording(display, bEvent, timeout)
     Display        *display;
     XButtonEvent   *bEvent;

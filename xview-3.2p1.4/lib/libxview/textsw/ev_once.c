@@ -38,6 +38,11 @@ static char     sccsid[] = "@(#)ev_once.c 20.28 93/06/28";
 
 Pkg_private Es_index ev_index_for_line();
 Pkg_private void ev_find_in_esh();
+Pkg_private void ev_view_range();
+Pkg_private int ev_newlines_in_esh();
+Pkg_private unsigned ev_span();
+Pkg_private int ev_xy_in_view();
+Pkg_private int es_make_buf_include_index();
 
 /* these still exist but are superceeded by X format images in ev_display.c */
 static unsigned short    caret_image[7] = {
@@ -324,7 +329,7 @@ ev_rect_for_ith_physical_line(view, phys_line, first, rect, skip_white_space)
     CHAR            newline_str[2];
     
     newline_str[0] = '\n';
-    newline_str[1] = NULL;
+    newline_str[1] = '\\0';
 
     ev_view_range(view, first, &last_plus_one);
     if (phys_line == 0) {

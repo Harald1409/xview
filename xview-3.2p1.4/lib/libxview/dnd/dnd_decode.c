@@ -23,7 +23,8 @@ static char     sccsid[] = "@(#)dnd_decode.c 1.15 93/06/28";
 static int SendACK(),
 	   MakeSelRequest(); 
 Pkg_private int	DndMatchEvent(),
-		DndMatchProp();
+		DndMatchProp(),
+		DndWaitForEvent();
 
 typedef struct dnd_drop_site {
     Xv_sl_link           next;

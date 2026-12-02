@@ -19,6 +19,13 @@ static char     sccsid[] = "@(#)fm_win.c 20.31 90/11/08";
 #include <xview_private/fm_impl.h>
 #include <xview_private/draw_impl.h>
 
+/* Window functions implemented in other modules. */
+Xv_private void win_getrect(Xv_object window, Rect *rect);
+Xv_private void win_setrect(Xv_object window, Rect *rect);
+Xv_private int win_view_state(Display *display, XID xid);
+Xv_private void win_x_getrect(Display *display, XID xid, Rect *rect);
+
+
 /*
  * use the window manager to set the position and trim the size of the base
  * frame.

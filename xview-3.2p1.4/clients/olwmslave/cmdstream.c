@@ -13,6 +13,8 @@ static char	sccsid[] = "@(#) cmdstream.c 26.1 90/10/01 Sun Micro";
  * ---------------------------------------------------------------------*/
 
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 #ifdef SYSV
 #include <string.h>
 #else

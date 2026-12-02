@@ -25,6 +25,8 @@ static char     sccsid[] = "@(#)xv_stencil.c 20.24 89/07/31";
 #endif
 #include <pixrect/memvar.h>
 
+Xv_private int xv_rop_internal();
+
 
 
 /*
@@ -139,7 +141,7 @@ xv_stencil(window, dx, dy, width, height, op, stpr, stx, sty, spr, sx, sy)
 
     if (xv_stencil_internal(display, info, xv_xid(info), gc, dx, dy, width, height,
 			    stpr, stx, sty, spr, sx, sy, info) == XV_ERROR) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING, 
 		 XV_MSG("xv_stencil: xv_stencil_internal failed"),
 		 0);

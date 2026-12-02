@@ -27,13 +27,14 @@
 
 Frame   frame;
 
-Menu_item	add_path_to_menu();
-void	        my_event_proc();
+Menu_item add_path_to_menu(char *path);
+void my_event_proc(Xv_Window paint_win, Event *event);
+void my_action_proc(Menu menu, Menu_item menu_item);
+char *getfilename(char *path);
+Menu gen_pullright(Menu_item mi, Menu_generate op);
 
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+int main(int argc, char *argv[])
 {
     Canvas      canvas;
     extern void exit();
@@ -42,7 +43,7 @@ char    *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME,
         FRAME_LABEL,            argv[1]? argv[1] : "cwd",
         FRAME_SHOW_FOOTER,      TRUE,
         NULL);
@@ -66,15 +67,13 @@ char    *argv[];
 
     window_fit(frame);
     window_main_loop(frame);
+    return 0;
 }
 
 /*
  * my_action_proc - display the selected item in the frame footer.
  */
-void
-my_action_proc(menu, menu_item)
-Menu    menu;
-Menu_item       menu_item;
+void my_action_proc(Menu menu, Menu_item menu_item)
 {
     xv_set(frame,
         FRAME_LEFT_FOOTER,      xv_get(menu_item, MENU_STRING),
@@ -84,10 +83,7 @@ Menu_item       menu_item;
 /*
  * Call menu_show() to display menu on right mouse button push.
  */
-void
-my_event_proc(paint_win, event)
-Xv_Window  paint_win;
-Event *event;
+void my_event_proc(Xv_Window paint_win, Event *event)
 {
     if ((event_id(event) == MS_RIGHT) && event_is_down(event)) {
         Menu menu = (Menu)xv_get(paint_win, WIN_CLIENT_DATA);
@@ -98,9 +94,7 @@ Event *event;
 /*
  * return an allocated char * that points to the last item in a path.
  */
-char *
-getfilename(path)
-char *path;
+char *getfilename(char *path)
 {
     char *p;
 
@@ -119,10 +113,7 @@ char *path;
  * The above order is done whether or not the user makes a
  * menu selection.
  */
-Menu
-gen_pullright(mi, op)
-Menu_item mi;
-Menu_generate op;
+Menu gen_pullright(Menu_item mi, Menu_generate op)
 {
     Menu menu;
     Menu_item new, old = mi;
@@ -144,7 +135,7 @@ Menu_generate op;
         }
     }
     if (!(menu = (Menu)xv_get(mi, MENU_PULLRIGHT)))
-            menu = (Menu)xv_create(NULL, MENU,
+            menu = (Menu)xv_create((Xv_opaque)NULL, MENU,
                 MENU_STRINGS, "Couldn't build a menu.", NULL,
                 NULL);
     return menu;
@@ -158,9 +149,7 @@ Menu_generate op;
  * recursive, a new menu is created for each subdirectory under the
  * original path.
  */
-Menu_item
-add_path_to_menu(path)
-char *path;
+Menu_item add_path_to_menu(char *path)
 {
     DIR                 *dirp;
     struct dirent       *dp;
@@ -172,12 +161,12 @@ char *path;
 
     /* don't add a folder to the list if user can't read it */
     if (stat(path, &s_buf) == -1 || !(s_buf.st_mode & S_IREAD))
-        return NULL;
+        return (Menu_item)NULL;
     if (s_buf.st_mode & S_IFDIR) {
         int cnt = 0;
         if (!(dirp = opendir(path)))
             /* don't bother adding to list if we can't scan it */
-            return NULL;
+            return (Menu_item)NULL;
         if (recursion)
             return (Menu_item)-1;
         recursion++;
@@ -225,7 +214,7 @@ char *path;
         recursion--;
         return mi;
     }
-    return (Menu_item)xv_create(NULL, MENUITEM,
+    return (Menu_item)xv_create((Xv_opaque)NULL, MENUITEM,
         MENU_STRING,            getfilename(path),
         MENU_RELEASE,
         MENU_RELEASE_IMAGE,

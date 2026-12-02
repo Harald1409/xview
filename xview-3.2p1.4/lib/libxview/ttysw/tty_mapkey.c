@@ -25,6 +25,10 @@ static char     sccsid[] = "@(#)tty_mapkey.c 20.41 93/06/28";
 #include <xview/defaults.h>
 #include <xview/sel_svc.h>
 #include <xview/win_input.h>
+extern int win_getinputmask();
+extern int win_setinputmask();
+extern void xv_help_show();
+
 #include <xview/ttysw.h>
 #include <xview/termsw.h>
 #include <xview/frame.h>
@@ -344,7 +348,7 @@ ttysw_strtokey(s)
 		(void) sprintf(dummy,
 			       XV_MSG(".ttyswrc error: %s cannot be mapped"),
 			       s);
-		xv_error(NULL,
+		xv_error(0,
 			 ERROR_STRING, dummy,
 			 ERROR_PKG, TTY,
 			 0);
@@ -369,7 +373,7 @@ savestr(s)
 
     p = malloc((unsigned) (strlen(s) + 1));
     if (p == (char *) NULL) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_LAYER, ERROR_SYSTEM,
 		 ERROR_STRING, 
 		 XV_MSG("while saving key strings"),

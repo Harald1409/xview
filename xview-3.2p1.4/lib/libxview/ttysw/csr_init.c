@@ -29,6 +29,13 @@ static char     sccsid[] = "@(#)csr_init.c 20.31 93/06/28";
 #include <xview/win_struct.h>
 #include <xview/win_input.h>
 #include <xview/window.h>
+#include <xview/defaults.h>
+
+/* Window functions not declared by the installed headers. */
+extern int win_getinputmask();
+extern int win_setinputmask();
+extern int win_getsize();
+
 #include <xview/font.h>
 #include <xview_private/charimage.h>
 #ifdef __linux__

@@ -34,6 +34,14 @@ static char     sccsid[] = "@(#)window.c 20.156 93/06/28";
 #include <xview_private/draw_impl.h>
 #include <xview_private/win_keymap.h>
 #include <xview_private/win_info.h>
+
+/* Declarations from other XView modules. */
+Pkg_private void sync_rect();
+Xv_private Xv_Font xv_font_with_name();
+Xv_private void window_update_cache_rect();
+Xv_private void win_x_getrect(Display *display, XID xid, Rect *rect);
+Xv_private void win_free(Xv_object window);
+
 #ifdef OW_I18N
 #include <xview/frame.h>
 #endif /* OW_I18N */
@@ -54,11 +62,11 @@ Pkg_private void window_get_grab_flag();
   if (error_msg) { \
       char dummy[128]; \
       (void) sprintf(dummy, "%s\n%s", msg, error_msg); \
-      xv_error(NULL, \
+      xv_error((Xv_object)0, \
           ERROR_SEVERITY, ERROR_NON_RECOVERABLE, \
           ERROR_STRING, dummy, ERROR_PKG, WINDOW, 0); \
   } else { \
-      xv_error(NULL, \
+      xv_error((Xv_object)0, \
           ERROR_STRING, msg, ERROR_PKG, WINDOW, 0); \
       return XV_ERROR; \
   }
@@ -283,7 +291,7 @@ window_init(parent_public, win_public, avlist)
 	} else if (xv_get(parent_public, WIN_IS_ROOT))
 	    win->top_level = TRUE;
 	else if (!xv_get(parent_public, XV_IS_SUBTYPE_OF, WINDOW)) {
-	    xv_error(NULL,
+	    xv_error((Xv_object)0,
         	     ERROR_SEVERITY, ERROR_NON_RECOVERABLE,
         	     ERROR_STRING, 
 			XV_MSG("Subwindow owner is not a window\n"),

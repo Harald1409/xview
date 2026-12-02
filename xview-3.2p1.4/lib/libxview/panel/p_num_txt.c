@@ -698,7 +698,7 @@ num_textitem_scroll_itimer_func( item, which )
     Event		event;
  
     if (dp->btn_state & OLGX_INACTIVE)
-        return;
+        return NOTIFY_DONE;
  
     if (dp->btn_state & UP_SELECTED)
     {
@@ -739,6 +739,7 @@ num_textitem_scroll_itimer_func( item, which )
         if (dp->btn_state & DOWN_INACTIVE)
             panel_autoscroll_stop_itimer( item );
     }
+    return NOTIFY_DONE;
 } /* num_textitem_scroll_itimer_func */
 
 

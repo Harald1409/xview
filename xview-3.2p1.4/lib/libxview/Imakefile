@@ -37,5 +37,5 @@ MakeLintLibSubdirs($(SUBDIRS))
 #include <XView.lib>
 
 #ifdef __linux__
-XVIEW_DEPLIBS = $(LDPRELIBS) $(XLIB) -L../../libolgx -lolgx -lutil -lc
+XVIEW_DEPLIBS = $(LDPRELIBS) $(XLIB) -L../../libolgx -lolgx -lutil -lc -ltirpc
 #endif

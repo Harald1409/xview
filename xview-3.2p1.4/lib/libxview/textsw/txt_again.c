@@ -22,12 +22,24 @@ static char     sccsid[] = "@(#)txt_again.c 20.43 93/06/28";
 #if defined SVR4 || defined __linux__
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #endif /* SVR4 */
 
 Pkg_private Es_index textsw_do_input();
 Pkg_private Es_index textsw_do_pending_delete();
 
 static int textsw_string_min_free(string_t *ptr_to_string, int min_free_desired);
+/* Cross-file declarations used by the AGAIN interpreter. */
+Pkg_private void textsw_checkpoint_again();
+Pkg_private void ev_update_chain_display();
+Xv_public void textsw_set_selection();
+Pkg_private int textsw_do_edit();
+Pkg_private int textsw_call_filter();
+Pkg_private int textsw_flush_caches();
+Pkg_private int textsw_match_field_and_normalize();
+Pkg_private int textsw_match_selection_and_normalize();
+Pkg_private void textsw_find_pattern_and_normalize();
+
 
 string_t        null_string = {0, 0, 0};
 
@@ -960,7 +972,7 @@ textsw_get_recorded_x(view)
     int             found_it_already = FALSE;
 
     if (!TXTSW_DO_AGAIN(folio))
-	return;
+	return (result);
     again = &folio->again[0];
     if (TXTSW_STRING_IS_NULL(again)) {
 	return (result);
@@ -1142,7 +1154,7 @@ textsw_do_again(view, x, y)
 		buffer_length = textsw_text_for_replay(again, &buffer);
 		CHECK_ERROR(buffer_length <= 0);
 
-		buffer[buffer_length] = NULL;	/* In case garbage follow */
+		buffer[buffer_length] = '\\0';	/* In case garbage follow */
 		filter_argv = textsw_string_to_argv(buffer);
 		(void) textsw_call_filter(view, filter_argv);
 

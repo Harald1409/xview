@@ -18,9 +18,8 @@ char    kbd_msg[128], ptr_msg[128], but_msg[128];
  *      Get the paint window for the canvas and set the input
  *      mask and the event procedure.
  */
-main(argc, argv)
-int argc;
-char *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame       frame;
     Canvas      canvas;
@@ -29,7 +28,7 @@ char *argv[];
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
     /* Create windows -- base frame and canvas. */
-    frame = (Frame)xv_create(NULL, FRAME, NULL);
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, NULL);
 
     canvas = (Canvas)xv_create(frame, CANVAS,
         XV_WIDTH,               300,
@@ -55,6 +54,7 @@ char *argv[];
 
     /* Start event loop */
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

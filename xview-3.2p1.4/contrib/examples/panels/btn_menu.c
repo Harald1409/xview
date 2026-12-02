@@ -7,9 +7,7 @@
 #include <xview/panel.h>
 #include <xview/openmenu.h>
 
-main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Panel       panel;
@@ -19,11 +17,11 @@ char *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME, NULL);
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, NULL);
     panel = (Panel)xv_create(frame, PANEL, NULL);
 
     /* Create the menu _before_ the panel button */
-    menu = (Menu)xv_create(NULL, MENU,
+    menu = (Menu)xv_create((Xv_opaque)NULL, MENU,
         MENU_NOTIFY_PROC,       menu_proc,
         MENU_STRINGS,           "Yes", "No", "Quit", NULL,
         NULL);

@@ -35,6 +35,14 @@
 #include "virtual.h"
 #include "error.h"
 
+extern void ClientConfigure();
+extern SemanticAction ResolveMouseBinding(Display *, XEvent *, unsigned long);
+extern void RootMenuShow();
+extern Bool KeyMoveVDM(Display *, XEvent *);
+extern void KeyBeep();
+extern void UpdateGlobals();
+extern void ReInitAllUserMenus();
+
 /***************************************************************************
 * global data
 ***************************************************************************/
@@ -197,13 +205,14 @@ eventEnterNotify(dpy, pEvent, winInfo)
 	WinRoot		*winInfo;
 {
         if (pEvent->xcrossing.detail == NotifyNonlinearVirtual)
-            return;
+            return 0;
 
 	ColorWindowCrossing(dpy, pEvent, winInfo);
 
 	if (GRV.FocusFollowsMouse)
 	    NoFocusTakeFocus(dpy, pEvent->xcrossing.time,
 			     winInfo->core.client->scrInfo);
+	return 0;
 }
 
 /* 
@@ -291,7 +300,7 @@ eventMotionNotify(dpy, pEvent, winInfo)
 	int			(*selectFunc)();
 
 	if (!pEvent->xmotion.same_screen)
-	    return;
+	    return 0;
 
 	/* If the user hasn't moved more than the threshold
 	 * amount, break out of here.  REMIND  Also, if we get a 
@@ -304,9 +313,9 @@ eventMotionNotify(dpy, pEvent, winInfo)
 	     GRV.MoveThreshold) &&
 	    (ABS(pEvent->xmotion.y - winInfo->buttonPressEvent.xbutton.y) < 
 	     GRV.MoveThreshold))
-	    return;
+	    return 0;
 	if (pEvent->xmotion.state == 0)
-	   return;
+	   return 0;
 	
 	/*
 	 * On Select: Clear existing selected clients and add new ones
@@ -328,6 +337,7 @@ eventMotionNotify(dpy, pEvent, winInfo)
 	if (selectFunc)
 	    TraceRootBox(dpy, winInfo, &(winInfo->buttonPressEvent),
 			     selectInBox, selectFunc);
+	return 0;
 }
 
 /* 
@@ -343,7 +353,7 @@ eventButtonRelease(dpy, pEvent, winInfo)
 	WinRoot		*winInfo;
 {
 	if (!AllButtonsUp(pEvent))
-	    return;
+	    return 0;
 
 	/*
 	 * This only happens if we did NOT get a motion notify
@@ -358,6 +368,7 @@ eventButtonRelease(dpy, pEvent, winInfo)
 	    SelectionTime = pEvent->xbutton.time;
 	}
 	winInfo->currentAction = ACTION_NONE;
+	return 0;
 }
 		
 /* 
@@ -379,7 +390,7 @@ eventButtonPress(dpy, pEvent, winInfo)
 
 	if (pEvent->xbutton.state & ModMaskMap[MOD_WMGRAB]) {
 	    /* redistribute to child */
-	    if (pEvent->xbutton.subwindow != NULL &&
+	    if (pEvent->xbutton.subwindow != None &&
 		(child = WIGetInfo(pEvent->xbutton.subwindow)) != NULL &&
 		(child->core.kind == WIN_FRAME ||
 		 child->core.kind == WIN_ICON) &&
@@ -389,7 +400,7 @@ eventButtonPress(dpy, pEvent, winInfo)
 		    pEvent->xbutton.time)))
 	    {
 		PropagatePressEventToChild(dpy, pEvent, child);
-		return;
+		return 0;
 	    }
 
 	    /*
@@ -413,6 +424,7 @@ eventButtonPress(dpy, pEvent, winInfo)
 	    	winInfo->currentAction = a;
 	    	break;
 	}
+	return 0;
 }
 
 
@@ -457,9 +469,10 @@ eventPropertyNotify(dpy, pEvent, winInfo)
 	 */
 	if ((pEvent->xproperty.atom != XA_RESOURCE_MANAGER) 
 	     || (pEvent->xproperty.state != PropertyNewValue))
-		return;
+		return 0;
 
 	UpdateGlobals(dpy);
+	return 0;
 }
 
 /*

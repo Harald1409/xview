@@ -17,6 +17,13 @@ static char     sccsid[] = "@(#)windowlayt.c 20.22 93/06/28";
 #include <xview/rect.h>
 #include <xview_private/windowimpl.h>
 
+/* Cross-module window operation declarations. */
+void win_insert();
+void win_remove();
+Xv_private void win_setrect();
+Xv_private void win_getrect();
+
+
 
 /* ARGSUSED */
 /* VARARGS3 */
@@ -28,6 +35,8 @@ window_layout(parent, child, op, d1, d2, d3, d4, d5)
 /* Alpha compatibility, mbuck@debian.org */
 #if defined(__alpha) || defined(__amd64__)
     unsigned long *d1, *d2, *d3, *d4, *d5;
+#else
+    int d1, d2, d3, d4, d5;
 #endif
 {
 
@@ -123,7 +132,7 @@ window_layout(parent, child, op, d1, d2, d3, d4, d5)
 	    (void) sprintf(dummy, 
 		XV_MSG("window layout option (%d) not recognized (window_layout)"),
 			   op);
-	    xv_error(NULL,
+	    xv_error((Xv_object) 0,
 		     ERROR_STRING, dummy,
 		     ERROR_PKG, WINDOW,
 		     0);

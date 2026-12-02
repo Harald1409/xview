@@ -46,6 +46,14 @@
 
 extern unsigned int FindModifierMask();
 
+/* External client, menu, help, and event-binding operations. */
+extern void ClientFront(Client *);
+extern void VisitPinnedMenuClients();
+extern int ShowHelpWindow(int, int, int, char *);
+extern SemanticAction FindKeyboardAction(Display *, XEvent *);
+extern void KeyBeep(Display *, XEvent *);
+extern SemanticAction ResolveMouseBinding(Display *, XEvent *, unsigned long);
+
 /* Locals */
 static XEvent lastPress;
 static int  lastX, lastY, minX;

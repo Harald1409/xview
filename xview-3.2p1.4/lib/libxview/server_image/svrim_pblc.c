@@ -30,6 +30,15 @@ static char     sccsid[] = "@(#)svrim_pblc.c 20.63 93/06/28";
 #include <xview_private/svrim_impl.h>
 #include <X11/Xutil.h>
 
+Xv_private int xv_set_embedding_data(Xv_opaque, Xv_opaque);
+Xv_private Pixrect *xv_mem_point(int, int, int, short *);
+Xv_private int xv_rop_mpr_internal(
+    Display *, Drawable, GC,
+    int, int, int, int,
+    Xv_opaque, int, int,
+    Xv_Drawable_info *, short);
+
+
 
 Xv_private_data struct pixrectops server_image_ops = {
     server_image_rop,
@@ -67,7 +76,7 @@ server_image_create_internal(parent, server_image_public, avlist, offset_ptr)
 	(Xv_opaque) xv_alloc(Server_image_info);
 
     if (!(server_image = SERVER_IMAGE_PRIVATE(server_image_public))) {
-	xv_error(NULL,
+	xv_error(0,
 		 ERROR_STRING, 
 		 XV_MSG("Server image alloc failed"),
 		 ERROR_PKG, SERVER_IMAGE,
@@ -77,7 +86,7 @@ server_image_create_internal(parent, server_image_public, avlist, offset_ptr)
     server_image->public_self = (Xv_opaque) rpr;
     screen = server_image->screen = (parent ? parent : xv_default_screen);
     server_image->save_pixmap = FALSE;
-    *offset_ptr = xv_set_embedding_data(rpr, server_image_public);
+    *offset_ptr = xv_set_embedding_data((Xv_opaque) rpr, server_image_public);
 
     rpr->pr_ops = &server_image_ops;
     rpr->pr_depth = SERVER_IMAGE_DEFAULT_DEPTH;
@@ -128,7 +137,7 @@ server_image_create_internal(parent, server_image_public, avlist, offset_ptr)
 			free( ct_file );
 #endif /* OW_I18N */
 		if (status != BitmapSuccess) {
-		    xv_error(NULL,
+		    xv_error(0,
 			ERROR_STRING, 
 			XV_MSG("SERVER_IMAGE_BITMAP_FILE: Server image creation failed"),
 			ERROR_PKG, SERVER_IMAGE,
@@ -219,7 +228,7 @@ server_image_set_internal(server_image_public, avlist)
 
 	      	    if (XGetGeometry(display, (Drawable)attrs[1], &root, &x, &y,
 			&width, &height, &border_width, &depth) == 0) { 
-		        xv_error(NULL,
+		        xv_error(0,
 		      	    ERROR_STRING,
 		      	        XV_MSG("SERVER_IMAGE_PIXMAP: Unable to get geometry"),
 		      	    ERROR_PKG, SERVER_IMAGE,
@@ -272,12 +281,12 @@ server_image_set_internal(server_image_public, avlist)
 					  XV_AUTO_CREATE, FALSE,
 					  CMS_NAME, (char *) attrs[1], 
 					  NULL);
-		if (info->cms == NULL) {
+		if (info->cms == 0) {
 		    char            error[60];
 		    sprintf(error, 
 			XV_MSG("Colormap segment %s not found"), 
 			(char *) attrs[1]);
-		    xv_error(NULL,
+		    xv_error(0,
 			     ERROR_STRING, error,
 			     ERROR_PKG, SERVER_IMAGE,
 			     0);
@@ -318,7 +327,7 @@ server_image_set_internal(server_image_public, avlist)
 		XCreatePixmap(display,
 		    xv_get(xv_get(screen, XV_ROOT), XV_XID),
 		    rpr->pr_size.x, rpr->pr_size.y, rpr->pr_depth))) {
-	    		xv_error(NULL,
+	    		xv_error(0,
 		     	    ERROR_STRING,
 			    XV_MSG("Server Image creation failed"),
 		     	    ERROR_PKG, SERVER_IMAGE,
@@ -330,7 +339,7 @@ server_image_set_internal(server_image_public, avlist)
 	xv_visual(info) = (Screen_visual *)xv_get(screen,
 	    SCREEN_IMAGE_VISUAL, xv_xid(info), rpr->pr_depth);
 	xv_plane_mask(info) = ~0;
-	if (xv_cms(info) == NULL) {
+	if (xv_cms(info) == 0) {
 	    xv_cms(info) = (Cms) xv_get(screen, SCREEN_DEFAULT_CMS);
 	    xv_bg(info) = xv_is_bitmap(info) ? 0 : 
 				xv_get(info->cms, CMS_BACKGROUND_PIXEL);
@@ -342,7 +351,7 @@ server_image_set_internal(server_image_public, avlist)
     if ((new_bits == TRUE) || (new_x_bits == TRUE)) {
 	Pixrect        *pr;
 
-	if (xv_cms(info) == NULL) {
+	if (xv_cms(info) == 0) {
 	    xv_cms(info) = (Cms) xv_get(screen, SCREEN_DEFAULT_CMS);
 	    xv_bg(info) = xv_is_bitmap(info) ? 0 : 
 				xv_get(info->cms, CMS_BACKGROUND_PIXEL);
@@ -351,7 +360,7 @@ server_image_set_internal(server_image_public, avlist)
 	}
 
 	pr = (Pixrect *) xv_mem_point(rpr->pr_width, rpr->pr_height,
-				rpr->pr_depth, rpr->pr_data);
+				rpr->pr_depth, (short *) rpr->pr_data);
 	xv_set_gc_op(xv_display(info), info,
 	    	xv_gc(server_image_public, info), PIX_SRC,
 		XV_USE_CMS_FG, XV_DEFAULT_FG_BG);
@@ -361,7 +370,7 @@ server_image_set_internal(server_image_public, avlist)
 
 	xv_rop_mpr_internal(xv_display(info), xv_xid(info),
 	    xv_gc(server_image_public, info), 0, 0, rpr->pr_width,
-	    rpr->pr_height, pr, 0, 0, info,
+	    rpr->pr_height, (Xv_opaque) pr, 0, 0, info,
 	    (new_bits == TRUE) ? TRUE : FALSE);
 
 	xv_free((char *) pr);

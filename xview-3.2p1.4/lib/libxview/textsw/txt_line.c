@@ -46,6 +46,10 @@ Pkg_private Panel_item sel_line_panel_items[];
 
 Pkg_private Textsw_view_handle text_view_frm_p_itm();
 Pkg_private Xv_Window frame_from_panel_item();
+Pkg_private void ev_find_in_esh();
+Pkg_private void textsw_possibly_normalize_and_set_selection();
+Pkg_private int textsw_get_selection();
+
 
 /*ARGSUSED*/
 static int
@@ -126,7 +130,7 @@ create_sel_line_items(panel, view)
     CHAR            line_number[MAX_STR_LENGTH];
     int             dummy;
 
-    line_number[0] = NULL;
+    line_number[0] = '\0';
     (void) textsw_get_selection(view, &dummy, &dummy, line_number, MAX_STR_LENGTH);
 
     sel_line_panel_items[(int) SEL_LINE_NUMBER_ITEM] =

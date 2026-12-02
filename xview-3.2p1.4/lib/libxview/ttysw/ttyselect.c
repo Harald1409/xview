@@ -14,6 +14,7 @@ static char     sccsid[] = "@(#)ttyselect.c 20.47 93/06/29";
 #include <stdio.h>
 #include <ctype.h>
 #include <sys/types.h>
+#include <sys/stat.h>
 #include <sys/file.h>
 #include <sys/time.h>
 #ifndef XVIEW_USE_INSECURE_TMPFILES
@@ -113,7 +114,11 @@ static char    *ttysel_filename = "/tmp/ttyselection";
 static char    ttysel_filename[MAXNAMLEN];
 #endif
 
-static ttysel_resynch(struct ttysubwindow *ttysw, Seln_function_buffer *buffer);
+static void ttysel_resynch(struct ttysubwindow *ttysw, Seln_function_buffer *buffer);
+extern int selection_set();
+extern int selection_get();
+Xv_public char *xv_getlogindir();
+
 
 /* static */ int
 ttysw_is_seln_nonzero(ttysw, rank)
@@ -1963,7 +1968,7 @@ ttysel_copy_in(buffer)
 }
 #endif  /* OW_I18N */
 
-static
+static void
 ttysel_resynch(ttysw, buffer)
     register struct ttysubwindow *ttysw;
     register Seln_function_buffer *buffer;

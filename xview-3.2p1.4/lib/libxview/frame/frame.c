@@ -16,6 +16,9 @@ static char     sccsid[] = "@(#)frame.c 20.73 93/06/28";
 #include <xview/server.h>
 #include <xview_private/draw_impl.h>
 #include <xview_private/windowimpl.h>
+#include <xview_private/scrn_impl.h>
+
+extern void xv_usage();
 
 Xv_private void
 frame_cmdline_help(name)

@@ -15,6 +15,12 @@ static char     sccsid[] = "@(#)fm_geom.c 20.31 93/06/28";
 #include <xview/font.h>
 #include <pixrect/pixfont.h>
 
+/* Window geometry functions implemented in other modules. */
+Xv_private void win_getrect(Xv_object window, Rect *rect);
+Xv_private void win_get_outer_rect(Xv_object window, Rect *rect);
+Xv_private void window_outer_to_innerrect(Xv_Window window, Rect *rect);
+
+
 /* OPEN LOOK footer sizes */
 /* Pre-subtracted 3 for the size of the resize handle */
 #define FRAME_FOOTER_SMALL_HEIGHT	17

@@ -29,6 +29,19 @@ Pkg_private Es_index 	ev_resolve_xy();
 Pkg_private void     	ev_make_visible();
 Pkg_private Seln_rank 	textsw_acquire_seln();
 Pkg_private void	textsw_not_visible_normalize();
+Pkg_private int ev_xy_in_view();
+Pkg_private void ev_find_in_esh();
+Pkg_private void ev_set_start();
+Pkg_private void textsw_free_again();
+Pkg_private void ev_clear_selection();
+Pkg_private int ev_get_selection();
+Pkg_private void textsw_move_caret();
+Pkg_private unsigned ev_span();
+Pkg_private Es_index ev_considered_for_line();
+Pkg_private Es_index ev_index_for_line();
+Pkg_private int textsw_flush_caches();
+Pkg_private int textsw_func_selection_internal();
+
 Xv_public   void	textsw_set_selection();
 #ifdef OW_I18N
 Xv_public   void	textsw_set_selection_wcs();
@@ -143,7 +156,7 @@ textsw_normalize_internal(
     CHAR            newline_str[2];
     
     newline_str[0] = '\n';
-    newline_str[1] = NULL;
+    newline_str[1] = '\0';
 
     if (flags & TXTSW_NI_NOT_IF_IN_VIEW) {
 	switch (ev_xy_in_view(view->e_view, first, &lt_index, &rect)) {
@@ -588,7 +601,7 @@ textsw_mouseless_select_event(view, ie, arg)
 	return is_select_event;
 }
 
-static int
+static void
 update_selection(view, ie)
     Textsw_view_handle view;
     register Event *ie;
@@ -799,7 +812,7 @@ Do_Update:
     ASSERT(allock());
 }
 
-Pkg_private
+Pkg_private void
 textsw_start_seln_tracking(view, ie)
     Textsw_view_handle view;
     register Event *ie;
@@ -1125,6 +1138,7 @@ textsw_get_selection_as_string(folio, type, buf, buf_max_len)
     unsigned        type;
     CHAR           *buf;
 
+    int             buf_max_len;
 {
     Textsw_selection_object selection;
     int             result;

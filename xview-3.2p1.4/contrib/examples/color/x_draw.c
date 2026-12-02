@@ -25,9 +25,8 @@ unsigned long *colors; /* the color table */
  * data to new cms -- use either static or dynamic cms depending
  * on -dynamic command line switch.
  */
-main(argc, argv)
-int     argc;
-char    *argv[];
+int
+main(int argc, char *argv[])
 {
     static unsigned char stipple_bits[] = {0xAA, 0xAA, 0x55, 0x55};
     static Xv_singlecolor cms_colors[] = {
@@ -55,13 +54,13 @@ char    *argv[];
     if (*++argv && !strcmp(*argv, "-dynamic"))
         use_dynamic = TRUE;
 
-    frame = xv_create(NULL,FRAME,
+    frame = xv_create((Xv_opaque)NULL,FRAME,
         FRAME_LABEL,    "xv_canvas_x_draw",
         XV_WIDTH,       400,
         XV_HEIGHT,      300,
         NULL);
 
-    cms = xv_create(NULL, CMS,
+    cms = xv_create((Xv_opaque)NULL, CMS,
         CMS_SIZE,       7,
         CMS_TYPE,       use_dynamic? XV_DYNAMIC_CMS : XV_STATIC_CMS,
         CMS_COLORS,     cms_colors,
@@ -97,6 +96,7 @@ char    *argv[];
 
     /* Start event loop */
     xv_main_loop(frame);
+    return 0;
 }
 
 /*

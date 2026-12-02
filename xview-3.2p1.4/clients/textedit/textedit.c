@@ -17,13 +17,16 @@ static char sccsid[] = "@(#)textedit.c 15.50 90/05/22";
 
 #include <fcntl.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <strings.h>
+#include <unistd.h>
 #include <X11/X.h>
 #include <xview/defaults.h>
 #include <xview/font.h>
 #include <xview/notice.h>
 #include <xview/frame.h>
 #include <xview/xview.h>
+#include <xview/dragdrop.h>
 #include <xview/scrollbar.h>
 #include <xview/text.h>
 #include <xview/panel.h>
@@ -45,6 +48,9 @@ char	*getwd();
 char *sprintf();
 #endif
 void	frame_cmdline_help();
+void textedit_main(int, char **);
+long textsw_get_from_defaults(Attr_attribute);
+extern char *xv_getlogindir(void);
 static int		off();
 static Notify_value	mysigproc();
 /*
@@ -117,7 +123,7 @@ static char	*option_names[] = {
 #define OPTION_EDIT_LOG_WRAPS_AT	(1<<15)
 #endif
 
-static die(char *msg1,char *msg2,char *msg3);
+static void die(char *msg1, char *msg2, char *msg3);
 
 #ifdef TEXTEDIT_HELP_STRING
 static char	*help_msg()
@@ -206,7 +212,7 @@ Notify_event_type       type;
 	   	   then abort the load. */
 
 		if (edited)
-			alert_result = (int) notice_prompt(base_frame, &event,
+			alert_result = (int) notice_prompt(base_frame,event,
 				NOTICE_MESSAGE_STRINGS,
 				"Your file has been edited.",
 				"Do you wish to discard these edits?",
@@ -224,7 +230,7 @@ Notify_event_type       type;
 			s_p = document_name;
 			while (*s_p && (*s_p != '\t'))
 				s_p++;
-			*s_p = NULL;
+			*s_p = '\0';
 	
                 	xv_set(textsw, 
 				TEXTSW_FILE, document_name, 
@@ -237,10 +243,10 @@ Notify_event_type       type;
                 return(NOTIFY_DONE);
         }
 
-        return notify_next_event_func(window, event, arg, type);
+        return notify_next_event_func(window, (Notify_event)event, arg, type);
 }
 	
-static
+static void
 set_name_frame(textsw_local, attributes)
 	Textsw		 textsw_local;
 	Attr_avlist	 attributes;
@@ -269,7 +275,7 @@ set_name_frame(textsw_local, attributes)
 		attr_string = (char *)attrs[1];
 		switch (attr_string[0]) {
 		  case '/':
-		    (void)strcpy(current_directory, attrs[1]);
+		    (void)strcpy(current_directory, (char *)attrs[1]);
 		    break;
 		  case '.':
 		    if (attr_string[1] != '\0')
@@ -279,7 +285,7 @@ set_name_frame(textsw_local, attributes)
 		    break;
 		  default:
 		    (void)strcat(current_directory, "/");
-		    (void)strcat(current_directory, attrs[1]);
+		    (void)strcat(current_directory, (char *)attrs[1]);
 		    break;
 		}
 		ATTR_CONSUME(*attrs);
@@ -291,17 +297,17 @@ set_name_frame(textsw_local, attributes)
 		ATTR_CONSUME(*attrs);
 		break;
 	      case TEXTSW_ACTION_LOADED_FILE:
-		(void)strcpy(current_filename, attrs[1]);
+		(void)strcpy(current_filename, (char *)attrs[1]);
 		edited = read_only = 0;
 		goto Update_icon_text;
 	      case TEXTSW_ACTION_EDITED_FILE:
 		edited = 1;
 		*ptr++ = '>';
 Update_icon_text:
-		len = (strlen(attrs[1]) > sizeof(icon_text) - 2) ?
-		    sizeof(icon_text) - 2 : strlen(attrs[1]);
+		len = (strlen((char *)attrs[1]) > sizeof(icon_text) - 2) ?
+		    sizeof(icon_text) - 2 : strlen((char *)attrs[1]);
 		    /* need 1 char for edit/not, 1 for null */
-		(void)strncpy(ptr, attrs[1], len); ptr[len] = '\0';
+		(void)strncpy(ptr, (char *)attrs[1], len); ptr[len] = '\0';
 		(void)strcpy(ptr, base_name(ptr));	/* strip path */
 		ATTR_CONSUME(*attrs);
 		break;
@@ -333,12 +339,12 @@ Update_icon_text:
 			(char *) xv_get(edit_icon, XV_LABEL) : icon_text;
 		
 		/* adjust icon text top/height to match font height */
-		text_rect.r_height = xv_get(font, FONT_DEFAULT_CHAR_HEIGHT);
+		text_rect.r_height = xv_get((Xv_opaque)font, FONT_DEFAULT_CHAR_HEIGHT);
 		text_rect.r_top =
 		    icon_rect->r_height - (text_rect.r_height + 2);
 
 		/* center the icon text */
-		text_rect.r_width = strlen(ptr)*(xv_get(font, FONT_DEFAULT_CHAR_WIDTH));
+		text_rect.r_width = strlen(ptr)*(xv_get((Xv_opaque)font, FONT_DEFAULT_CHAR_WIDTH));
 		if (text_rect.r_width > icon_rect->r_width)
 		    text_rect.r_width = icon_rect->r_width;
 		text_rect.r_left = (icon_rect->r_width-text_rect.r_width)/2;
@@ -380,7 +386,7 @@ button_notify_proc(item, event)
         }
 }
 
-static
+static void
 textsw_split_proc(origview, newview, pos)
 
 Xv_Window	origview;
@@ -405,6 +411,7 @@ my_frame_help(name)
 }
 
 #if	(defined(STANDALONE) || defined(DEBUG) || defined(GPROF))
+int
 main(argc, argv)
 	int	  argc;
 	char	**argv;
@@ -423,6 +430,7 @@ main(argc, argv)
 }
 #endif	/* (defined(STANDALONE) || defined(DEBUG) || defined(GPROF)) */
 
+void
 textedit_main(argc, argv)
 	int	  argc;
 	char	**argv;
@@ -1025,7 +1033,7 @@ Die:
 /*
  * Misc. utilities
  */
-static
+static void
 die(msg1, msg2, msg3)
 	char	*msg1, *msg2, *msg3;
 {

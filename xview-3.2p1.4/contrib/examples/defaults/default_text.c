@@ -7,8 +7,8 @@
 #include <xview/defaults.h>
 #include <xview/textsw.h>
 
-main(argc, argv)
-char *argv[];
+int
+main(int argc, char *argv[])
 {
     Frame       frame;
     Xv_Font     font;
@@ -16,7 +16,7 @@ char *argv[];
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    frame = (Frame)xv_create(NULL, FRAME, NULL);
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME, NULL);
 
     name = defaults_get_string("textsw.font","Textsw.Font", "fixed"),
     font = xv_find(frame, FONT,
@@ -31,4 +31,5 @@ char *argv[];
 
     window_fit(frame);
     xv_main_loop(frame);
+    return 0;
 }

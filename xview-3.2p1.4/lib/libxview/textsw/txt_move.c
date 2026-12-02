@@ -56,6 +56,15 @@ static char     sccsid[] = "@(#)txt_move.c 20.91 93/06/28";
 static int dnd_data_key = 0; /* XXX: Don't do this at home kids. */
 static int dnd_view_key = 0; 
 static int DndConvertProc();
+Xv_public void textsw_set_selection();
+Pkg_private int ev_delete_span();
+Pkg_private void ev_check_insert_visibility();
+Pkg_private int ev_check_cached_pos_info();
+Pkg_private int textsw_inform_seln_svc();
+Pkg_private int textsw_get_selection_as_string();
+Pkg_private int xv_do_move();
+Pkg_private int textsw_do_duplicate();
+
 
 Pkg_private Es_handle textsw_esh_for_span();
 Pkg_private Es_index ev_resolve_xy();
@@ -83,7 +92,7 @@ Pkg_private	void
 textsw_save_selection(folio)
     Textsw_folio    folio;
 {
-    static          repeat_call;
+    static int      repeat_call;
 
     if (!repeat_call) {
 	(void) ev_get_selection(folio->views,
@@ -381,7 +390,7 @@ xv_do_move(view, ie)
 
     /* don't do anything if destination is within selection */
     if (pos >= first && pos <= last_plus_one)
-	return;
+	return (0);
 
     original_pos = pos;
 
@@ -425,7 +434,7 @@ xv_do_move(view, ie)
 	    /* reset selection to original span */
 	    textsw_set_selection_i18n(textsw,
 				      pos + 1, pos + sel_len, EV_SEL_PRIMARY);
-	    return;
+	    return (0);
 	}
     } else {
 	if (buf[0] == ' ') {
@@ -439,7 +448,7 @@ xv_do_move(view, ie)
 				      pos, pos + sel_len - 1, EV_SEL_PRIMARY);
 	    /* correct insertion point */
 	    xv_set(textsw, TEXTSW_INSERTION_POINT_I18N, pos + sel_len - 1, 0);
-	    return;
+	    return (0);
 	}
     }
     if (buf[1] == '.' ||
@@ -455,13 +464,13 @@ xv_do_move(view, ie)
 	/* reset selection to original span */
 	textsw_set_selection_i18n(textsw,
 				  pos + 1, pos + sel_len, EV_SEL_PRIMARY);
-	return;
+	return (0);
     } else {
 	/* don't add any spaces */
 	textsw_insert_i18n(textsw, sel, sel_len);
 	/* reset selection to original span */
 	textsw_set_selection_i18n(textsw, pos, pos + sel_len, EV_SEL_PRIMARY);
-	return;
+	return (0);
     }
 }
 
@@ -491,7 +500,7 @@ textsw_do_duplicate(view, ie)
 	    /* reset selection to original span */
 	    textsw_set_selection_i18n(textsw, position + 1,
 				      position + STRLEN(buf), EV_SEL_PRIMARY);
-	    return;
+	    return (0);
 	}
     } else {
 	xv_get(textsw, TEXTSW_CONTENTS_I18N, position - 1, buf, 1);
@@ -506,7 +515,7 @@ textsw_do_duplicate(view, ie)
 				position + STRLEN(buf) - 1, EV_SEL_PRIMARY);
 	    xv_set(textsw, TEXTSW_INSERTION_POINT_I18N,
 		   position + STRLEN(buf) - 1, 0);
-	    return;
+	    return (0);
 	}
     }
 
@@ -522,7 +531,7 @@ textsw_do_duplicate(view, ie)
 	/* reset selection to original span */
 	textsw_set_selection_i18n(textsw, position + 1,
 				  position + STRLEN(buf), EV_SEL_PRIMARY);
-	return;
+	return (0);
     } else {
 	/* don't add any spaces */
 	textsw_get_selection_as_string(folio, EV_SEL_PRIMARY, buf, 1024);
@@ -530,7 +539,7 @@ textsw_do_duplicate(view, ie)
 	/* reset selection to original span */
 	textsw_set_selection_i18n(textsw, position,
 				  position + STRLEN(buf), EV_SEL_PRIMARY);
-	return;
+	return (0);
     }
 }
 
@@ -707,7 +716,7 @@ DndConvertProc(dnd, type, data, length, format)
 	xv_destroy_safe(dnd);
 	*format = 32;
 	*length = 0;
-	*data = NULL;
+	*data = 0;
         *type = (Atom)xv_get(server, SERVER_ATOM, "NULL");
         return(True);
     } else if (*type == (Atom)xv_get(server, SERVER_ATOM, "DELETE")) {
@@ -732,7 +741,7 @@ DndConvertProc(dnd, type, data, length, format)
 	}
         *format = 32;
         *length = 0;
-        *data = NULL;
+        *data = 0;
         *type = (Atom)xv_get(server, SERVER_ATOM, "NULL");
         return(True);
     } else if (*type == (Atom)xv_get(server, SERVER_ATOM,
@@ -777,7 +786,7 @@ DndConvertProc(dnd, type, data, length, format)
  * ACTION_DRAG_MOVE is a result of XSendEvent called by the subwindow that
  * originally sees the button-down that starts the drag move
  */
-Pkg_private
+Pkg_private void
 textsw_do_remote_drag_copy_move(view, ie, is_copy)
     register Textsw_view_handle  view;
     Event          		*ie;

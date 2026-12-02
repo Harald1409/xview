@@ -10,6 +10,7 @@ static char     sccsid[] = "@(#)cnvs_input.c 20.62 93/06/28";
  *	file for terms of the license.
  */
 
+#define xview_other_rl_funcs
 #include <xview_private/cnvs_impl.h>
 #include <xview/canvas.h>
 #include <xview/frame.h>
@@ -17,6 +18,8 @@ static char     sccsid[] = "@(#)cnvs_input.c 20.62 93/06/28";
 #include <xview/scrollbar.h>
 #include <xview/xv_xrect.h>
 #include <xview_private/draw_impl.h>
+#include <xview/win_notify.h>
+#include "../help/help.h"
 #ifdef OW_I18N
 #include <xview/xv_i18n.h>
 #endif /*OW_I18N*/
@@ -28,6 +31,8 @@ Xv_private Xv_xrectlist *screen_get_clip_rects();
 Xv_private int server_get_fullscreen();
 
 extern Rectlist *win_get_damage();
+Xv_private int win_convert_to_x_rectlist();
+Pkg_private void canvas_inform_repaint();
 
 static void canvas_clear_damage();
 static void canvas_inform_resize();
@@ -361,7 +366,7 @@ canvas_inform_resize(canvas)
 /*
  * tell the client to repaint the paint window.
  */
-Pkg_private
+Pkg_private void
 canvas_inform_repaint(canvas, paint_window)
     Canvas_info    *canvas;
     Xv_Window       paint_window;

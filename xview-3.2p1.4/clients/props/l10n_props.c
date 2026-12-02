@@ -18,6 +18,9 @@ static char *sccsid = "@(#)l10n_props.c 1.6 91/09/14";
 #include "props.h"	
 #include "l10n_props.h"
 
+int l10n_config_read(char *, char *, l10n_config_list_t *);
+void l10n_set_client_data(Panel_item, l10n_config_list_t *, Panel_item, Description *);
+
 #ifdef SYSV
 #define bcopy(a,b,c) memmove(b,a,c)
 #endif
@@ -53,23 +56,23 @@ static wchar_t	_wcs_numeric_format[] =
 #define	CLASS_NAME_LEN	20
 l10n_config_list_t	l10n_config_basic_setting[] = {
 #define	BASIC_SETTING		0
-{_wcs_basic_setting,	"basicLocale",	D_string, NULL},
+{_wcs_basic_setting,	"basicLocale",	D_string, 0},
 
 {0},
 };
 
 l10n_config_list_t	l10n_config_initial_specific_setting[] = {
 #define	INPUT_LANGUAGE		0
-{_wcs_input_language,	"inputLang", 	D_string, NULL},
+{_wcs_input_language,	"inputLang", 	D_string, 0},
 
 #define	DISPLAY_LANGUAGE	1
-{_wcs_display_language, "displayLang",	D_string, NULL},
+{_wcs_display_language, "displayLang",	D_string, 0},
 
 #define	TIME_FORMAT		2
-{_wcs_time_format,	"timeFormat",	D_string, NULL},
+{_wcs_time_format,	"timeFormat",	D_string, 0},
 
 #define	NUMERIC_FORMAT		3
-{_wcs_numeric_format,	"numeric",	D_string, NULL},
+{_wcs_numeric_format,	"numeric",	D_string, 0},
 
 #define	SS_CATEGORY		4
 {0}
@@ -79,24 +82,24 @@ l10n_config_list_t	l10n_config_initial_specific_setting[] = {
 #define	CLASS_NAME_LEN	20
 l10n_config_list_t	l10n_config_basic_setting[] = {
 #define	BASIC_SETTING		0
-{"basic_setting",	"basicLocale",	D_string, NULL},
+{"basic_setting",	"basicLocale",	D_string, 0},
 
 {0},
 };
 
 l10n_config_list_t	l10n_config_initial_specific_setting[] = {
 #define	INPUT_LANGUAGE		0
-{"input_language",	"inputLang", 	D_string, NULL},
+{"input_language",	"inputLang", 	D_string, 0},
 
 #define	DISPLAY_LANGUAGE	1
-{"display_language", "displayLang",	D_string, NULL},
+{"display_language", "displayLang",	D_string, 0},
 
 #define	TIME_FORMAT		2
-{"time_format",	"timeFormat",	D_string, NULL},
+{"time_format",	"timeFormat",	D_string, 0},
 
 
 #define	NUMERIC_FORMAT		3
-{"numeric_format",	"numeric",	D_string, NULL},
+{"numeric_format",	"numeric",	D_string, 0},
 
 #define	SS_CATEGORY		4
 {0}
@@ -112,7 +115,7 @@ static char			lc_messages[LOCALE_NAME_LEN];
 
 static l10n_config_list_item_t	*l10n_config_slot2ptr();
 static int			l10n_ss_setup();
-static				l10n_set_choice();
+static void l10n_set_choice();
 
 Panel_item	l10n_bs, l10n_ss, l10n_ss_display_language,
 		l10n_ss_input_language, l10n_ss_time_format,
@@ -172,7 +175,7 @@ display:
 	return(1);
 }
 
-static
+static void
 l10n_set_choice(pi, list, xrdb_default)
 	Panel_item		pi;
 	l10n_config_list_t	*list;
@@ -231,6 +234,7 @@ l10n_set_choice(pi, list, xrdb_default)
 		
 }
 
+void
 reset_localization()
 {
 
@@ -370,6 +374,7 @@ l10n_ss_il_supplement_notify(item, event)
 }
 
 
+void
 l10n_set_client_data(p_item, l10n_list, msg_item, client_data)
    	Panel_item		p_item;
    	l10n_config_list_t	*l10n_list;

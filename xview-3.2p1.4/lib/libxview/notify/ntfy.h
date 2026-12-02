@@ -15,18 +15,6 @@
 #ifndef	NTFY_DEFINED
 #define	NTFY_DEFINED
 
-#if defined(__linux__) && defined(__GLIBC__)
-/* sigisemptyset gets prototyped in /usr/include/signal.h iff __USE_GNU is
- * defined. So we only prototype it ourselves if __USE_GNU isn't defined.
- * I'd prefer a cleaner solution, but I can't think of one at the moment :-(
- *
- * martin.buck@bigfoot.com
- */
-#ifndef __USE_GNU
-#include <signal.h>
-extern int sigisemptyset(const sigset_t *);
-#endif
-#endif
 
 #include <sys/types.h>
 #include <xview_private/ultrix_cpt.h>
@@ -204,7 +192,12 @@ extern	sigset_t ntfy_sigs_delayed;/* Bit mask of signals received while in
 
 #if defined(__linux__) && defined(__GLIBC__)
 /* martin.buck@bigfoot.com */
-#define sigisempty(s) sigisemptyset(s)
+#define sigisempty(s) ({ \
+    int _sig, _empty = 1; \
+    for (_sig = 1; _sig < NSIG; _sig++) \
+        if (sigismember((s), _sig) == 1) { _empty = 0; break; } \
+    _empty; \
+})
 #else
 #ifdef SVR4
 #define sigisempty(s)   (!(((s)->__sigbits[0]) | ((s)->__sigbits[1])   \
@@ -351,6 +344,9 @@ extern	NTFY_CONDITION *ntfy_new_condition();/* Creates condition if can't find.
 #define	NTFY_USE_DATA		1	/* Use_data flag value */
 #define	NTFY_IGNORE_DATA	0	/* Use_data flag value */
 
+void ntfy_add_to_table(NTFY_CLIENT *, NTFY_CONDITION *, int);
+void ntfy_remove_from_table(NTFY_CLIENT *, NTFY_CONDITION *);
+void ntfy_remove_from_table(NTFY_CLIENT *, NTFY_CONDITION *);
 extern	void ntfy_unset_condition();	/* Removes condition from client if
 					   condition->function is null &
 					   client from client_list if no

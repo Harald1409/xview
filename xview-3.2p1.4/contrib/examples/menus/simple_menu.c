@@ -11,15 +11,15 @@
 #define SCROLLBAR_KEY   100
 #define MENU_KEY        200
 
-main(argc,argv)
-int     argc;
-char    *argv[];
+void menu_notify_proc(Menu menu, Menu_item menu_item);
+void pw_event_proc(Xv_Window canvas_pw, Event *event);
+
+int main(int argc, char *argv[])
 {
     Frame       frame;
     Canvas      canvas;
     Scrollbar   scrollbar;
     Menu        menu;
-    void        menu_notify_proc(), pw_event_proc();
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
@@ -27,7 +27,7 @@ char    *argv[];
      *  Create a frame, canvas and menu.
      *  A canvas receives input in its canvas_paint_window().
      */
-    frame = (Frame)xv_create(NULL, FRAME,
+    frame = (Frame)xv_create((Xv_opaque)NULL, FRAME,
         FRAME_LABEL,    argv[0],
         NULL);
     canvas = (Canvas)xv_create(frame, CANVAS,
@@ -38,7 +38,7 @@ char    *argv[];
         SCROLLBAR_DIRECTION,    SCROLLBAR_VERTICAL,
         NULL);
 
-    menu = (Menu)xv_create(NULL, MENU,
+    menu = (Menu)xv_create((Xv_opaque)NULL, MENU,
         MENU_TITLE_ITEM,        "Scrollbar",
         MENU_STRINGS,           "On", "Off", NULL,
         MENU_NOTIFY_PROC,       menu_notify_proc,
@@ -52,16 +52,14 @@ char    *argv[];
 
     window_fit(frame);
     window_main_loop(frame);
+    return 0;
 }
 
 /*
  * menu_notify_proc - toggle the display of the scrollbar
  * based on which menu item was chosen.
  */
-void
-menu_notify_proc(menu, menu_item)
-Menu menu;
-Menu_item menu_item;
+void menu_notify_proc(Menu menu, Menu_item menu_item)
 {
     char *menu_choice = (char *)xv_get(menu_item, MENU_STRING);
     int show_it = !strcmp(menu_choice, "On");
@@ -74,10 +72,7 @@ Menu_item menu_item;
 /*
  * Call menu_show() to display menu.
  */
-void
-pw_event_proc(canvas_pw, event)
-Xv_Window       canvas_pw;
-Event *event;
+void pw_event_proc(Xv_Window canvas_pw, Event *event)
 {
     if (event_action(event) == ACTION_MENU && event_is_down(event)) {
         Menu menu = (Menu)xv_get(canvas_pw, XV_KEY_DATA, MENU_KEY);

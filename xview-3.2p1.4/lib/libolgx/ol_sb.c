@@ -212,6 +212,7 @@ void
 olgx_draw_elevator(info, win, x, y, state)
     Graphics_info  *info;
     Window          win;
+    int             x, y;
     int             state;
 {
     char            string[2];
