@@ -55,8 +55,51 @@ For a list of recent changes, run `git log -p`
 
 The recommended build method is to build the Debian binary packages.
 
-See [INSTALL.TXT](INSTALL.TXT) for the required build dependencies,
-build commands and package output.
+1. Install the build prerequisites:
+
+   ```bash
+   sudo apt update
+   sudo apt install build-essential dpkg-dev debhelper bison flex libfl-dev ed libncurses-dev libx11-dev libxt-dev libxext-dev libxpm-dev libtirpc-dev xutils-dev
+   ```
+
+2. Create a projects directory and enter it:
+
+   ```bash
+   mkdir -p ~/Projects
+   cd ~/Projects
+   ```
+
+3. Clone this repository:
+
+   ```bash
+   git clone https://github.com/Harald1409/xview.git
+   ```
+
+4. Enter the XView source directory:
+
+   ```bash
+   cd ~/Projects/xview/xview-3.2p1.4
+   ```
+
+5. Build the Debian packages:
+
+   ```bash
+   dpkg-buildpackage -us -uc -b
+   ```
+
+6. Return to the project directory:
+
+   ```bash
+   cd ~/Projects/xview
+   ```
+
+7. Install the generated Debian packages:
+
+   ```bash
+   sudo apt -y install ./*.deb
+   ```
+
+For additional build details, see [INSTALL.TXT](INSTALL.TXT).
 
 The packages have been built and tested on Debian GNU/Linux 13
 (trixie), 32-bit ARMhf, running on a Raspberry Pi Zero W.

@@ -1,6 +1,14 @@
 XView / OLvWM - Debian Package Build Instructions
 ==================================================
 
+Build prerequisites
+-------------------
+
+Install the required build tools and development libraries:
+
+    sudo apt update
+    sudo apt install build-essential dpkg-dev debhelper bison flex libfl-dev ed libncurses-dev libx11-dev libxt-dev libxext-dev libxpm-dev libtirpc-dev xutils-dev
+
 1. Enter the source directory
 -----------------------------
 
