@@ -1,6 +1,26 @@
 XView / OLvWM - Debian Package Build Instructions
 ==================================================
 
+Pre-built Debian packages
+-------------------------
+
+Pre-built Debian packages for ARMhf are available from the GitHub release:
+
+    https://github.com/Harald1409/xview/releases/tag/v3.2p1.4-28.3
+
+Download the six regular .deb packages and install them together:
+
+    sudo apt install ./*.deb
+
+Make sure the directory contains only the six regular packages, not the
+optional -dbgsym debugging packages.
+
+These packages have been tested on Debian GNU/Linux 13 (trixie),
+32-bit ARMhf, running on a Raspberry Pi Zero W. 64-bit ARM has not
+yet been tested.
+
+The instructions below describe how to build the packages from source.
+
 Build prerequisites
 -------------------
 

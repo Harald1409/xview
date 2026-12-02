@@ -38,6 +38,11 @@ desktop environment have been tested on this configuration.
 For Debian package build instructions, see [INSTALL.TXT](INSTALL.TXT).
 The current Debian package version is 3.2p1.4-28.3.
 
+Pre-built Debian packages for ARMhf are available from the
+[GitHub Releases](https://github.com/Harald1409/xview/releases/tag/v3.2p1.4-28.3).
+They have been tested on Debian GNU/Linux 13 (trixie) running on a
+Raspberry Pi Zero W. 64-bit ARM has not yet been tested.
+
 Why is this code on Github?
 --------------------------- 
 For a long winded explation of why this repo exists, see [why.md](why.md)
