@@ -11,6 +11,33 @@ the OPEN LOOK Graphical User Interface (GUI) specification.  XView features
 an object-oriented style Application Programmer's Interface (API) that is
 straightforward and easy to learn.
 
+## Modernization and current status
+
+This fork includes a modernization of XView 3.2p1.4 and OLvWM 4.1
+for current Linux systems and modern build tools.
+
+The work includes:
+
+- Modern C declarations, function prototypes and pointer type handling.
+- Compatibility fixes for current Debian development libraries and headers.
+- Updates to the Debian packaging and build rules.
+- Runtime fixes in XView and OLvWM, including event notification,
+  window handling and cursor initialization.
+
+The modernized sources have been built and tested successfully on:
+
+- Raspberry Pi Zero W
+- Debian GNU/Linux 13 (trixie)
+- 32-bit ARMhf
+
+The XView libraries and applications, OLvWM window manager and
+desktop environment have been tested on this configuration.
+
+64-bit systems have not yet been tested.
+
+For Debian package build instructions, see [INSTALL.TXT](INSTALL.TXT).
+The current Debian package version is 3.2p1.4-28.3.
+
 Why is this code on Github?
 --------------------------- 
 For a long winded explation of why this repo exists, see [why.md](why.md)

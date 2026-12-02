@@ -9,7 +9,7 @@ XView / OLvWM - Debian Package Build Instructions
 2. (Optional) Clean previous build products
 --------------------------------------------
 
-    make clean
+    dpkg-buildpackage -T clean
 
 3. Build all binary Debian packages
 ------------------------------------
