@@ -49,7 +49,15 @@ int linux_select(int width, fd_set *readfds, fd_set *writefds,
     tout_copy.tv_nsec = (int64_t)timeout->tv_usec * 1000;
   }
 
-  return (int)syscall(SYS_pselect6_time64, width, readfds, writefds,
+  #ifndef SYS_pselect6_time64
+# if defined(__TIMESIZE) && __TIMESIZE == 64 && defined(SYS_pselect6)
+#  define SYS_pselect6_time64 SYS_pselect6
+# else
+#  error "64-bit pselect6 syscall is not available"
+# endif
+#endif
+
+return (int)syscall(SYS_pselect6_time64, width, readfds, writefds,
                       exceptfds, timeout != NULL ? &tout_copy : NULL, NULL);
 }
 

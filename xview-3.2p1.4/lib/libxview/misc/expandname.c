@@ -21,6 +21,7 @@ static char     sccsid[] = "@(#)expandname.c 20.24 93/06/28";
 #include <sys/wait.h>
 #include <stdio.h>
 #include <string.h>
+#include <stddef.h>
 
 #if defined(sparc) && !defined(linux)
 #ifdef SVR4
@@ -188,7 +189,7 @@ xv_mk_0list()
     struct namelist *result;
 
     result = (struct namelist *)
-	xv_malloc(sizeof(int) + sizeof(char *));
+	xv_malloc(offsetof(struct namelist, names) + sizeof(char *));
     if (result == NONAMES) {
 	xv_error(0,
 		 ERROR_LAYER, ERROR_SYSTEM,
@@ -210,7 +211,7 @@ xv_mk_1list(str)
 
     result = (struct namelist *)
 	xv_malloc((unsigned)
-	       sizeof(int) + 2 * sizeof(char *) + strlen(str) +1);
+	       offsetof(struct namelist, names) + 2 * sizeof(char *) + strlen(str) +1);
     if (result == NONAMES) {
 	xv_error(0,
 		 ERROR_LAYER, ERROR_SYSTEM,
@@ -247,7 +248,7 @@ makelist(len, str)
     }
     result = (struct namelist *)
 	xv_malloc((unsigned)
-	       sizeof(int) + (count + 1) *sizeof(char *) + len);
+	       offsetof(struct namelist, names) + (count + 1) *sizeof(char *) + len);
     if (result == NONAMES) {
 	xv_error(0,
 		 ERROR_LAYER, ERROR_SYSTEM,

@@ -72,7 +72,7 @@ textsw_view_init(parent, textsw_view_public, avlist)
     view->public_self = textsw_view_public;
     view->magic = TEXTSW_VIEW_MAGIC;
 /* Alpha compatibility, mbuck@debian.org */
-#if defined(__alpha)
+#if defined(__LP64__)
     view->window_fd = (Xv_Window) xv_get(textsw_view_public, WIN_FD);
 #else
     view->window_fd = (int) xv_get(textsw_view_public, WIN_FD);

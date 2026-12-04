@@ -248,7 +248,7 @@ typedef struct {
 
 typedef enum {
 /* Alpha compatibility, mbuck@debian.org */
-#if defined(__alpha)
+#if defined(__LP64__)
     XV_INIT_ARGS             = XV_ATTR(ATTR_OPAQUE_PAIR,       	4),
     XV_INIT_ARGC_PTR_ARGV    = XV_ATTR(ATTR_OPAQUE_PAIR,       	7),  /* -S- */
 #else

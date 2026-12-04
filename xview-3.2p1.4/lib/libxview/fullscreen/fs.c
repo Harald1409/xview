@@ -246,7 +246,7 @@ fullscreen_init_internal(owner, fullscreen_public, avlist, offset_ptr)
 	}
 	fullscreen->sync_mode_now = sync_now;
     }
-    myfullscreenstruct->fs_windowfd = (int) fullscreen->input_window;
+    myfullscreenstruct->fs_windowfd = fullscreen->input_window;
     myfullscreenstruct->fs_rootwindow = fullscreen->root_window;
     myfullscreenstruct->inputmask = fullscreen->inputmask;
     myfullscreenstruct->fs_screenrect =

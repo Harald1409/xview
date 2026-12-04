@@ -130,7 +130,7 @@ termsw_layout(termsw_public, termsw_view_public, op, d1, d2, d3, d4, d5)
     Xv_Window       termsw_view_public;
     Window_layout_op op;
 /* Alpha compatibility, mbuck@debian.org */
-#if defined(__alpha)
+#if defined(__LP64__)
     unsigned long   d1, d2, d3, d4, d5;
 #else
     int             d1, d2, d3, d4, d5;

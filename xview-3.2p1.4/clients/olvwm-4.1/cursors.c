@@ -428,7 +428,7 @@ struct _cursor_data	*p;
     cursorTable = st_init_table(strcmp, cursorHash);
 
     for (p = cursor_names; p->name; p++)
-	st_insert(cursorTable, (int) p->name, (char *) p->num);
+	st_insert(cursorTable, p->name, (char *) p->num);
 
     if (!initResizePointers(dpy, cmap))
 	GRV.SpecialResizePointers = False;

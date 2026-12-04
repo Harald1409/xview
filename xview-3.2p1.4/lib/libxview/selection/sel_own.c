@@ -667,7 +667,7 @@ Sel_owner_info      *seln;
                   ERROR_PKG, SELECTION,
                   0 );
 
-    byteLen = BYTE_SIZE( length, format ) / sizeof( atom_pair );
+    byteLen = (int)(length / 2);
 
         
     for ( atomPair = ( atom_pair *)prop; byteLen; atomPair++, byteLen--) {

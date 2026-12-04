@@ -1,3 +1,10 @@
+xview (3.2p1.4-28.4) unstable; urgency=medium
+
+  * Fix LP64 pointer and Xlib property handling while preserving ARMhf compatibility.
+  * Verify XView clients on ARMv6 Raspberry Pi Zero W.
+
+ -- Harald Stauss <harald-stauss@myctl.net>  Fri, 04 Dec 2026 10:59:13 -0700
+
 xview (3.2p1.4-28.3) unstable; urgency=medium
 
   * Modernize XView and OLvWM for current Debian build tools.

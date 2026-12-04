@@ -54,7 +54,7 @@ typedef Xv_opaque Fullscreen;
  */
 
 struct fullscreen {
-    int             fs_windowfd;
+    Xv_Window       fs_windowfd;
     Rect            fs_screenrect;
     Xv_Window       fs_rootwindow;
     Inputmask       inputmask;	/* current mask */

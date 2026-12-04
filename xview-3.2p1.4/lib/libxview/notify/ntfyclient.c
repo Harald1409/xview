@@ -46,32 +46,13 @@ static void **ndet_root = &ndet_rootv;
 static int ndet_compar( key1, key2 )
    const void *key1, *key2;
 {
-   u_int key1a, key2a, tmp, tmp1;
+   unsigned long key1a, key2a;
 
-   key1a = (u_int)(((NTFY_CLIENT*)key1)->nclient);
-   key2a = (u_int)(((NTFY_CLIENT*)key2)->nclient);
-   tmp = key1a >> 16;
-   tmp1 = key1a << 21;
-   key1a = tmp1 | ((key1a << 5) & 0x001f0000) | tmp;
-   tmp = key2a >> 16;
-   tmp1 = key2a << 21;
-   key2a = tmp1 | ((key2a << 5) & 0x001f0000) | tmp;
-#if 1
-   /* OUCH, trying to store the result of the subtraction of two unsigned
-    * ints (which potentially can use the whole range of an unsigned int, due
-    * to the bit-shifting above) in a signed int is not a very clever idea.
-    * But we only have to return *any* positive value if key1a is greater than
-    * key2a, 0 if they're equal or *any* negatve value if key1a is less than
-    * key2a; the actual difference doesn't matter. So let's use a simple
-    * comparison.
-    * <mbuck@debian.org>
-    */
-   return  (key1a < key2a) ? -1 :
-          ((key1a > key2a) ?  1 :
-                              0);
-#else
-   return key1a - key2a;
-#endif
+   key1a = ((const NTFY_CLIENT *)key1)->nclient;
+   key2a = ((const NTFY_CLIENT *)key2)->nclient;
+
+   return (key1a < key2a) ? -1 :
+          ((key1a > key2a) ?  1 : 0);
 }
 #endif /* HAVE_TSEARCH */
 

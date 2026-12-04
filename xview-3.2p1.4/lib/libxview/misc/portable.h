@@ -24,6 +24,10 @@
 
 EXTERN_FUNCTION (Attr_avlist copy_va_to_av, (va_list valist, Attr_avlist avlist, Attr_attribute attr1));
 
+#if defined(__LP64__) && !defined(NO_CAST_VATOAV)
+#define NO_CAST_VATOAV
+#endif
+
 #ifdef NO_CAST_VATOAV
 #define AVLIST_DECL  Attr_attribute avarray[ATTR_STANDARD_SIZE];  \
                      Attr_avlist    avlist = avarray

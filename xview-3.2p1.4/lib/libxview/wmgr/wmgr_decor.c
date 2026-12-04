@@ -76,6 +76,7 @@ wmgr_set_win_attr(frame_public, win_attr)
     Atom            atom = 0;
     Atom            check_atom = 0;
     int		    new_format;
+    unsigned long   win_attr_property[5];
 
     DRAWABLE_INFO_MACRO(frame_public, info);
     server_public = xv_server(info);
@@ -88,9 +89,16 @@ wmgr_set_win_attr(frame_public, win_attr)
     new_format = screen_check_sun_wm_protocols(xv_screen(info), check_atom);
 
     if (new_format)  {
+        win_attr_property[0] = (unsigned long)win_attr->flags;
+        win_attr_property[1] = win_attr->win_type;
+        win_attr_property[2] = win_attr->menu_type;
+        win_attr_property[3] =
+            (unsigned long)win_attr->pin_initial_state;
+        win_attr_property[4] = (unsigned long)win_attr->cancel;
         XChangeProperty(xv_display(info), xv_xid(info),
 			     atom, atom, 32,
-			     PropModeReplace, (unsigned char *)win_attr, 5);
+			     PropModeReplace,
+			     (unsigned char *)win_attr_property, 5);
     }
     else  {
         WM_Win_Type_Old		old_win_attr;
@@ -125,11 +133,13 @@ wmgr_set_rescale_state(frame_public, state)
 
     Xv_Drawable_info *info;
     Xv_opaque       server_public;
+    long            state_property;
 
     DRAWABLE_INFO_MACRO(frame_public, info);
     server_public = xv_server(info);
+    state_property = state;
     XChangeProperty(xv_display(info), xv_xid(info),
 		    xv_get(server_public, SERVER_WM_RESCALE_STATE),
 		    XA_INTEGER, 32,
-		    PropModeReplace, (unsigned char *)&state, 1);
+		    PropModeReplace, (unsigned char *)&state_property, 1);
 }

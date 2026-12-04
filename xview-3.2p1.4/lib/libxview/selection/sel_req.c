@@ -503,7 +503,7 @@ int            blocking;
 		     reply->seln->atomList->multiple );
      }
     
-    byteLen = BYTE_SIZE( length, format ) / sizeof( atom_pair );
+    byteLen = (int)(length / 2);
 
     for ( i=0, atomPair = ( atom_pair *)prop; byteLen; i++,atomPair++,byteLen--) {
 
@@ -826,7 +826,7 @@ int             blocking;
 	 return FALSE;
     }
 
-    byteLen = BYTE_SIZE( length, format ) / sizeof( atom_pair );
+    byteLen = (int)(length / 2);
 
     for ( pPtr = (atom_pair *) pair; byteLen;  byteLen--, pPtr++ ) {
 	/*

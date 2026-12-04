@@ -115,8 +115,8 @@ static char    ttysel_filename[MAXNAMLEN];
 #endif
 
 static void ttysel_resynch(struct ttysubwindow *ttysw, Seln_function_buffer *buffer);
-extern int selection_set();
-extern int selection_get();
+extern void selection_set();
+extern void selection_get();
 Xv_public char *xv_getlogindir();
 
 
@@ -606,7 +606,7 @@ ttysetselection(ttysw)
     selection.sel_pubflags = SEL_PRIMARY;
     selection.sel_privdata = 0;
     (void) selection_set(&selection, (int (*) ()) (ttysel_write),
-	       (int (*) ()) 0, (int) window_get(TTY_PUBLIC(ttysw), WIN_FD));
+	       (int (*) ()) 0, window_get(TTY_PUBLIC(ttysw), WIN_FD));
 }
 
 /*
@@ -618,7 +618,7 @@ ttygetselection(ttysw)
 {
     ttysel_ttysw = ttysw;	/* stash for ttysel_read	 */
     (void) selection_get((int (*) ()) (ttysel_read),
-			 (int) window_get(TTY_PUBLIC(ttysw), WIN_FD));
+			 window_get(TTY_PUBLIC(ttysw), WIN_FD));
 }
 
 

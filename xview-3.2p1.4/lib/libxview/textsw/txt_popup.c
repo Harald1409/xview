@@ -86,8 +86,8 @@ Pkg_private Panel textsw_create_match_panel();
 Pkg_private Panel textsw_create_sel_line_panel();
 Pkg_private int textsw_get_selection();
 Pkg_private int textsw_func_selection_internal();
-extern int win_getrect();
-extern int win_setrect();
+Xv_private void win_getrect(Xv_object, Rect *);
+Xv_private void win_setrect(Xv_object, Rect *);
 Pkg_private int      STORE_FILE_POPUP_KEY;
 Pkg_private int      SAVE_FILE_POPUP_KEY;
 Pkg_private int      LOAD_FILE_POPUP_KEY;
@@ -467,7 +467,7 @@ textsw_set_pop_up_location(frame_parent, pop_up_frame)
 
     Rect            base_rect, pop_up_rect, screen_rect;
     short           new_x, new_y;
-    int             pop_up_fd = (int) window_get(pop_up_frame, WIN_FD);
+    Xv_object       pop_up_fd = window_get(pop_up_frame, WIN_FD);
     int             max_cover_area;
 
     screen_rect = *((Rect *) window_get(frame_parent, WIN_SCREEN_RECT));

@@ -255,7 +255,7 @@ generic_set_avlist(object, avlist)
 
 	  case XV_KEY_DATA:
 /* Alpha compatibility, mbuck@debian.org */
-#if defined(__alpha)
+#if defined(__LP64__)
 	    key = (unsigned long) avlist[1];
 #else
 	    key = (int) avlist[1];
@@ -287,7 +287,7 @@ generic_set_avlist(object, avlist)
 	  case XV_KEY_DATA_REMOVE:
 	  case XV_KEY_DATA_REMOVE_PROC:
 /* Alpha compatibility, mbuck@debian.org */
-#if defined(__alpha)
+#if defined(__LP64__)
 	    key = (unsigned long) avlist[1];
 #else
 	    key = (int) avlist[1];

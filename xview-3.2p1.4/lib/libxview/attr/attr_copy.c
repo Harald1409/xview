@@ -90,7 +90,7 @@ copy_counted_list(source, dest)
     }
     *source = srcp;
     *dest = destp;
-    return count + 1;
+    return (count + 1) * sizeof(Attr_attribute);
 
 }
 
@@ -102,7 +102,7 @@ copy_singleton(attr, source, dest)
     register Attr_attribute *srcp, *destp;
 
     count = ATTR_CARDINALITY(attr);
-    size = count * 4;
+    size = count * sizeof(Attr_attribute);
     srcp = *source;
     destp = *dest;
     while (count-- > 0) {

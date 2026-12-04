@@ -276,6 +276,7 @@ int x,y;
 {
 	WinPushPin *w;
 	Window win;
+	unsigned long pin_state_property;
         unsigned long valuemask;
         XSetWindowAttributes attributes;
 	Graphics_info	*gisNormal = WinGI(par,NORMAL_GINFO);
@@ -308,13 +309,14 @@ int x,y;
         /* Determine initial state of push pin. */
         w->pushpinin =  
 		(par->core.client->wmDecors->pushpin_initial_state == PIN_IN);
+        pin_state_property = (unsigned long) w->pushpinin;
 
         /* Register the push-pin state. */
         XChangeProperty(dpy, pane,
                         AtomPushpinState,
                         XA_INTEGER, 32,
                         PropModeReplace,
-                        (unsigned char *)&(w->pushpinin), 1);
+                        (unsigned char *)&pin_state_property, 1);
 
 	/* register the window */
 	WIInstallInfo(w);
@@ -356,15 +358,17 @@ PushPinChangePinState(dpy, winInfo, sendDelete)
     Bool sendDelete;
 {
 	Client		*cli = winInfo->core.client;
+	unsigned long pin_state_property;
 
         (WinFunc(winInfo,core.drawfunc))(dpy, winInfo);
+        pin_state_property = (unsigned long) winInfo->pushpinin;
 
         /* Tell the client that the state of its push-pin has changed. */
         XChangeProperty(dpy, PANEWINOFCLIENT(cli),
                         AtomPushpinState,
                         XA_INTEGER, 32,
                         PropModeReplace,
-                        (unsigned char *)&(winInfo->pushpinin), 1);
+                        (unsigned char *)&pin_state_property, 1);
 
         if (!winInfo->pushpinin && sendDelete)
 	    ClientKill(winInfo->core.client,False);

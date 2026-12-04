@@ -62,9 +62,13 @@
 #define ATTR_MENU			ATTR_OPAQUE
 #define ATTR_IMAGE			ATTR_OPAQUE
 #define ATTR_MENU_ITEM			ATTR_OPAQUE
-#define ATTR_MENU_ITEM_PAIR		ATTR_INT_PAIR
+#if defined(__LP64__)
+#define ATTR_MENU_ITEM_PAIR          ATTR_OPAQUE_PAIR
+#else
+#define ATTR_MENU_ITEM_PAIR          ATTR_INT_PAIR
+#endif
 /* Alpha compatibility, mbuck@debian.org */
-#if defined(__alpha)
+#if defined(__LP64__)
 #define ATTR_STRING_VALUE_PAIR		ATTR_OPAQUE_PAIR
 #define ATTR_IMAGE_VALUE_PAIR		ATTR_OPAQUE_PAIR
 #define ATTR_STRING_MENU_PAIR		ATTR_OPAQUE_PAIR
@@ -119,7 +123,7 @@ typedef enum {
 	MENU_FEEDBACK		= MENU_ATTR(ATTR_BOOLEAN,		 33), 
 /*--G*/	MENU_FIRST_EVENT	= MENU_ATTR(ATTR_NO_VALUE,		 36), 
 /* Alpha compatibility, mbuck@debian.org */
-#if defined(__alpha)
+#if defined(__LP64__)
 	MENU_GEN_PIN_WINDOW	= MENU_ATTR(ATTR_OPAQUE_PAIR, 		 39),
 #else
 	MENU_GEN_PIN_WINDOW	= MENU_ATTR(ATTR_INT_PAIR, 		 39),
@@ -190,7 +194,11 @@ typedef enum {
 	MENU_BUSY_PROC		= MENU_ATTR(ATTR_FUNCTION_PTR,		195),
 	MENU_BUTTON		= MENU_ATTR(ATTR_INT, 			198), 
 	MENU_CURSOR		= MENU_ATTR(ATTR_OPAQUE,		201),
+#if defined(__LP64__)
+	MENU_ENABLE_RECT	= MENU_ATTR(ATTR_OPAQUE, 			207),
+#else
 	MENU_ENABLE_RECT	= MENU_ATTR(ATTR_INT, 			207),
+#endif
 	MENU_FD			= MENU_ATTR(ATTR_INT, 			210), 
         /* ACC_XVIEW */
 	MENU_FRAME_ADD		= MENU_ATTR(ATTR_OPAQUE,		248), 
@@ -202,7 +210,11 @@ typedef enum {
 	MENU_IE			= MENU_ATTR(ATTR_INT, 			216), 
 	MENU_LINE_AFTER_ITEM	= MENU_ATTR(ATTR_INT,			219),
 	MENU_POS		= MENU_ATTR(ATTR_INT_PAIR, 		222), 
+#if defined(__LP64__)
+	MENU_POSITION_RECT	= MENU_ATTR(ATTR_OPAQUE,			225),
+#else
 	MENU_POSITION_RECT	= MENU_ATTR(ATTR_INT,			225),
+#endif
 	MENU_PULLDOWN		= MENU_ATTR(ATTR_INT, 			228),
 	MENU_SHADOW_MENU	= MENU_ATTR(ATTR_OPAQUE,		230),
 	MENU_SHADOW_GC		= MENU_ATTR(ATTR_OPAQUE,		231),
@@ -222,7 +234,11 @@ typedef enum {
 #ifdef OW_I18N
                                                                             ,
 	MENU_ACTION_ITEM_WCS    = MENU_ATTR(ATTR_STRING_FUNCTION_PAIR,    4),
+#if defined(__LP64__)
+	MENU_GEN_PIN_WINDOW_WCS = MENU_ATTR(ATTR_OPAQUE_PAIR,               40),
+#else
 	MENU_GEN_PIN_WINDOW_WCS = MENU_ATTR(ATTR_INT_PAIR,               40),
+#endif
 	MENU_GEN_PROC_ITEM_WCS  = MENU_ATTR(ATTR_STRING_FUNCTION_PAIR,   49),
 	MENU_GEN_PULLRIGHT_ITEM_WCS     = MENU_ATTR(ATTR_STRING_FUNCTION_PAIR,
 		58),

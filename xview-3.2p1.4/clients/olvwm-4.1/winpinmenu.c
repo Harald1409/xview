@@ -342,9 +342,7 @@ MakePinMenu(dpy, winInfo, origMenuInfo)
 
 	/* now set the size hints */
 	sizeHints.flags = USPosition | USSize;
-	XChangeProperty(dpy, win, XA_WM_NORMAL_HINTS, XA_WM_SIZE_HINTS, 
-		32, PropModeReplace, (unsigned char *)&sizeHints,
-		sizeof(XSizeHints)/sizeof(long));
+	XSetWMNormalHints(dpy, win, &sizeHints);
 
 	/* and the wmHints */
 	wmHints.flags = InputHint | StateHint;
@@ -356,9 +354,7 @@ MakePinMenu(dpy, winInfo, origMenuInfo)
 	    wmHints.window_group = winInfo->core.self;
 	}
 
-	XChangeProperty(dpy, win, XA_WM_HINTS, XA_WM_HINTS, 
-		32, PropModeReplace, (unsigned char *)&wmHints,
-		sizeof(XWMHints)/sizeof(long));
+	XSetWMHints(dpy, win, &wmHints);
 
 	/* put the title into the header */
 #ifdef OW_I18N_L4
