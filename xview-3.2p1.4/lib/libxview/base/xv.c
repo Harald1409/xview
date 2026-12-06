@@ -138,7 +138,7 @@ xv_set_embedding_data(object, std_object)
     char           *c_ptr = (char *) object;
     int             byte_offset = c_ptr - (char *) std_object;
 
-    if (*((unsigned long *) object) == XV_OBJECT_SEAL)
+    if (*((unsigned int *) object) == (unsigned int) XV_OBJECT_SEAL)
 	/*
 	 * Argh: data in object looks like seal of standard object. This will
 	 * break all future references to object, so give up!

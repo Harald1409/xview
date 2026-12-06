@@ -65,7 +65,7 @@ Defaults_pairs bell_types[] = {
 /*
  * Key data for handle to notice private data
  */
-int		notice_context_key;
+Attr_attribute  notice_context_key;
 
 int		default_beeps;
 int		notice_use_audible_bell;

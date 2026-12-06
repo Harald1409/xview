@@ -2279,7 +2279,7 @@ Client		*cli;
 {
 	WinPaneFrame	*frameInfo = cli->framewin;
 	WinPane		*paneInfo = (WinPane *) frameInfo->fcore.panewin;
-	int		*warpParam;
+	unsigned long *warpParam;
         unsigned long 	nItems, remain;
 	Window		root, child, dest;
 	int		root_x, root_y, win_x;
@@ -2334,12 +2334,12 @@ Client		*cli;
 	    WinRootPos((WinGeneric *)paneInfo, &offsetX, &offsetY);
 
 	    /* save warp destination information */
-	    cli->warpInfo.warpToX = warpParam[0];
-	    cli->warpInfo.warpToY = warpParam[1];
-	    cli->warpInfo.dflButtonX = warpParam[2];
-	    cli->warpInfo.dflButtonY = warpParam[3];
-	    cli->warpInfo.dflButtonW = warpParam[4];
-	    cli->warpInfo.dflButtonH = warpParam[5];
+	    cli->warpInfo.warpToX = (int)warpParam[0];
+	    cli->warpInfo.warpToY = (int)warpParam[1];
+	    cli->warpInfo.dflButtonX = (int)warpParam[2];
+	    cli->warpInfo.dflButtonY = (int)warpParam[3];
+	    cli->warpInfo.dflButtonW = (int)warpParam[4];
+	    cli->warpInfo.dflButtonH = (int)warpParam[5];
 	    XFree((char *)warpParam);
 	    dest = paneInfo->core.self;
 	}

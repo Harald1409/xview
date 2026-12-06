@@ -85,7 +85,11 @@ ntfy_new_condition(condition_list, type, condition_latest, data, use_data)
 	/* Initialize condition */
 	condition->next = NTFY_CONDITION_NULL;
 	condition->type = type;
+	#if defined(__LP64__)
+	condition->data.an_u_int = (unsigned long) ((use_data) ? data : 0);
+	#else
 	condition->data.an_u_int = (u_int) ((use_data) ? data : 0);
+	#endif
 	condition->callout.function = notify_nop;
 	condition->func_count = 0;
 	condition->func_next = 0;

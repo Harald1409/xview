@@ -42,21 +42,21 @@ Xv_private char *
 attr_name(attr)
     Attr_attribute attr;
 {
-    int		    attr_value;
+    Attr_attribute attr_value;
     FILE	   *file_ptr;
     int		    found = FALSE;
 
     attr_name_buf[0] = 0;
     file_ptr = xv_help_find_file("attr_names");
     if (file_ptr) {
-	while (fscanf(file_ptr, "%x %s\n", &attr_value, attr_name_buf) != EOF) {
+	while (fscanf(file_ptr, "%lx %s\n", &attr_value, attr_name_buf) != EOF) {
 	    if (found = (attr_value == attr))
 		break;
 	}
 	fclose(file_ptr);
     }
     if (!found)
-	sprintf(attr_name_buf, "attr # 0x%08x", attr);
+	sprintf(attr_name_buf, "attr # 0x%08lx", (unsigned long) attr);
     return attr_name_buf;
 }
 
@@ -104,7 +104,7 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
    if( attr1 )
       attr = attr1;
    else
-      attr = va_arg( valist, Attr_attribute );
+      attr = (Attr_attribute) va_arg( valist, unsigned int );
 
    while( attr )
    {
@@ -155,7 +155,12 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
                          return( avlist1 );
                       }
                       for( i=0; i < cardinality; i++ )
-                         *avlist++ = va_arg( valist, Attr_attribute );
+                      {
+                         if( ATTR_BASE_TYPE(attr) == ATTR_BASE_ENUM )
+                            *avlist++ = (unsigned int) va_arg( valist, int );
+                         else
+                            *avlist++ = va_arg( valist, Attr_attribute );
+                      }
                   } while (*(avlist - 1));
                   break;
 
@@ -259,7 +264,7 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
             break;
       }
 
-      attr = va_arg( valist, Attr_attribute );
+      attr = (Attr_attribute) va_arg( valist, unsigned int );
    }    
 
    *avlist = 0;

@@ -201,7 +201,7 @@ static void
 initClientState(dpy)
 Display	*dpy;
 {
-	int	*ledMap;
+	unsigned long *ledMap;
 	int	i,numLeds;
 	unsigned long nitems,nremain;
 
@@ -1319,7 +1319,7 @@ ClientUpdateBusy(cli,event)
 	Client 		*cli;
 	XPropertyEvent	*event;
 {
-        int *newBusyPtr;
+        unsigned long *newBusyPtr;
 	int newBusy;
         unsigned long nItems, remain;
 
@@ -1337,7 +1337,7 @@ ClientUpdateBusy(cli,event)
 		    newBusy = 0;
 		} else {
 		    /* valid property */
-		    newBusy = *newBusyPtr;
+		    newBusy = (int)*newBusyPtr;
 		}
 		XFree((char *)newBusyPtr);
 	    }

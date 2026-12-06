@@ -1162,14 +1162,14 @@ font_init(parent_public, font_public, avlist)
     /*
      * Add new font to server's list
      */
-    if (font_head = (Font_info *) xv_get(server, XV_KEY_DATA, FONT_HEAD)) {
+    if (font_head = (Font_info *) xv_get(server, XV_KEY_DATA, (Attr_attribute)FONT_HEAD)) {
 	font->next = font_head->next;
 	font_head->next = font;
     } else {
 	font->next = (Font_info *) 0;
 	(void) xv_set(server,
-		      XV_KEY_DATA, FONT_HEAD, font,
-		      XV_KEY_DATA_REMOVE_PROC, FONT_HEAD, font_list_free,
+		      XV_KEY_DATA, (Attr_attribute)FONT_HEAD, font,
+		      XV_KEY_DATA_REMOVE_PROC, (Attr_attribute)FONT_HEAD, font_list_free,
 		      0);
     }
 
@@ -1436,14 +1436,14 @@ font_init(parent_public, font_public, avlist)
     /*
      * Add new font to server's list
      */
-    if (font_head = (Font_info *) xv_get(server, XV_KEY_DATA, FONT_HEAD)) {
+    if (font_head = (Font_info *) xv_get(server, XV_KEY_DATA, (Attr_attribute)FONT_HEAD)) {
 	font->next = font_head->next;
 	font_head->next = font;
     } else {
 	font->next = (Font_info *) 0;
 	(void) xv_set(server,
-		      XV_KEY_DATA, FONT_HEAD, font,
-		      XV_KEY_DATA_REMOVE_PROC, FONT_HEAD, font_list_free,
+		      XV_KEY_DATA, (Attr_attribute)FONT_HEAD, font,
+		      XV_KEY_DATA_REMOVE_PROC, (Attr_attribute)FONT_HEAD, font_list_free,
 		      0);
     }
 
@@ -1530,17 +1530,17 @@ font_destroy_struct(font_public, status)
     if (status == DESTROY_CLEANUP) {
 	/* PERFORMANCE ALERT: revive list package to consolidate code. */
 	/* Remove the font from SunView's server list. */
-	font_head = (Font_info *) xv_get(server, XV_KEY_DATA, FONT_HEAD);
+	font_head = (Font_info *) xv_get(server, XV_KEY_DATA, (Attr_attribute)FONT_HEAD);
 	if (!font_head) {
 	    server = (Xv_opaque) xv_default_server;
 	    if (server)  {
-	        font_head = (Font_info *) xv_get(server, XV_KEY_DATA, FONT_HEAD);
+	        font_head = (Font_info *) xv_get(server, XV_KEY_DATA, (Attr_attribute)FONT_HEAD);
 	    }
 	}
 	if (font_head)  {
 	    if (((Xv_Font) FONT_PUBLIC(font_head)) == (Xv_Font) font_public) {
 	        /* at head of list */
-	        (void) xv_set(server, XV_KEY_DATA, FONT_HEAD, font->next, 0);
+	        (void) xv_set(server, XV_KEY_DATA, (Attr_attribute)FONT_HEAD, font->next, 0);
 	    } else {
 	        for (prev = font_head; prev; prev = prev->next) {
 		    if (prev->next == font) {
@@ -2631,7 +2631,7 @@ font_find_font(parent_public, pkg, avlist)
     if (!font_attrs_exist)
 	(void) font_default_font(&my_attrs);
 
-    font_list = (Font_info *) xv_get(server, XV_KEY_DATA, FONT_HEAD);
+    font_list = (Font_info *) xv_get(server, XV_KEY_DATA, (Attr_attribute)FONT_HEAD);
     if (!font_list) {
         font_free_font_return_attr_strings(&my_attrs);
   	return ((Xv_object) NULL);
@@ -2789,7 +2789,7 @@ font_find_font(parent_public, pkg, avlist)
 	return(error_code);
     }
 
-    if (font_list = (Font_info *) xv_get(server, XV_KEY_DATA, FONT_HEAD)) {
+    if (font_list = (Font_info *) xv_get(server, XV_KEY_DATA, (Attr_attribute)FONT_HEAD)) {
 	while (font_list) {
 	    if (((font_string_compare(my_attrs.name, font_list->name) == 0)
 		 && (my_attrs.name != (char *) 0)

@@ -203,7 +203,7 @@ Pkg_private int		notice_init_internal();
 Pkg_private int		default_beeps;
 Pkg_private int		notice_use_audible_bell;
 Pkg_private int		notice_jump_cursor;
-Pkg_private int		notice_context_key;
+Pkg_private Attr_attribute notice_context_key;
 Pkg_private Defaults_pairs bell_types[];
 
 #endif /* notice_impl_h_already_defined */

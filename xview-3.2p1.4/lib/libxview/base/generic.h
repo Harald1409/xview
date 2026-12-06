@@ -110,7 +110,11 @@ typedef enum {
 	/*
 	 * For "contexts": key & data (& optional destroy for data) 
 	 */
-	XV_KEY_DATA		= GENERIC_ATTR(ATTR_INT_PAIR,	 64),
+#if defined(__LP64__)
+	XV_KEY_DATA             = GENERIC_ATTR(ATTR_OPAQUE_PAIR, 64),
+#else
+	XV_KEY_DATA             = GENERIC_ATTR(ATTR_INT_PAIR,    64),
+#endif
 	XV_KEY_DATA_COPY_PROC	= GENERIC_ATTR(ATTR_OPAQUE_PAIR, 65),
 	XV_KEY_DATA_REMOVE	= GENERIC_ATTR(ATTR_INT,	 66), /* -S- */
 	XV_KEY_DATA_REMOVE_PROC = GENERIC_ATTR(ATTR_OPAQUE_PAIR, 67),

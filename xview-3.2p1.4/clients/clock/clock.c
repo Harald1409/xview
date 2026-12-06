@@ -225,7 +225,7 @@ Server_image	iconhandspr;
 Server_image	icondotspr;
 Server_image	iconspotpr;
 Server_image	icontempr;
-int		key;		/* squirrled away for KEY_DATA */
+Attr_attribute key;       /* squirrled away for KEY_DATA */
 int		lastw;
 int		lasth;
 
@@ -1460,9 +1460,19 @@ layout_options (o)
 	int	wd = 128;
 	char	*str = "";
 	Xv_Font pf = (Xv_Font) xv_get (o->panel, XV_FONT, 0);
+	Xv_Font label_font;
+	label_font = (Xv_Font) xv_find(o->panel, FONT,
+	        FONT_FAMILY, FONT_FAMILY_LUCIDA,
+	        FONT_STYLE, FONT_STYLE_NORMAL,
+	        FONT_SIZE, 10,
+	        0);
+	if (label_font == NULL)
+	        label_font = pf;
+	xv_set(o->faceStr, PANEL_LABEL_FONT, label_font, 0);
+	xv_set(o->displayStr, PANEL_LABEL_FONT, label_font, 0);
 	
 	str	= (char *) xv_get (o-> faceStr, PANEL_LABEL_STRING, 0);
-	xv_get(pf, FONT_STRING_DIMS, str, &size);
+	xv_get(label_font, FONT_STRING_DIMS, str, &size);
 	xv_set (o-> faceStr, 
 		XV_X, wd - size.width,	
 		XV_Y, xv_row (o-> panel, 1),
@@ -1472,7 +1482,7 @@ layout_options (o)
 		XV_Y, xv_row (o-> panel, 1),
 		0);
 	str	= (char *) xv_get (o-> displayStr, PANEL_LABEL_STRING, 0);
-	xv_get(pf, FONT_STRING_DIMS, str, &size);
+	xv_get(label_font, FONT_STRING_DIMS, str, &size);
 	xv_set (o-> displayStr,
 		XV_X, wd - size.width,
 		XV_Y, xv_row (o->panel, 2),
@@ -1553,7 +1563,7 @@ init_options (c)
 	xv_set (o-> panel,
 		XV_X, 0, 
 		XV_Y, 0,
-		XV_WIDTH, 350,
+		XV_WIDTH, 310,
 		XV_HEIGHT, xv_row(o-> panel, 4),
 		XV_HELP_DATA,           "clock:PropertyPanel",
 		0); 
@@ -1584,7 +1594,7 @@ init_options (c)
 		0);
 	o-> faceStr =
 		(Panel_item) xv_create (o-> panel, PANEL_MESSAGE,
-		PANEL_LABEL_BOLD, TRUE,
+		PANEL_LABEL_BOLD, FALSE,
 		PANEL_LABEL_STRING, "Clock Face:",
 		XV_HELP_DATA,           "clock:FaceStyle",
 		0);
@@ -1596,7 +1606,7 @@ init_options (c)
 		0);
 	o-> displayStr =
 		(Panel_item) xv_create (o-> panel, PANEL_MESSAGE,
-		PANEL_LABEL_BOLD, TRUE,
+		PANEL_LABEL_BOLD, FALSE,
 		PANEL_LABEL_STRING, "Display Options:",
 		XV_HELP_DATA,           "clock:DisplayStyle",
 		0);

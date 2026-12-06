@@ -98,8 +98,28 @@ l10n_config_read(locale, file_name, a_list)
 
 	if ((config_file = fopen(fullpath, "r")) == NULL)
 	{
-		perror(fullpath);
-		goto fileerr_ret;
+		/*
+		 * Fall back to the common resources if this locale
+		 * does not provide the requested configuration file.
+		 */
+		if (getenv("OPENWINHOME")) {
+			sprintf(fullpath, "%s/share/locale/C/props/%s",
+				getenv("OPENWINHOME"), file_name);
+		} else {
+#ifdef OPENWINHOME_DEFAULT
+			sprintf(fullpath, "%s/share/locale/C/props/%s",
+				OPENWINHOME_DEFAULT, file_name);
+#else
+			sprintf(fullpath, "%s/share/locale/C/props/%s",
+				"/usr/openwin", file_name);
+#endif
+		}
+
+		if ((config_file = fopen(fullpath, "r")) == NULL)
+		{
+			perror(fullpath);
+			goto fileerr_ret;
+		}
 	}
 
 	/* 
