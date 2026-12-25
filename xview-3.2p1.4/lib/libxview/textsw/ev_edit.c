@@ -372,7 +372,7 @@ ev_update_fingers_after_edit(ft, insert, delta)
     register int    lt_index;
 
     if (delta != 0)
-	ev_update_lt_after_edit(ft, insert, delta);
+	ev_update_lt_after_edit(ft, insert, (long) delta);
     if (delta > 0) {
 	/* Correct entries that move_at_insert in views->fingers */
 	lt_index = ft_bounding_index(ft, insert);
@@ -439,7 +439,7 @@ ev_update_after_edit(views, last_plus_one, delta, old_length, min_insert_pos)
 #ifdef OW_I18N
 	chain->updated = TRUE;
 #endif
-	ev_update_lt_after_edit(&chain->op_bdry, last_plus_one, delta);
+	ev_update_lt_after_edit(&chain->op_bdry, last_plus_one, (long) delta);
 	ev_update_fingers_after_edit(&views->fingers, last_plus_one, delta);
     }
     FORALLVIEWS(views, view) {
