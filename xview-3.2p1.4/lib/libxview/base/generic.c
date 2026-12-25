@@ -193,6 +193,13 @@ generic_set_avlist(object, avlist)
     Generic_info	*generic = GEN_PRIVATE(object);
     register Xv_opaque error_code = 0;
 
+    /*
+     * At process death shared objects (fonts, cursors, menus) may be destroyed
+     * before the windows that still release their reference counts.
+     */
+    if (!generic)
+	return error_code;
+
     for (; *avlist; avlist = attr_next(avlist)) {
       /* The following check is done for performance reasons.  The check
        * short-circuits attribute xv_set's for attributes not owned by
@@ -377,6 +384,10 @@ generic_get(object, status, attr, args)
     Generic_node   *prev;
     Generic_info	*generic = GEN_PRIVATE(object);
 
+    /* Already destroyed; see generic_set_avlist(). */
+    if (!generic)
+	return (Xv_opaque) 0;
+
     /* Don't set *status to XV_ERROR unless attribute is unrecognized! */
     switch (attr) {
       case XV_KEY_DATA:
@@ -487,6 +498,10 @@ generic_destroy(object, status)
     register Generic_node *node;
     Generic_info	*generic = GEN_PRIVATE(object);
 
+    /* The notifier can send more than one destroy to the same object. */
+    if (!generic)
+	return XV_OK;
+
     switch (status) {
       case DESTROY_CHECKING:
 	if (xv_get(object, (Attr_attribute) XV_REF_COUNT))
@@ -499,10 +514,12 @@ generic_destroy(object, status)
 	}
 	notify_remove(object);
 	free(generic);
+	((Xv_generic_struct *) object)->private_data = XV_NULL;
 	break;
       case DESTROY_PROCESS_DEATH:
 	notify_remove(object);
 	free(generic);
+	((Xv_generic_struct *) object)->private_data = XV_NULL;
 	break;
       default:
 	break;
