@@ -144,7 +144,7 @@ static void
 CreateSelection(Xv_Server server, Xv_object window)
 {
     char   name[256];
-    int	   len;
+    long   len;	/* format 32 data are longs */
     void   SelectionLose();
 
 			/* Primary selection, acquired whenever the arrow
@@ -183,7 +183,7 @@ CreateSelection(Xv_Server server, Xv_object window)
     selAtom[LENGTH] = (Atom)xv_get(server, SERVER_ATOM, "LENGTH");
     selItem[LENGTH] = xv_create(dnd, SELECTION_ITEM,
 			SEL_TYPE, 		selAtom[LENGTH],
-			SEL_FORMAT,		sizeof(int)*NBBY,
+			SEL_FORMAT,		32,
 			SEL_LENGTH,		1,
 			SEL_DATA, 		(Xv_opaque)&len,
 			0);

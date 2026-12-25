@@ -209,7 +209,7 @@ SelectionReplyProc(sel, target, type, value, length, format)
 	char buf[32];
 
 	textsw_insert(textsw, "Length of selection: ", 21); 
-	sprintf(buf, "%d\n", *(int *)value);
+	sprintf(buf, "%ld\n", *(long *)value);
 	textsw_insert(textsw, buf, strlen(buf));
     } else if (target == ATOM(server, "STRING")) {
 	static int	incr = False;

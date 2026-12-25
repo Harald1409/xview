@@ -212,9 +212,9 @@ static void
 UpdatePanel(Xv_Server server, Selection_requestor sel)
 {
     int 	 length,
-		 format,
-		*string_length;
-    char 	 buf[16],
+		 format;
+    long	*string_length;
+    char 	 buf[24],
 		*string,
 		*hostname;
 
@@ -226,9 +226,9 @@ UpdatePanel(Xv_Server server, Selection_requestor sel)
     }
 
     xv_set(sel, SEL_TYPE, xv_get(server, SERVER_ATOM, "LENGTH"), 0);
-    string_length = (int *)xv_get(sel, SEL_DATA, &length, &format);
+    string_length = (long *)xv_get(sel, SEL_DATA, &length, &format);
     if (length != SEL_ERROR) {
-	sprintf(buf, "%d", *string_length);
+	sprintf(buf, "%ld", *string_length);
         xv_set(p_length, PANEL_VALUE, buf, 0);
         free ((char *)string_length);
     }
