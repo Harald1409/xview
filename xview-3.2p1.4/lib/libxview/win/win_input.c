@@ -1131,6 +1131,25 @@ DoLookup:
 		    return (TRUE);
 		}
 	    }
+
+	    /*
+	     * A key release must report the action of its key press, even if
+	     * the modifier was released first.  Otherwise a text window waits
+	     * for the end of Copy, Undo, Find... and ignores all typing.
+	     */
+	    {
+		static int      pressed_action[256];
+		int            *pressed = &pressed_action[ek->keycode & 0xFF];
+
+		if (event_is_down(event))
+		    *pressed = sem_action;
+		else {
+		    if (*pressed && *pressed != ACTION_NULL_EVENT &&
+			*pressed != ACTION_ACCELERATOR)
+			sem_action = *pressed;
+		    *pressed = 0;
+		}
+	    }
 	    if (!status ||
 #ifdef OW_I18N
 		((ret_status == XLookupNone) && (sem_action == ACTION_NULL_EVENT))) {
