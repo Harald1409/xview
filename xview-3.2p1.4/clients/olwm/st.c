@@ -31,8 +31,8 @@
 /*#define do_hash(key, table) (*table->hash)(key, table->num_bins)*/
 
 #define do_hash(key, table)\
-    ((table->hash == ST_PTRHASH) ? (((int) (key) >> 2) % table->num_bins) :\
-	(table->hash == ST_NUMHASH) ? ((int) (key) % table->num_bins) :\
+    ((table->hash == ST_PTRHASH) ? ((int) (((unsigned long) (key) >> 2) % table->num_bins)) :\
+	(table->hash == ST_NUMHASH) ? ((int) ((unsigned long) (key) % table->num_bins)) :\
 	(*table->hash)((key), table->num_bins))
 
 static void rehash(st_table *table);
