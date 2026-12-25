@@ -148,7 +148,17 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
                return( avlist1 );
             }
             for( i=0; i < cardinality; i++ )
-               *avlist++ = attr_clean_zero( va_arg( valist, Attr_attribute ) );
+            {
+               /*
+                * Booleans and enums are ints for the caller: the upper half
+                * of the slot is undefined. (ATTR_INT also carries pointers.)
+                */
+               if( ATTR_BASE_TYPE(attr) == ATTR_BASE_BOOLEAN ||
+                   ATTR_BASE_TYPE(attr) == ATTR_BASE_ENUM )
+                  *avlist++ = (Attr_attribute) (long) va_arg( valist, int );
+               else
+                  *avlist++ = attr_clean_zero( va_arg( valist, Attr_attribute ) );
+            }
             break;
 
          case ATTR_NULL:       /* null terminated list */

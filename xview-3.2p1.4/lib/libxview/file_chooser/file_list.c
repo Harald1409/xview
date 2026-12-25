@@ -364,7 +364,7 @@ file_list_set ( public, avlist )
 	     * OL Spec says list cannot be smaller than 3 rows:
 	     * one for the "go up one" entry, and 2 files.
 	     */
-	    if ( attrs[1] < MIN_LIST_ROWS )
+	    if ( (int) attrs[1] < MIN_LIST_ROWS )
 		attrs[1] = MIN_LIST_ROWS;
 
 	    /* BUG:  should call flist_error? */
