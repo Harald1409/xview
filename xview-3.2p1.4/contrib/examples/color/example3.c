@@ -78,7 +78,7 @@ main(int argc, char *argv[])
 
 	/* Get the actual indices into the colormap and store */
 	xpixels = (unsigned long *)xv_get(cms, CMS_INDEX_TABLE);
-	for (i = 0; i <= NUM_COLORS; i++) {
+	for (i = 0; i < NUM_COLORS; i++) {
 	    pixel_table[i] = xpixels[i];
 	}
 

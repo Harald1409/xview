@@ -116,13 +116,13 @@ void change_font(Panel_item item, int value, Event *event)
 
     if (!font) {
         if (item == family_item) {
-            sprintf(buf, "cannot load '%s'", family_name);
+            snprintf(buf, sizeof(buf), "cannot load '%s'", family_name);
             xv_set(family_item, PANEL_VALUE, family, NULL);
         } else if (item == style_item) {
-            sprintf(buf, "cannot load '%s'", style_name);
+            snprintf(buf, sizeof(buf), "cannot load '%s'", style_name);
             xv_set(style_item, PANEL_VALUE, style, NULL);
         } else {
-            sprintf(buf, "Not available in %s scale.",
+            snprintf(buf, sizeof(buf), "Not available in %s scale.",
                 xv_get(scale_item, PANEL_CHOICE_STRING, scale));
             xv_set(scale_item, PANEL_VALUE, scale, NULL);
         }
@@ -136,7 +136,7 @@ void change_font(Panel_item item, int value, Event *event)
     else
         scale = value;
     xv_set(textsw, WIN_FONT, font, NULL);
-    sprintf(buf, "Current font: %s", xv_get(font, FONT_NAME));
+    snprintf(buf, sizeof(buf), "Current font: %s", xv_get(font, FONT_NAME));
     xv_set(frame, FRAME_LEFT_FOOTER, buf, NULL);
 }
 
@@ -150,12 +150,12 @@ int change_font_by_name(Panel_item item, Event *event)
         NULL);
 
     if (!font) {
-        sprintf(buf, "cannot load '%s'", name);
+        snprintf(buf, sizeof(buf), "cannot load '%s'", name);
         xv_set(frame, FRAME_RIGHT_FOOTER, buf, NULL);
         return PANEL_NONE;
     }
     xv_set(textsw, WIN_FONT, font, NULL);
-    sprintf(buf, "Current font: %s", xv_get(font, FONT_NAME));
+    snprintf(buf, sizeof(buf), "Current font: %s", xv_get(font, FONT_NAME));
     xv_set(frame, FRAME_LEFT_FOOTER, buf, NULL);
     return PANEL_NONE;
 }

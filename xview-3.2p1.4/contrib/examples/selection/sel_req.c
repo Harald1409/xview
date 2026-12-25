@@ -200,13 +200,13 @@ SelectionReplyProc(sel, target, type, value, length, format)
 	    }
 	} while(length);
     } else if (target == ATOM(server, "TIMESTAMP")) {
-	char buf[10];
+	char buf[32];
 
 	textsw_insert(textsw, "TIMESTAMP of acquisition: ", 26); 
 	sprintf(buf, "%lu\n", *(unsigned long *)value);
 	textsw_insert(textsw, buf, strlen(buf));
     } else if (target == ATOM(server, "LENGTH")) {
-	char buf[10];
+	char buf[32];
 
 	textsw_insert(textsw, "Length of selection: ", 21); 
 	sprintf(buf, "%d\n", *(int *)value);
@@ -241,7 +241,7 @@ SelectionError(Selection_requestor sel, Atom target, int errorCode)
     rank = (Atom)xv_get(sel, SEL_RANK);
     rank_string = (char *)xv_get(server, SERVER_ATOM_NAME, rank); 
 
-    sprintf(msg, "Selection failed for rank ``%s'' on target ``%s'': ",
+    snprintf(msg, sizeof(msg), "Selection failed for rank ``%s'' on target ``%s'': ",
 					           rank_string, target_string);
     textsw_insert(textsw, msg, strlen(msg));
     

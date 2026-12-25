@@ -3,6 +3,7 @@
  * Typical use:
  *    printf("object is: %s\n", type_to_string(xv_get(obj, XV_TYPE)));
  */
+#include <stdio.h>
 #include <xview/xview.h>
 #include <xview/textsw.h>
 #include <xview/panel.h>
@@ -18,7 +19,7 @@ char *
 type_to_string(type)
 long type;
 {
-    static char *sprintf(), buf[32];
+    static char buf[32];
     switch (type) {
 	case CANVAS_TYPE : return "canvas";
 	case FONT_TYPE : return "font";
@@ -38,6 +39,7 @@ long type;
 	case WINDOW_TYPE : return "window";
 	case WIN_MESSAGE_TYPE : return "win message";
 	default :
-	    return sprintf(buf, "%x: Unknown type", type);
+	    sprintf(buf, "%lx: Unknown type", type);
+	    return buf;
     }
 }

@@ -37,6 +37,7 @@ main(int argc, char *argv[])
         { 250, 130, 80 },
         { 30, 230, 250 },
         { 230, 30, 250 },
+        { 0, 0, 0 },
     };
     Cms         cms;
     Frame       frame;
@@ -61,7 +62,7 @@ main(int argc, char *argv[])
         NULL);
 
     cms = xv_create((Xv_opaque)NULL, CMS,
-        CMS_SIZE,       7,
+        CMS_SIZE,       8,
         CMS_TYPE,       use_dynamic? XV_DYNAMIC_CMS : XV_STATIC_CMS,
         CMS_COLORS,     cms_colors,
         NULL);

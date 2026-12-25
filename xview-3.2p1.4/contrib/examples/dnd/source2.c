@@ -143,7 +143,7 @@ main(int argc, char **argv)
 static void
 CreateSelection(Xv_Server server, Xv_object window)
 {
-    char   name[15];
+    char   name[256];
     int	   len;
     void   SelectionLose();
 
@@ -166,7 +166,7 @@ CreateSelection(Xv_Server server, Xv_object window)
 			0);
 
 			/* Associate some selection items with the dnd object.*/
-    (void) gethostname(name, 15);
+    (void) gethostname(name, sizeof(name));
     selAtom[HOST] = (Atom)xv_get(server, SERVER_ATOM, "HOST_NAME");
     selItem[HOST] = xv_create(dnd, SELECTION_ITEM,
 			SEL_TYPE, 		selAtom[HOST],

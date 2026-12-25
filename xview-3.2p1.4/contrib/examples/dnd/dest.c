@@ -214,7 +214,7 @@ UpdatePanel(Xv_Server server, Selection_requestor sel)
     int 	 length,
 		 format,
 		*string_length;
-    char 	 buf[7],
+    char 	 buf[16],
 		*string,
 		*hostname;
 
