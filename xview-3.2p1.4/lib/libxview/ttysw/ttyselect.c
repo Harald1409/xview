@@ -1587,7 +1587,7 @@ ttysel_copy_out(ttysel, context, max_length)
     }
 
     /* round up to word boundary  */
-    while ((unsigned) dest_mbs % 4 != 0) {
+    while ((unsigned long) dest_mbs % sizeof(*context->response_pointer) != 0) {
         *dest_mbs++ = '\0';
     }
 
@@ -1701,7 +1701,7 @@ ttysel_copy_out_wchar(ttysel, context, max_length)
         max_length -= sizeof(CHAR);
     }
     /* round up to word boundary  */
-    while ((unsigned) dest % 4 != 0) {
+    while ((unsigned long) dest % sizeof(*context->response_pointer) != 0) {
         *dest++ = (CHAR)'\0';
     }
 
@@ -1796,7 +1796,7 @@ ttysel_copy_out(ttysel, context, max_length)
 	max_length--;
     }
     /* round up to word boundary  */
-    while ((unsigned) dest % 4 != 0) {
+    while ((unsigned long) dest % sizeof(*context->response_pointer) != 0) {
 	*dest++ = '\0';
     }
 
