@@ -110,5 +110,8 @@ n=20
 xargs -L1 -P"$(nproc)" timeout -k 5 120 "$CI/test.sh" < "$OUT/tests" 2>/dev/null | tee "$LOG/results.txt" | grep -v '^ok example'
 
 ok=$(grep -c '^ok' "$LOG/results.txt"); all=$(wc -l < "$OUT/tests")
-echo "$ok of $all tests passed on $(uname -m) (examples: $(grep -c '^ok example' "$LOG/results.txt"), with a window: $(grep -c 'window)' "$LOG/results.txt"))"
+windows=$(grep -c 'window)' "$LOG/results.txt")
+echo "$ok of $all tests passed on $(uname -m) (examples: $(grep -c '^ok example' "$LOG/results.txt"), with a window: $windows)"
+# a few examples have no window or are slow to show it, but not many
+[ "$windows" -ge 80 ] || { echo "FAIL: too few examples opened a window"; exit 1; }
 [ "$ok" = "$all" ] && ! grep -q '^FAIL' "$LOG/results.txt"
