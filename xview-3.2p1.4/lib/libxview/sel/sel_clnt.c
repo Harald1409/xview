@@ -217,6 +217,7 @@ selection_done(server, seln_client, rank)
     my_descriptor.access = client->access;
     if (ord(my_descriptor.rank) >= ord(SELN_CARET) &&
 	ord(my_descriptor.rank) <= ord(SELN_SHELF) &&
+	agent != (Seln_agent_info *) NULL &&
 	seln_equal_access(&my_descriptor.access,
 		   &agent->client_holder[ord(my_descriptor.rank)].access)) {
 	if (agent->client_holder[ord(my_descriptor.rank)].state == SELN_FILE) {
