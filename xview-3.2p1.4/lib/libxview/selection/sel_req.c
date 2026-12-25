@@ -1693,7 +1693,7 @@ Sel_req_info   *selReq;
 
 	   response = selection_ask(server,&holder,SELN_REQ_CONTENTS_ASCII,0,0);
 
-	   reply->data = (Xv_opaque )response->data+sizeof(SELN_REQ_CONTENTS_ASCII);
+	   reply->data = (Xv_opaque) response->data + sizeof(Attr_attribute);
 	   reply->data = (Xv_opaque) strdup((char *) reply->data);
 	   reply->length = strlen( (char *) reply->data );
 	   reply->format = 8;
