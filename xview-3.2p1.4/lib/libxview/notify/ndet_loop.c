@@ -84,7 +84,11 @@ pkg_private_data struct sigaction ndet_prev_sigvec[NSIG];
 #ifdef vax			/* vax signal handlers return ints */
 pkg_private int ndet_signal_catcher();
 #else				/* sun signal handlers are void */
+#ifdef __linux__
+pkg_private void ndet_signal_catcher(int, siginfo_t *, void *);
+#else
 pkg_private void ndet_signal_catcher();
+#endif
 #endif
 
 #if !defined(SVR4) && !defined(__linux__)
@@ -96,7 +100,11 @@ pkg_private_data struct sigaction ndet_sigvec =
 #ifndef __linux__
 	{SA_RESTART, {ndet_signal_catcher}, {0}, {0,0}};
 #else
-	{ndet_signal_catcher, {0}, SA_RESTART};
+	/*
+	 * SA_SIGINFO is required for the kernel to pass siginfo and context.
+	 * x86 fills those arguments anyway; other architectures do not.
+	 */
+	{.sa_sigaction = ndet_signal_catcher, .sa_flags = SA_RESTART | SA_SIGINFO};
 #endif
 	static int      ndet_signal_code;
 	static ucontext_t *ndet_signal_context;
@@ -789,6 +797,12 @@ pkg_private int			/* Should be static but there might be
 pkg_private void		/* Should be static but there might be
 				 * clients of it */
 #endif
+#ifdef __linux__
+ndet_signal_catcher(sig, info, scp)
+    int             sig;
+    siginfo_t      *info;
+    void           *scp;
+#else
 ndet_signal_catcher(sig, code, scp)
     int             sig;
     int             code;
@@ -797,9 +811,13 @@ ndet_signal_catcher(sig, code, scp)
 #else /* SVR4 */
     ucontext_t *scp;
 #endif /* SVR4 */
+#endif /* __linux__ */
 {
 
-#if defined(SVR4) || defined(__linux__)
+#ifdef __linux__
+    struct sigaction *old_action = &ndet_prev_sigvec[sig];
+    int             code = info ? info->si_code : 0;
+#elif defined(SVR4)
     void        (*old_handler) () = ndet_prev_sigvec[sig].sa_handler;
 #else
     void        (*old_handler) () = ndet_prev_sigvec[sig].sv_handler;
@@ -841,8 +859,17 @@ Done:
      * definition but is included as a means of reducing compatibility
      * problems.
      */
+#ifdef __linux__
+    if (old_action->sa_flags & SA_SIGINFO) {
+	if (old_action->sa_sigaction != NULL)
+	    old_action->sa_sigaction(sig, info, scp);
+    } else if (old_action->sa_handler != SIG_DFL
+	       && old_action->sa_handler != SIG_IGN)
+	old_action->sa_handler(sig);
+#else
     if (old_handler != SIG_DFL && old_handler != SIG_IGN)
 	old_handler(sig, code, scp);
+#endif
 
     /* This write guarentees that the select will return so the signal can
      * be processed.

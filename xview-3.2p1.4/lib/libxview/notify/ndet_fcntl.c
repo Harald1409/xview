@@ -18,7 +18,7 @@ static char     sccsid[] = "@(#)ndet_fcntl.c 20.13 93/06/28 Copyr 1985 Sun Micro
 #include <xview_private/ntfy.h>
 #include <xview_private/ndet.h>
 
-extern int notify_fcntl(int, int, int);
+extern int notify_fcntl(int, int, long);
 #include <signal.h>
 #include <fcntl.h>
 #ifdef SVR4
@@ -45,10 +45,10 @@ fcntl(int fd, int cmd, ...) {
     fd_set          bit;
     int             res;
     va_list         args;
-    int             arg;
+    long            arg;	/* a flag word, or a pointer (F_SETLK...) */
 
     va_start(args, cmd);
-    arg = va_arg(args, int);
+    arg = va_arg(args, long);
     va_end(args);
 #endif /* __linux__ */
 
