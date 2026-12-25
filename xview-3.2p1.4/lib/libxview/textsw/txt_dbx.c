@@ -90,6 +90,26 @@ textsw_screen_line_count(abstract)
     return (view ? view->e_view->line_table.last_plus_one - 1 : 0);
 }
 
+/*
+ * Width of one column: the width of 'm', if the font has that character.
+ * Never returns 0, because the callers divide by it.
+ */
+Pkg_private int
+textsw_font_column_width(x_font_info)
+    XFontStruct    *x_font_info;
+{
+    int             width = 0;
+
+    if (x_font_info->per_char && 'm' >= x_font_info->min_char_or_byte2
+	&& 'm' <= x_font_info->max_char_or_byte2)
+	width = x_font_info->per_char['m' - x_font_info->min_char_or_byte2].width;
+    if (width <= 0)
+	width = x_font_info->min_bounds.width;
+    if (width <= 0)
+	width = x_font_info->max_bounds.width;
+    return (width > 0 ? width : 1);
+}
+
 Pkg_private int
 textsw_screen_column_count(abstract)
     Textsw          abstract;
@@ -98,12 +118,8 @@ textsw_screen_column_count(abstract)
     PIXFONT        *font = (PIXFONT *) xv_get(abstract, WIN_FONT);
     XFontStruct	*x_font_info = (XFontStruct *)xv_get((Xv_opaque)font, FONT_INFO);
 
-    if (x_font_info->per_char)  {
-        return (view->e_view->rect.r_width / x_font_info->per_char['m' - x_font_info->min_char_or_byte2].width);
-    }
-    else  {
-        return (view->e_view->rect.r_width / x_font_info->min_bounds.width);
-    }
+    return (view ? view->e_view->rect.r_width
+	    / textsw_font_column_width(x_font_info) : 0);
 }
 
 /*

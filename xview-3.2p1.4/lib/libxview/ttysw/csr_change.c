@@ -202,7 +202,9 @@ ttysw_pstring(s, mode, col, row, op)
     x_home = x_font_info->min_bounds.lbearing;
     y_home = -chrbase;
 #else
-    x_home =  x_font_info->per_char ?
+    x_home = (x_font_info->per_char
+	      && TTYSW_HOME_CHAR >= x_font_info->min_char_or_byte2
+	      && TTYSW_HOME_CHAR <= x_font_info->max_char_or_byte2) ?
               x_font_info->per_char[TTYSW_HOME_CHAR -
                          x_font_info->min_char_or_byte2].lbearing
              : x_font_info->min_bounds.lbearing;
