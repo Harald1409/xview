@@ -26,7 +26,8 @@ typedef struct es_object *Es_handle;
 #define ES_NULL		((Es_handle)0)
 
 typedef long int	Es_index;
-#define ES_CANNOT_SET	((Es_index)0x80000000)
+/* via int: negative, and unchanged when stored in an int, on 64-bit too */
+#define ES_CANNOT_SET	((Es_index)(int)0x80000000)
 #define ES_INFINITY	((Es_index)0x77777777)
 
 typedef long int	Es_status;
