@@ -512,7 +512,7 @@ xv_input_readevent(window, event, block, type, im)
 {
     register Xv_Drawable_info *info;
     unsigned int    xevent_mask;
-    XEvent          xevent;
+    static XEvent   xevent;	/* the returned event keeps a pointer to it */
     extern Xv_object xv_default_display;
     Xv_object	    retval;
 
