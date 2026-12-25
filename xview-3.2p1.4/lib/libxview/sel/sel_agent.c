@@ -1599,11 +1599,12 @@ convert_target_to_attr(dpy, agent, target)
 {
     Seln_attribute attr = SELN_REQ_UNKNOWN;
     Window	   	   win = agent->xid;
+    caddr_t	   data;
 
 			       /* If we already have the attr associated with */
 			       /* this atom hashed away somewhere, return it. */
-    if (XFindContext(dpy, win, (XContext) target, (caddr_t *)&attr) != XCNOENT)
-	return attr;
+    if (XFindContext(dpy, win, (XContext) target, &data) != XCNOENT)
+	return (Seln_attribute) (long) data;
 			       /* Else go the opposite direction. Since we    */
 			       /* have the atom, get the name assoc. with it. */
 			       /* Save that info away so we don't have to     */
