@@ -228,7 +228,7 @@ panel_num_text_set_avlist(item_public, avlist)
 	    break;
 
 	  case XV_KEY_DATA:
-	    if (avlist[1] == XV_HELP)
+	    if ((unsigned int) avlist[1] == XV_HELP)
 		xv_set(dp->text_field, XV_HELP_DATA, avlist[2], 0);
 	    break;
 

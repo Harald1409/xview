@@ -47,6 +47,13 @@ Xv_private_data int xv_free_unreferenced;
 Xv_private int  xv_destroy_status();
 static Attr_attribute xv_next_key;	/* = 0 for -A-R */
 
+/*
+ * Keys are attributes or numbers from xv_unique_key(), and callers pass them
+ * as int. The other half of a 64-bit argument on the stack is undefined, so
+ * look at the lower 32 bits only.
+ */
+#define KEY_VALUE(arg)	((Attr_attribute) (unsigned int) (arg))
+
 static Generic_node *add_node();
 static Generic_node *find_node();
 static void	     delete_node();
@@ -261,12 +268,7 @@ generic_set_avlist(object, avlist)
 	    break;
 
 	  case XV_KEY_DATA:
-/* Alpha compatibility, mbuck@debian.org */
-#if defined(__LP64__)
-	    key = (unsigned long) avlist[1];
-#else
-	    key = (int) avlist[1];
-#endif
+	    key = KEY_VALUE(avlist[1]);
 	    existing_node = node = find_node(object, key, &prev);
 	    if (!node) {
 		node = add_node(object, key);
@@ -293,12 +295,7 @@ generic_set_avlist(object, avlist)
 	  case XV_KEY_DATA_COPY_PROC:
 	  case XV_KEY_DATA_REMOVE:
 	  case XV_KEY_DATA_REMOVE_PROC:
-/* Alpha compatibility, mbuck@debian.org */
-#if defined(__LP64__)
-	    key = (unsigned long) avlist[1];
-#else
-	    key = (int) avlist[1];
-#endif
+	    key = KEY_VALUE(avlist[1]);
 	    node = find_node(object, key, &prev);
 	    if (node) {
 		switch ((Xv_generic_attr) (*avlist)) {
@@ -393,7 +390,7 @@ generic_get(object, status, attr, args)
       case XV_KEY_DATA:
       case XV_KEY_DATA_COPY_PROC:
       case XV_KEY_DATA_REMOVE_PROC:
-	key = va_arg(args, Attr_attribute);
+	key = KEY_VALUE(va_arg(args, Attr_attribute));
 	node = find_node(object, key, &prev);
 	if (node) {
 	    switch (attr) {
