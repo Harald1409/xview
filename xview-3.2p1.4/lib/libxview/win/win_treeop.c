@@ -142,6 +142,9 @@ win_setlink(window, linkname, number)
       case WL_COVERED:		/* set older sibling */
       case WL_COVERING:	/* younger       */
 	sub_root = xv_xid(info);
+	/* No sibling on that side, or already there: nothing to do. */
+	if (number == (XID) WIN_NULLLINK || number == sub_root)
+	    return;
 	link_info.sibling = number;
 	link_info.stack_mode = (linkname == WL_COVERED) ? Above : Below;
 	break;
