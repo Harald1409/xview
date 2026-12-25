@@ -3513,9 +3513,8 @@ Font_return_attrs return_attrs;
     known_styles = linfo->known_styles;
     len_of_style = (return_attrs->style) ? strlen(return_attrs->style):0;
 
-    for (i=0, current_entry = known_styles[i]; 
-		i < FONT_NUM_KNOWN_STYLES; 
-		current_entry = known_styles[++i])  {
+    for (i=0; i < FONT_NUM_KNOWN_STYLES; i++)  {
+	current_entry = known_styles[i];
 	if (font_string_compare_nchars(current_entry.style, return_attrs->style,
 		MAX((int)strlen(current_entry.style), len_of_style)) == 0) {
 
@@ -3545,9 +3544,8 @@ Font_return_attrs return_attrs;
     len_of_weight = (return_attrs->weight) ? strlen(return_attrs->weight):0;
     len_of_slant = (return_attrs->slant) ? strlen(return_attrs->slant):0;
 
-    for (i=0, current_entry = known_styles[i]; 
-		i < FONT_NUM_KNOWN_STYLES; 
-		current_entry = known_styles[++i])  {
+    for (i=0; i < FONT_NUM_KNOWN_STYLES; i++)  {
+	current_entry = known_styles[i];
 	if ( (font_string_compare_nchars(current_entry.weight, return_attrs->weight,
 			      MAX((int)strlen(current_entry.weight), len_of_weight)) == 0) &&
 	     (font_string_compare_nchars(current_entry.slant, return_attrs->slant,
