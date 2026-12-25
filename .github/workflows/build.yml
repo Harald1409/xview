@@ -1,0 +1,49 @@
+name: Build and test
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Debian 13 (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    container: debian:13
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: ARM 64, runner: ubuntu-24.04-arm }
+          - { name: Intel/AMD 64, runner: ubuntu-24.04 }
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install packages
+        run: ci/packages.sh
+
+      - name: Build
+        run: ci/build.sh
+
+      - name: Test
+        run: ci/test.sh
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-${{ runner.arch }}
+          path: ci-out/logs/
+          if-no-files-found: ignore
