@@ -17,33 +17,45 @@ jobs:
   build:
     name: Debian 13 (${{ matrix.name }})
     runs-on: ${{ matrix.runner }}
-    container: debian:13
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: ARM 64, runner: ubuntu-24.04-arm }
-          - { name: Intel/AMD 64, runner: ubuntu-24.04 }
+          - { name: ARM 64, id: arm64, runner: ubuntu-24.04-arm, platform: linux/arm64, arch: linux64 }
+          - { name: Intel/AMD 64, id: amd64, runner: ubuntu-24.04, platform: linux/amd64, arch: linux64 }
+          - { name: Intel 32, id: i386, runner: ubuntu-24.04, platform: linux/386, arch: linux32 }
+    env:
+      # linux32 makes "uname -m" report a 32-bit machine
+      RUN: docker exec xview ${{ matrix.arch }}
     steps:
       - name: Check out source
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
+      # Not a job container: the actions are 64-bit programs and could not
+      # run inside a 32-bit one.
+      - name: Start Debian 13
+        run: |
+          docker run -d --init --name xview --platform ${{ matrix.platform }} \
+            -v "$PWD:/src" -w /src debian:13 sleep infinity
+          $RUN uname -m
+          $RUN dpkg --print-architecture
+
       - name: Install packages
-        run: ci/packages.sh
+        run: $RUN ci/packages.sh
 
       - name: Build
-        run: ci/build.sh
+        run: $RUN ci/build.sh
 
       - name: Test
-        run: ci/test.sh
+        run: $RUN ci/test.sh
 
       - name: Upload logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: logs-${{ runner.arch }}
+          name: logs-${{ matrix.id }}
           path: ci-out/logs/
           if-no-files-found: ignore

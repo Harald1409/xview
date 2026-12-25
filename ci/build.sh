@@ -28,4 +28,4 @@ find contrib/examples -type f -perm -u+x | while read -r f; do
     file -b "$f" | grep -q ELF && cp "$f" "$OUT/examples/"
 done
 find contrib/examples -name '*.bm' -exec cp {} "$OUT/exdata/" \;
-echo "built for $(uname -m), $(ls "$OUT/examples" | wc -l) example programs"
+echo "built for $(uname -m), $(getconf LONG_BIT)-bit, $(ls "$OUT/examples" | wc -l) example programs"
