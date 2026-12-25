@@ -440,6 +440,11 @@ ttysw_folio_set(ttysw_folio_public, avlist)
     Tty             ttysw_folio_public;
     Tty_attribute   avlist[];
 {
+    /* Nothing left to set when the tty is being destroyed */
+    if (IS_TTY(ttysw_folio_public) &&
+	((Xv_tty *) ttysw_folio_public)->private_data == XV_NULL)
+	return (XV_OK);
+
 #ifdef OW_I18N
     return (ttysw_set_internal(ttysw_folio_public, avlist, 1));
 #else

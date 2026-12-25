@@ -163,6 +163,9 @@ ttysw_destroy(ttysw_folio_public, status)
 	ttysw_done(ttysw_folio_private);
 	(void) notify_remove((Notify_client)ttysw_folio_public);
 	(void) notify_remove((Notify_client)ttysw_folio_private);
+	/* The openwin part is destroyed later and still sets attributes */
+	if (IS_TTY(ttysw_folio_public))
+	    ((Xv_tty *) ttysw_folio_public)->private_data = XV_NULL;
 	return (XV_OK);
     }
     return (XV_OK);
