@@ -181,8 +181,8 @@ textsw_do_move(view, selection_is_local)
 	result = seln_ask(&holder, SELN_REQ_IS_READONLY, 0, 0);
 	data = result->data;
 	/* Test if is SELN_IS_READONLY */
-	data += sizeof(Seln_attribute);
-	is_read_only = *(int *) data;
+	data += sizeof(Attr_attribute);
+	is_read_only = (int) *(long *) data;
 
 	if (is_read_only) {
 	    return (TEXTSW_PE_READ_ONLY);
@@ -194,7 +194,7 @@ textsw_do_move(view, selection_is_local)
 #endif
 	    data = result->data;
 	    /* Test if is SELN_REQ_CONTENTS_ASCII */
-	    data += sizeof(Seln_attribute);
+	    data += sizeof(Attr_attribute);
 	    string = MALLOC(STRLEN((CHAR *)data) + 1);
 	    STRCPY(string, (CHAR *)data);
 	    result = seln_ask(&holder, SELN_REQ_COMMIT_PENDING_DELETE, 0, 0);

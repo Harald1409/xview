@@ -1286,9 +1286,9 @@ textsw_set_copy_or_quick_move_cursor(folio)
 				  SELN_REQ_FUNC_KEY_STATE, 0,
 				  0);
 		data = (char *)result->data;
-		data += sizeof(Seln_attribute);
+		data += sizeof(Attr_attribute);
 
-		if ((int) SELN_FN_DELETE == *(int *) data) {
+		if ((long) SELN_FN_DELETE == *(long *) data) {
 		    folio->track_state |= TXTSW_TRACK_QUICK_MOVE;
 		}
 	    }

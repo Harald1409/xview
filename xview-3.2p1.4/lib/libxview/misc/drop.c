@@ -81,11 +81,11 @@ xv_decode_drop(ev, buffer, bsize)
 	if (seln_buffer->status == SELN_FAILED)
 	    return(DD_FAILED);
 
-	if (*((Seln_attribute *) seln_buffer->data) != SELN_REQ_CONTENTS_ASCII)
+	if (*((Attr_attribute *) seln_buffer->data) != SELN_REQ_CONTENTS_ASCII)
 	    return(DD_FAILED);
 
 	data = (char *) seln_buffer->data;
-	data += sizeof(SELN_REQ_CONTENTS_ASCII);
+	data += sizeof(Attr_attribute);
 
 	return_value = data_length = strlen(data);
 	if (data_length >= bsize) {
