@@ -521,7 +521,7 @@ create_load_items(panel, view)
 
     CHAR            load_string[MAX_STR_LENGTH];
     char            current_dir_load_string[MAX_STR_LENGTH];
-    int             dummy;
+    Es_index        dummy;
 
     load_string[0] = '\0';
     (void) textsw_get_selection(view, &dummy, &dummy, load_string, MAX_STR_LENGTH);

@@ -1368,7 +1368,7 @@ textsw_find_do_menu_action(cmd_menu, cmd_item)
 	break;
 
       case TEXTSW_MENU_SEL_ENCLOSE_FIELD:{
-	    int             first, last_plus_one;
+	    Es_index        first, last_plus_one;
 
 	    first = last_plus_one = EV_GET_INSERT(textsw->views);
 	    (void) textsw_match_field_and_normalize(view, &first, &last_plus_one,

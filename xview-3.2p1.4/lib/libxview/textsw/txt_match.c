@@ -318,7 +318,7 @@ match_cmd_proc(item, event)
 	    break;
 	  case 2:{
 		Textsw_folio    folio = FOLIO_FOR_VIEW(view);
-		int             first, last_plus_one;
+		Es_index        first, last_plus_one;
 
 		first = last_plus_one = EV_GET_INSERT(folio->views);
 		(void) textsw_match_field_and_normalize(view,

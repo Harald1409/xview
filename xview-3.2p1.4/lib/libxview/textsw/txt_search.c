@@ -179,7 +179,7 @@ do_replace_proc(view)
     Textsw          textsw = VIEW_REP_TO_ABS(view);
     CHAR            buf[MAX_STR_LENGTH];
     int             selection_found;
-    int             first, last_plus_one;
+    Es_index        first, last_plus_one;
 
 
 
@@ -351,7 +351,7 @@ create_search_items(panel, view)
     static char    *forward = "Forward";
     static int	   init_str = 0;
     CHAR           search_string[MAX_STR_LENGTH];
-    int            dummy;
+    Es_index       dummy;
     Pkg_private void search_event_proc();
 
     if (!init_str)  {

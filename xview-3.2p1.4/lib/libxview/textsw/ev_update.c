@@ -128,7 +128,8 @@ ev_lt_delta(view, before_edit, delta)
 	}
     }
     if (delta != 0) {
-	ev_update_lt_after_edit(&view->line_table, before_edit, delta);
+	ev_update_lt_after_edit(&view->line_table, before_edit,
+				(long int) delta);
 	result = TRUE;
     }
     return result;

@@ -1185,7 +1185,7 @@ textsw_do_again(view, x, y)
 
 		if ((field_flag == TEXTSW_FIELD_ENCLOSE) ||
 		    (field_flag == TEXTSW_DELIMITER_ENCLOSE)) {
-		    int             first, last_plus_one;
+		    Es_index        first, last_plus_one;
 
 		    first = last_plus_one = EV_GET_INSERT(textsw->views);
 		    matched = textsw_match_field_and_normalize(view, &first, &last_plus_one, start_marker, STRLEN(start_marker), field_flag, TRUE);

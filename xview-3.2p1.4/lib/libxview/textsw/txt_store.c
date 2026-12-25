@@ -252,7 +252,7 @@ create_store_items(panel, view)
 
     CHAR            store_string[MAX_STR_LENGTH];
     char            current_dir_store_string[MAX_STR_LENGTH];
-    int             dummy;
+    Es_index        dummy;
 
 
     store_string[0] = '\0';

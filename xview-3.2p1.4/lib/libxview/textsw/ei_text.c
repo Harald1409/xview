@@ -174,10 +174,10 @@ ei_plain_text_set_tab_width(eih, tab_width)
 static int
 ei_plain_text_set_tab_widths(eih, widths, adjust_for_font)
     Ei_handle       eih;
-    int            *widths;
+    Attr_avlist     widths;	/* one int per attribute slot */
     int             adjust_for_font;
 /*
- * Passing widths == (int *)0 will remove the tab stops unless
+ * Passing widths == (Attr_avlist)0 will remove the tab stops unless
  * adjust_for_font is TRUE, in which case the pixel version of the stops will
  * be recomputed from the existing widths and (new) font.
  */
@@ -186,9 +186,9 @@ ei_plain_text_set_tab_widths(eih, widths, adjust_for_font)
     register int    i, factor;
 /*    XFontStruct		*x_font_info;*/
 
-    if (widths && widths[0] > 0) {
+    if (widths && (int) widths[0] > 0) {
 	/* Count the number of widths passed and ensure space for them. */
-	for (i = 0; widths[i] > 0; i++) {
+	for (i = 0; (int) widths[i] > 0; i++) {
 	}
 	if (private->max_tab_stops < i) {
 	    if (private->max_tab_stops > 0) {
@@ -302,7 +302,7 @@ ei_plain_text_set_font(eih, font)
     private->x_font_info = (XFontStruct *)xv_get((Xv_opaque)font, FONT_INFO);
     private->height = xv_get((Xv_opaque)font, FONT_DEFAULT_CHAR_HEIGHT);
     ei_plain_text_set_tab_width(eih, private->tab_width);
-    ei_plain_text_set_tab_widths(eih, (int *) 0, TRUE);
+    ei_plain_text_set_tab_widths(eih, (Attr_avlist) 0, TRUE);
     private->pf_font = tempPf;
 #ifdef OW_I18N
     ei_plain_text_set_dummy_char(eih);
