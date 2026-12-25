@@ -470,6 +470,25 @@ ttysw_prioritizer(tty_public, nfd, ibits_ptr, obits_ptr, ebits_ptr,
     return (NOTIFY_DONE);
 }
 
+/*
+ * Size in characters of a terminal window that is in text mode. The text,
+ * tty and termsw packages share one public object, and its private data may
+ * be that of the tty at this point, so select the text data meanwhile.
+ */
+Pkg_private void
+ttysw_text_dimensions(ttysw_view, columns, rows)
+    Ttysw_view_handle ttysw_view;
+    int            *columns, *rows;
+{
+    Xv_termsw_view *view = (Xv_termsw_view *) TTY_VIEW_PUBLIC(ttysw_view);
+    Xv_opaque       saved_private = view->parent_data.private_data;
+
+    view->parent_data.private_data = view->private_text;
+    *columns = textsw_screen_column_count((Textsw) view);
+    *rows = textsw_screen_line_count((Textsw) view);
+    view->parent_data.private_data = saved_private;
+}
+
 Pkg_private void
 ttysw_resize(ttysw_view)
     Ttysw_view_handle ttysw_view;
@@ -484,8 +503,10 @@ ttysw_resize(ttysw_view)
     pagemode = ttysw_getopt((caddr_t) ttysw, TTYOPT_PAGEMODE);
     (void) ttysw_setopt((caddr_t) ttysw, TTYOPT_PAGEMODE, 0);
     if (ttysw_getopt((caddr_t) ttysw, TTYOPT_TEXT)) {
-	(void) xv_tty_new_size(ttysw, textsw_screen_column_count(TTY_PUBLIC(ttysw)),
-			       textsw_screen_line_count(TTY_PUBLIC(ttysw)));
+	int             columns, rows;
+
+	ttysw_text_dimensions(ttysw_view, &columns, &rows);
+	(void) xv_tty_new_size(ttysw, columns, rows);
     } else {
 	/* Have character image update self */
 	csr_resize(ttysw_view);

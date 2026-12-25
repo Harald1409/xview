@@ -40,7 +40,7 @@ extern int win_getrect();
 extern int win_setrect();
 Pkg_private int frame_width_from_columns();
 Pkg_private int frame_height_from_lines();
-Pkg_private int textsw_screen_column_count();
+Pkg_private void ttysw_text_dimensions();
 
 
 
@@ -175,8 +175,7 @@ ttytlsw_escape(ttysw_view_public, c, ac, av)
 	{
 		int rows, columns;
 		if (ttysw_getopt((caddr_t) ttysw, TTYOPT_TEXT)) {
-			rows = textsw_screen_line_count(TTY_PUBLIC(ttysw));
-			columns = textsw_screen_column_count(TTY_PUBLIC(ttysw));
+			ttysw_text_dimensions(ttysw->view, &columns, &rows);
 		}
 		else {
 			rows = y_to_row(winheightp);
