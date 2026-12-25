@@ -88,6 +88,37 @@ attr_clean_zero(v)
 #define attr_clean_zero(v) (v)
 #endif
 
+/*
+ * Is the value of this attribute an int? Attributes of XView that carry
+ * something wider are declared as ATTR_WIDE_INT, but packages of other
+ * programs may still pass pointers as ATTR_INT, so leave theirs alone.
+ */
+static int
+attr_is_int( attr )
+   Attr_attribute attr;
+{
+   switch( ATTR_BASE_TYPE(attr) )
+   {
+      case ATTR_BASE_BOOLEAN:
+      case ATTR_BASE_ENUM:
+         return( TRUE );
+
+      case ATTR_BASE_INT:
+      case ATTR_BASE_SHORT:
+      case ATTR_BASE_CHAR:
+      case ATTR_BASE_X:
+      case ATTR_BASE_INDEX_X:
+      case ATTR_BASE_Y:
+      case ATTR_BASE_INDEX_Y:
+      case ATTR_BASE_XY:
+      case ATTR_BASE_INDEX_XY:
+         return( ATTR_PKG(attr) >= ATTR_PKG_FIRST );
+
+      default:
+         return( FALSE );
+   }
+}
+
 Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
    va_list valist1;
    Attr_avlist avlist1;
@@ -150,11 +181,10 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
             for( i=0; i < cardinality; i++ )
             {
                /*
-                * Booleans and enums are ints for the caller: the upper half
-                * of the slot is undefined. (ATTR_INT also carries pointers.)
+                * These are ints for the caller: the upper half of the slot
+                * is undefined on 64-bit systems.
                 */
-               if( ATTR_BASE_TYPE(attr) == ATTR_BASE_BOOLEAN ||
-                   ATTR_BASE_TYPE(attr) == ATTR_BASE_ENUM )
+               if( attr_is_int( attr ) )
                   *avlist++ = (Attr_attribute) (long) va_arg( valist, int );
                else
                   *avlist++ = attr_clean_zero( va_arg( valist, Attr_attribute ) );
