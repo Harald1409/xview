@@ -75,7 +75,7 @@ we_setinitdata(initialrect, initialsavedrect, iconic)
     strcpy( rectstr, WE_INITIALDATA );
     strcat( rectstr, "=" );
     (void) sprintf(rectstr + strlen( rectstr ),
-                   "%04d,%04d,%04d,%04d,%04d,%04d,%04d,%04d,%04ld", 
+                   "%04d,%04d,%04d,%04d,%04d,%04d,%04d,%04d,%04d", 
                    initialrect->r_left, initialrect->r_top, 
                    initialrect->r_width, initialrect->r_height, 
                    initialsavedrect->r_left, initialsavedrect->r_top, 
@@ -94,7 +94,7 @@ we_getinitdata(initialrect, initialsavedrect, iconic)
     if (_we_setstrfromenvironment(WE_INITIALDATA, rectstr)) 
         return (-1); 
     else { 
-        if (sscanf(rectstr, "%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd", 
+        if (sscanf(rectstr, "%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%d", 
                    &initialrect->r_left, &initialrect->r_top, 
                    &initialrect->r_width, &initialrect->r_height, 
                    &initialsavedrect->r_left, &initialsavedrect->r_top, 

@@ -63,7 +63,7 @@ Open:
     }
     /* Make so everyone can access */
     (void) fchmod(fileno(file), 0666);
-    (void) fprintf(file, "TYPE=%ld, ITEMS=%ld, ITEMBYTES=%ld, PUBFLAGS=%lx, PRIVDATA=%lx\n",
+    (void) fprintf(file, "TYPE=%d, ITEMS=%d, ITEMBYTES=%d, PUBFLAGS=%x, PRIVDATA=%lx\n",
 		   sel->sel_type, sel->sel_items, sel->sel_itembytes,
 		   sel->sel_pubflags, sel->sel_privdata);
     (*sel_write) (sel, file);
@@ -80,6 +80,7 @@ selection_get(sel_read, window)
     FILE           *file;
     int             c;
     int             n;
+    char            end;
 
     *sel = selnull;
     (void) win_lockdata(window);
@@ -100,14 +101,14 @@ selection_get(sel_read, window)
     } else
 	(void) ungetc(c, file);
     if ((n = fscanf(file,
-	 "TYPE=%ld, ITEMS=%ld, ITEMBYTES=%ld, PUBFLAGS=%lx, PRIVDATA=%lx%c",
+	 "TYPE=%d, ITEMS=%d, ITEMBYTES=%d, PUBFLAGS=%x, PRIVDATA=%lx%c",
 		    &sel->sel_type, &sel->sel_items, &sel->sel_itembytes,
-		    &sel->sel_pubflags, &sel->sel_privdata, &c)) != 6) {
+		    &sel->sel_pubflags, &sel->sel_privdata, &end)) != 6) {
 	(void) win_unlockdata(window);
 	(void) fprintf(stderr, 
 		XV_MSG("%s not in correct format\n"),
 		       selection_filename());
-	(void) fprintf(stderr, "TYPE=%ld, ITEMS=%ld, ITEMBYTES=%ld, PUBFLAGS=%lx, PRIVDATA=%lx c=%c, n=%ld\n",
+	(void) fprintf(stderr, "TYPE=%d, ITEMS=%d, ITEMBYTES=%d, PUBFLAGS=%x, PRIVDATA=%lx c=%c, n=%d\n",
 		       sel->sel_type, sel->sel_items, sel->sel_itembytes,
 		       sel->sel_pubflags, sel->sel_privdata, c, n);
 	goto Cleanup;

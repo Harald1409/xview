@@ -441,8 +441,12 @@ initVisual(dpy, scrInfo)
 	 * Note: %i converts from hex (if leading "0x"), from octal (if
 	 * leading "0"), otherwise from decimal.
 	 */
-	if (1 == sscanf(buf, "%i", &vtemplate.visualid))
+	int	visualid;
+
+	if (1 == sscanf(buf, "%i", &visualid)) {
+	    vtemplate.visualid = visualid;
 	    vinfomask |= VisualIDMask;
+	}
     }
 
     if (vinfomask != 0) {

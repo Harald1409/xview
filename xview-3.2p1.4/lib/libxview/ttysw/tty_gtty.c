@@ -317,7 +317,7 @@ we_getptyparms(tp)
     }
 #else /* __linux__ */
 	if (sscanf(str,
-		"%ld,%ld,%ld,%ld,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd",
+		"%u,%u,%u,%u,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd,%hd",
 		&tp->c_iflag, &tp->c_oflag, &tp->c_cflag, &tp->c_lflag,
 		&temps[0],  &temps[1],  &temps[2],  &temps[3],
 		&temps[4],  &temps[5],  &temps[6],  &temps[7],
