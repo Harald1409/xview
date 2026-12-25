@@ -3,7 +3,21 @@
 set -e
 
 echo "imake-wrapper: running imake $* in directory `pwd`"
-/usr/bin/X11/imake "$@"
+# The real imake: the first one in the PATH that is not this wrapper
+here=`cd "\`dirname "$0"\`" && pwd`
+real=
+IFS=:
+for d in $PATH /usr/bin/X11; do
+  if [ -z "$real" ] && [ -x "$d/imake" ] && [ "`cd "$d" && pwd`" != "$here" ]; then
+    real="$d/imake"
+  fi
+done
+unset IFS
+if [ -z "$real" ]; then
+  echo "imake-wrapper: imake is not installed" >&2
+  exit 1
+fi
+"$real" "$@"
 if [ -f "$IMAKEAPPEND" ]; then
   cat "$IMAKEAPPEND" >> Makefile
 fi
