@@ -23,9 +23,9 @@ static int      top_pair(), left_pair();
 
 
 Pkg_private int
-panel_normalize_scroll(sb, offset, motion, vs)
+panel_normalize_scroll(sb, start, motion, vs)
     Scrollbar       sb;
-    long unsigned   offset;
+    long unsigned   start;
     Scroll_motion   motion;
     long unsigned  *vs;
 {
@@ -36,6 +36,7 @@ panel_normalize_scroll(sb, offset, motion, vs)
     int             line_ht;
     int             align_to_max, scrolling_up, vertical;
     Item_info      *low_ip, *high_ip;
+    int             offset = (int) start;	/* can become negative */
 
     vertical = (Scrollbar_setting) xv_get(sb, SCROLLBAR_DIRECTION)
 	== SCROLLBAR_VERTICAL;
