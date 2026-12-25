@@ -265,7 +265,7 @@ typedef enum {
 	 * Panel_numeric_text_item, Panel_slider_item and Panel_text_item
 	 * attributes.
 	 */
-	PANEL_VALUE		= PANEL_ATTR(ATTR_INT, 			 180),
+	PANEL_VALUE		= PANEL_ATTR(ATTR_WIDE_INT, 			 180),
 
 	/* Panel_choice_item and Panel_list_item attributes */
 	PANEL_CHOOSE_NONE	= PANEL_ATTR(ATTR_BOOLEAN,		  33),
@@ -408,7 +408,7 @@ typedef enum {
 	PANEL_CHOICE_STRING_WCS		= PANEL_ATTR(PANEL_INDEX_STRING,          23),
 	PANEL_CHOICE_STRINGS_WCS	= 
 			PANEL_ATTR(ATTR_LIST_INLINE(ATTR_NULL, ATTR_WSTRING),      24),
-	PANEL_VALUE_WCS			= PANEL_ATTR(ATTR_INT,                   181),
+	PANEL_VALUE_WCS			= PANEL_ATTR(ATTR_WIDE_INT,                   181),
 	PANEL_LIST_INSERT_STRINGS_WCS	= PANEL_ATTR(ATTR_OPAQUE_PAIR,		 165),
 	PANEL_LIST_STRING_WCS		= PANEL_ATTR(PANEL_INDEX_STRING,         115),
 	PANEL_LIST_STRINGS_WCS		=

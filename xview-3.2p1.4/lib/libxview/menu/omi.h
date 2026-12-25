@@ -42,7 +42,7 @@
  */
 #define ATTR_IMAGE_PTR			ATTR_OPAQUE
 #define ATTR_FONT_PTR			ATTR_OPAQUE
-#define ATTR_PIXRECT_INT_INT		ATTR_INT_TRIPLE
+#define ATTR_PIXRECT_INT_INT		ATTR_WIDE_INT_TRIPLE
 
 /*
  * Reserved for future use 
