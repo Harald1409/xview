@@ -394,7 +394,7 @@ static          Es_index
 ps_scratch_replace(esh, last_plus_one, count, buf, count_used)
     Es_handle       esh;
     Es_index        last_plus_one;
-    long int        count, *count_used;
+    int             count, *count_used;
     CHAR           *buf;
 {
     register Piece_table private = SCRATCH_TO_REP(esh);
@@ -763,7 +763,7 @@ static          Es_index
 ps_replace(esh, last_plus_one, count, buf, count_used)
     Es_handle       esh;
     Es_index        last_plus_one;
-    long int        count, *count_used;
+    int             count, *count_used;
     CHAR           *buf;
 {
 #ifdef DEBUG_TRACE
@@ -787,7 +787,7 @@ static          Es_index
 ps_debug_replace(esh, last_plus_one, count, buf, count_used)
     Es_handle       esh;
     Es_index        last_plus_one;
-    long int        count, *count_used;
+    int             count, *count_used;
     CHAR           *buf;
 {
 #endif
@@ -1112,7 +1112,7 @@ write_header_etc(esh, private, last_plus_one, count, buf, count_used,
     register Piece_table private;
     Es_index        last_plus_one;
     long int        count;
-    long int       *count_used;
+    int            *count_used;
     CHAR           *buf;
     Es_index       *contents_start;
     int            *deleted_pieces_length;
