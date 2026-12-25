@@ -15,8 +15,8 @@ CFLAGS_SUNOS41  = ${INCLUDE} -O
 CFLAGS_SUNOS5   = ${INCLUDE} -DSVR4 -O
 CFLAGS          = $(CFLAGS_$(OSTYPE))
 
-CURSES_LIB_SUNOS41 = -lcurses -ltermlib
-CURSES_LIB_SUNOS5  = -L/usr/ccs/lib -lcurses
+CURSES_LIB_SUNOS41 = -lncurses -ltermlib
+CURSES_LIB_SUNOS5  = -L/usr/ccs/lib -lncurses
 CURSES_LIB	   = $(CURSES_LIB_$(OSTYPE))
 
 # if you want special to pass special loader options to ld, set
