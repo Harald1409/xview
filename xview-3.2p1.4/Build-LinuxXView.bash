@@ -30,8 +30,9 @@ if [ -n "$BUILDPREFIX" ]; then
   IMAKE_EXTRA_INCLUDES="-I$BUILDPREFIX/usr/X11R6/include -I$BUILDPREFIX/usr/include -I$BUILDPREFIX/usr/include/X11"
   IMAKE_EXTRA_LOCAL_LDFLAGS="-L$BUILDPREFIX/usr/X11R6/lib -L$BUILDPREFIX/usr/lib -L$BUILDPREFIX/lib"
 fi
-# -std=gnu17: XView has K&R functions and declarations with empty parentheses,
+# -std=gnu11: XView has K&R functions and declarations with empty parentheses,
 # which C23, the default since gcc 15, does not accept.
+# gcc 7 (openSUSE Leap 15) does not know gnu17 yet.
 cat > imake.append <<EOF
 
 # Variable-definitions appended by imake-wrapper
@@ -41,7 +42,7 @@ cat > imake.append <<EOF
   INCLUDES      := -I`pwd`/build/include $IMAKE_EXTRA_INCLUDES -I$OWDEST/include \$(INCLUDES)
   LOCAL_LDFLAGS := -L`pwd`/lib/libolgx -L`pwd`/lib/libxview $IMAKE_EXTRA_LOCAL_LDFLAGS -L$OWDEST/lib \$(LOCAL_LDFLAGS)
   MAKEOVERRIDES  =
-  CFLAGS        += -std=gnu17 \$(EXTRA_CFLAGS)
+  CFLAGS        += -std=gnu11 \$(EXTRA_CFLAGS)
 # End of variable-definitions appended by imake-wrapper
 
 EOF
