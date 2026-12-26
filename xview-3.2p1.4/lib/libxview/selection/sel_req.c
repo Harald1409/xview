@@ -292,7 +292,6 @@ Attr_attribute  attr;
 va_list	    valist;
 {
     Sel_req_info *sel_req = SEL_REQUESTOR_PRIVATE(sel_req_public);
-    int		 arg;
     int          i;
     static Atom         *types=NULL;
     static char         **typeNames=NULL;
@@ -300,8 +299,12 @@ va_list	    valist;
     switch (attr) {
       case SEL_DATA:
 	/* Initiate a blocking request */
-        arg = va_arg(valist, int);
-	return (Xv_opaque) SelBlockReq( sel_req, arg, va_arg(valist, int));
+	{
+	    unsigned long *length = va_arg(valist, unsigned long *);
+	    int           *format = va_arg(valist, int *);
+
+	    return (Xv_opaque) SelBlockReq( sel_req, length, format );
+	}
       case SEL_REPLY_PROC:
 	return (Xv_opaque) sel_req->reply_proc;
       case XV_XID:
@@ -641,8 +644,9 @@ Atom           retType;
      * number of bytes of
      */
     if ( retType != reply->seln->atomList->incr )   {	
-	size = BYTE_SIZE( reply->length, reply->format );
-	SelSaveData( &size, reply, sizeof( int ) );
+	long  total = BYTE_SIZE( reply->length, reply->format );
+
+	SelSaveData( (char *)&total, reply, sizeof( total ) );
     }
 
     /*
@@ -689,7 +693,8 @@ Atom           retType;
 
 	/* We have the first batch of data */
 	(*selReq->reply_proc)( SEL_REQUESTOR_PUBLIC(selReq), target, 
-			       replyType, reply->data, size, 
+			       replyType, reply->data,
+			       size / UNIT_SIZE( reply->format ),
 			       reply->format );
 
 	offset += size;
@@ -1688,7 +1693,7 @@ Sel_req_info   *selReq;
 
 	   response = selection_ask(server,&holder,SELN_REQ_CONTENTS_ASCII,0,0);
 
-	   reply->data = (Xv_opaque )response->data+sizeof(SELN_REQ_CONTENTS_ASCII);
+	   reply->data = (Xv_opaque) response->data + sizeof(Attr_attribute);
 	   reply->data = (Xv_opaque) strdup((char *) reply->data);
 	   reply->length = strlen( (char *) reply->data );
 	   reply->format = 8;

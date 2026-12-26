@@ -143,8 +143,8 @@ main(int argc, char **argv)
 static void
 CreateSelection(Xv_Server server, Xv_object window)
 {
-    char   name[15];
-    int	   len;
+    char   name[256];
+    long   len;	/* format 32 data are longs */
     void   SelectionLose();
 
 			/* Primary selection, acquired whenever the arrow
@@ -166,7 +166,7 @@ CreateSelection(Xv_Server server, Xv_object window)
 			0);
 
 			/* Associate some selection items with the dnd object.*/
-    (void) gethostname(name, 15);
+    (void) gethostname(name, sizeof(name));
     selAtom[HOST] = (Atom)xv_get(server, SERVER_ATOM, "HOST_NAME");
     selItem[HOST] = xv_create(dnd, SELECTION_ITEM,
 			SEL_TYPE, 		selAtom[HOST],
@@ -183,7 +183,7 @@ CreateSelection(Xv_Server server, Xv_object window)
     selAtom[LENGTH] = (Atom)xv_get(server, SERVER_ATOM, "LENGTH");
     selItem[LENGTH] = xv_create(dnd, SELECTION_ITEM,
 			SEL_TYPE, 		selAtom[LENGTH],
-			SEL_FORMAT,		sizeof(int)*NBBY,
+			SEL_FORMAT,		32,
 			SEL_LENGTH,		1,
 			SEL_DATA, 		(Xv_opaque)&len,
 			0);

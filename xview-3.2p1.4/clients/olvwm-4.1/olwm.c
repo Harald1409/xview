@@ -17,6 +17,7 @@
  */
 
 #include <errno.h>
+#include <fcntl.h>
 #include <memory.h>
 #include <signal.h>
 #include <stdio.h>
@@ -188,6 +189,10 @@ static	XrmOptionDescRec	optionTable[] = {
 
 static Bool deadChildren = False;
 static void handleChildSignal();
+static void handleQuitSignal();
+static void initQuitPipe();
+static volatile sig_atomic_t quitSignal = 0;	/* signal waiting for action */
+static int quitPipe[2] = { -1, -1 };		/* wakes up WaitForEvent() */
 static int slavePid;
 
 void ReapChildren();		/* public -- called from events.c */
@@ -286,18 +291,19 @@ olvwm: Warning: '%s' is invalid locale for the LC_CTYPE category,\n\
 	 * Set up signal handlers.  Clean up and exit on SIGHUP, SIGINT, and 
 	 * SIGTERM; note child process changes on SIGCHLD.
 	 */
+	initQuitPipe();
 #ifdef SYSV
-	sigset(SIGHUP, (VoidFunc)ExitOLWM);
-	sigset(SIGINT, (VoidFunc)ExitOLWM);
-	sigset(SIGTERM, (VoidFunc)ExitOLWM);
+	sigset(SIGHUP, handleQuitSignal);
+	sigset(SIGINT, handleQuitSignal);
+	sigset(SIGTERM, handleQuitSignal);
 	sigset(SIGCHLD, handleChildSignal);
-	sigset(SIGUSR1, (VoidFunc)RestartOLWM);
+	sigset(SIGUSR1, handleQuitSignal);
 #else
-	signal(SIGHUP, (VoidFunc)ExitOLWM);
-	signal(SIGINT, (VoidFunc)ExitOLWM);
-	signal(SIGTERM, (VoidFunc)ExitOLWM);
+	signal(SIGHUP, handleQuitSignal);
+	signal(SIGINT, handleQuitSignal);
+	signal(SIGTERM, handleQuitSignal);
 	signal(SIGCHLD, handleChildSignal);
-	signal(SIGUSR1, (VoidFunc)RestartOLWM);
+	signal(SIGUSR1, handleQuitSignal);
 #endif
 
 	XrmInitialize();
@@ -700,6 +706,86 @@ ExitOLWM()
     cleanup();
     exit(0);
     return 1;
+}
+
+
+/*
+ * initQuitPipe - create the pipe that wakes up the event loop.  Neither end
+ * may block or stay open in the programs that the window manager starts.
+ */
+static void
+initQuitPipe()
+{
+	int i;
+
+	if (pipe(quitPipe) == -1) {
+	    perror("pipe");
+	    exit(1);
+	}
+	for (i = 0; i < 2; i++) {
+	    fcntl(quitPipe[i], F_SETFL, O_NONBLOCK);
+	    fcntl(quitPipe[i], F_SETFD, FD_CLOEXEC);
+	}
+}
+
+
+/*
+ * handleQuitSignal - only note the signal.  Cleaning up here would call Xlib
+ * while the event loop is inside Xlib, and wait forever for its lock.
+ */
+static void
+handleQuitSignal(sig)
+	int sig;
+{
+	int saved_errno = errno;
+
+	quitSignal = sig;
+	if (write(quitPipe[1], "", 1) == -1) {
+	    /* the pipe is full, so the event loop wakes up anyway */
+	}
+	errno = saved_errno;
+}
+
+
+/*
+ * CheckQuitSignal - act on the last quit signal, if there was one.
+ */
+void
+CheckQuitSignal()
+{
+	if (quitSignal == SIGUSR1) {
+	    quitSignal = 0;
+	    RestartOLWM();
+	} else if (quitSignal != 0)
+	    ExitOLWM();
+}
+
+
+/*
+ * WaitForEvent - wait until XNextEvent() will not block, and act on the
+ * signals that arrive meanwhile.
+ */
+void
+WaitForEvent(dpy)
+	Display *dpy;
+{
+	int fd = ConnectionNumber(dpy);
+	fd_set rdset;
+	char buf[16];
+
+	for (;;) {
+	    CheckQuitSignal();
+	    if (XPending(dpy) > 0)
+		return;
+
+	    FD_ZERO(&rdset);
+	    FD_SET(fd, &rdset);
+	    FD_SET(quitPipe[0], &rdset);
+	    if (select(MAX(fd, quitPipe[0]) + 1, &rdset, NULL, NULL, NULL) > 0
+		&& FD_ISSET(quitPipe[0], &rdset))
+		while (read(quitPipe[0], buf, sizeof(buf)) > 0)
+		    ;
+	}
 }
 
 

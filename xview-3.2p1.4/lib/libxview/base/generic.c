@@ -47,6 +47,13 @@ Xv_private_data int xv_free_unreferenced;
 Xv_private int  xv_destroy_status();
 static Attr_attribute xv_next_key;	/* = 0 for -A-R */
 
+/*
+ * Keys are attributes or numbers from xv_unique_key(), and callers pass them
+ * as int. The other half of a 64-bit argument on the stack is undefined, so
+ * look at the lower 32 bits only.
+ */
+#define KEY_VALUE(arg)	((Attr_attribute) (unsigned int) (arg))
+
 static Generic_node *add_node();
 static Generic_node *find_node();
 static void	     delete_node();
@@ -193,6 +200,13 @@ generic_set_avlist(object, avlist)
     Generic_info	*generic = GEN_PRIVATE(object);
     register Xv_opaque error_code = 0;
 
+    /*
+     * At process death shared objects (fonts, cursors, menus) may be destroyed
+     * before the windows that still release their reference counts.
+     */
+    if (!generic)
+	return error_code;
+
     for (; *avlist; avlist = attr_next(avlist)) {
       /* The following check is done for performance reasons.  The check
        * short-circuits attribute xv_set's for attributes not owned by
@@ -254,12 +268,7 @@ generic_set_avlist(object, avlist)
 	    break;
 
 	  case XV_KEY_DATA:
-/* Alpha compatibility, mbuck@debian.org */
-#if defined(__LP64__)
-	    key = (unsigned long) avlist[1];
-#else
-	    key = (int) avlist[1];
-#endif
+	    key = KEY_VALUE(avlist[1]);
 	    existing_node = node = find_node(object, key, &prev);
 	    if (!node) {
 		node = add_node(object, key);
@@ -286,12 +295,7 @@ generic_set_avlist(object, avlist)
 	  case XV_KEY_DATA_COPY_PROC:
 	  case XV_KEY_DATA_REMOVE:
 	  case XV_KEY_DATA_REMOVE_PROC:
-/* Alpha compatibility, mbuck@debian.org */
-#if defined(__LP64__)
-	    key = (unsigned long) avlist[1];
-#else
-	    key = (int) avlist[1];
-#endif
+	    key = KEY_VALUE(avlist[1]);
 	    node = find_node(object, key, &prev);
 	    if (node) {
 		switch ((Xv_generic_attr) (*avlist)) {
@@ -377,12 +381,16 @@ generic_get(object, status, attr, args)
     Generic_node   *prev;
     Generic_info	*generic = GEN_PRIVATE(object);
 
+    /* Already destroyed; see generic_set_avlist(). */
+    if (!generic)
+	return (Xv_opaque) 0;
+
     /* Don't set *status to XV_ERROR unless attribute is unrecognized! */
     switch (attr) {
       case XV_KEY_DATA:
       case XV_KEY_DATA_COPY_PROC:
       case XV_KEY_DATA_REMOVE_PROC:
-	key = va_arg(args, Attr_attribute);
+	key = KEY_VALUE(va_arg(args, Attr_attribute));
 	node = find_node(object, key, &prev);
 	if (node) {
 	    switch (attr) {
@@ -487,6 +495,10 @@ generic_destroy(object, status)
     register Generic_node *node;
     Generic_info	*generic = GEN_PRIVATE(object);
 
+    /* The notifier can send more than one destroy to the same object. */
+    if (!generic)
+	return XV_OK;
+
     switch (status) {
       case DESTROY_CHECKING:
 	if (xv_get(object, (Attr_attribute) XV_REF_COUNT))
@@ -499,10 +511,12 @@ generic_destroy(object, status)
 	}
 	notify_remove(object);
 	free(generic);
+	((Xv_generic_struct *) object)->private_data = XV_NULL;
 	break;
       case DESTROY_PROCESS_DEATH:
 	notify_remove(object);
 	free(generic);
+	((Xv_generic_struct *) object)->private_data = XV_NULL;
 	break;
       default:
 	break;

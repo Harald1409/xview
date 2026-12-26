@@ -512,7 +512,7 @@ xv_input_readevent(window, event, block, type, im)
 {
     register Xv_Drawable_info *info;
     unsigned int    xevent_mask;
-    XEvent          xevent;
+    static XEvent   xevent;	/* the returned event keeps a pointer to it */
     extern Xv_object xv_default_display;
     Xv_object	    retval;
 
@@ -1129,6 +1129,25 @@ DoLookup:
 		    suspend_mouseless = TRUE;
 		    *pwindow = 0;
 		    return (TRUE);
+		}
+	    }
+
+	    /*
+	     * A key release must report the action of its key press, even if
+	     * the modifier was released first.  Otherwise a text window waits
+	     * for the end of Copy, Undo, Find... and ignores all typing.
+	     */
+	    {
+		static int      pressed_action[256];
+		int            *pressed = &pressed_action[ek->keycode & 0xFF];
+
+		if (event_is_down(event))
+		    *pressed = sem_action;
+		else {
+		    if (*pressed && *pressed != ACTION_NULL_EVENT &&
+			*pressed != ACTION_ACCELERATOR)
+			sem_action = *pressed;
+		    *pressed = 0;
 		}
 	    }
 	    if (!status ||

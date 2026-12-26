@@ -64,7 +64,7 @@ Event *event; /* unused */
     Seln_holder   holder;
     Seln_request *buffer;
     int           line_number;
-    char         msg[32];
+    char         msg[48];
 
     /* 
      * get primary selection 

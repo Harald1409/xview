@@ -128,7 +128,7 @@ create_sel_line_items(panel, view)
 {
 
     CHAR            line_number[MAX_STR_LENGTH];
-    int             dummy;
+    Es_index        dummy;
 
     line_number[0] = '\0';
     (void) textsw_get_selection(view, &dummy, &dummy, line_number, MAX_STR_LENGTH);

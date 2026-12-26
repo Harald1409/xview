@@ -28,10 +28,10 @@ void win_remove();
 Xv_public void
 wmgr_changelevel(window, parent, top)
     register Xv_object window;
-    int             parent;
+    Xv_object       parent;
     int             top;
 {
-    int             topchildnumber, bottomchildnumber;
+    XID             topchildnumber, bottomchildnumber;
 
     /*
      * Don't try to optimize by not doing anything if already at desired
@@ -49,11 +49,11 @@ wmgr_changelevel(window, parent, top)
     if (top) {
 	topchildnumber = win_getlink(parent, WL_TOPCHILD);
 	(void) win_setlink(window, WL_COVERED, topchildnumber);
-	(void) win_setlink(window, WL_COVERING, WIN_NULLLINK);
+	(void) win_setlink(window, WL_COVERING, (XID) WIN_NULLLINK);
     } else {
 	bottomchildnumber = win_getlink(parent, WL_BOTTOMCHILD);
 	(void) win_setlink(window, WL_COVERING, bottomchildnumber);
-	(void) win_setlink(window, WL_COVERED, WIN_NULLLINK);
+	(void) win_setlink(window, WL_COVERED, (XID) WIN_NULLLINK);
     }
     /*
      * Insert into tree

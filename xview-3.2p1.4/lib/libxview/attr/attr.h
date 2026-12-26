@@ -361,6 +361,22 @@ typedef enum {
 } Attr_base_cardinality;
 
 /*
+ * Types for attributes that are numbered as integers but carry pointers,
+ * handles or other longs in at least one of their values. An int is too
+ * small for them on 64-bit systems. The numbers of the attributes stay the
+ * same on 32-bit systems.
+ */
+#if defined(__LP64__)
+#define ATTR_WIDE_INT		ATTR_OPAQUE
+#define ATTR_WIDE_INT_PAIR	ATTR_OPAQUE_PAIR
+#define ATTR_WIDE_INT_TRIPLE	ATTR_OPAQUE_TRIPLE
+#else
+#define ATTR_WIDE_INT		ATTR_INT
+#define ATTR_WIDE_INT_PAIR	ATTR_INT_PAIR
+#define ATTR_WIDE_INT_TRIPLE	ATTR_INT_TRIPLE
+#endif
+
+/*
  *  The package id space potentially runs from 0 to 255 inclusive.  This is
  * subdivided as follows:
  *	     0	NEVER a valid package id.

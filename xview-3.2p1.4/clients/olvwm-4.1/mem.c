@@ -58,10 +58,10 @@ memCompare(g1, g2)
 
 static int
 memHash(g1, modulus)
-    int         g1;
+    char        *g1;
     int         modulus;
 {
-    return g1 % modulus;
+    return (unsigned long) g1 % modulus;
 }
 
 static void

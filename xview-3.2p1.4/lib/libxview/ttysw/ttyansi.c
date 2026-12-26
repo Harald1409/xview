@@ -225,7 +225,7 @@ send_input_to_textsw(textsw, buf, buf_len, end_transcript)
 						   TEXTSW_INSERTION_POINT_I18N);
     Textsw_index    last_plus_one;
     Textsw_index    add_newline = 0;
-    Textsw_index    expanded_size;
+    int             expanded_size;
 #define BUFSIZE 200
     CHAR            expand_buf[BUFSIZE];
     Textsw_mark     owe_newline_mark;
@@ -261,7 +261,7 @@ send_input_to_textsw(textsw, buf, buf_len, end_transcript)
     expanded_size = last_plus_one - pty_insert;
     switch (textsw_expand(
 		     textsw, pty_insert, last_plus_one, expand_buf, BUFSIZE,
-			  (int *) (&expanded_size))) {
+			  &expanded_size)) {
       case TEXTSW_EXPAND_OK:
 	break;
       case TEXTSW_EXPAND_FULL_BUF:
@@ -478,7 +478,7 @@ do_backspace(textsw, addr)
     Textsw_index    pty_end;
     Textsw_index    textsw_start_of_display_line();
     int             increment = 0;
-    Textsw_index    expanded_size = 1;
+    int             expanded_size = 1;
 #define BUFSIZE 10
     CHAR            buf[BUFSIZE];
     register        Termsw_folio
@@ -497,7 +497,7 @@ do_backspace(textsw, addr)
     if (pty_index > textsw_start_of_display_line(textsw, pty_index)) {
 	switch (textsw_expand(
 			      textsw, pty_index - 1, pty_index, buf, BUFSIZE,
-			      (int *) (&expanded_size))) {
+			      &expanded_size)) {
 	  case TEXTSW_EXPAND_OK:
 	    break;
 	  case TEXTSW_EXPAND_FULL_BUF:
@@ -547,8 +547,8 @@ get_end_of_line(textsw)
 {
     int             pty_index;
     int             pty_end;
-    int             pattern_start;
-    int             pattern_end;
+    Textsw_index    pattern_start;
+    Textsw_index    pattern_end;
     CHAR            newline = (CHAR)'\n';
     Termsw_folio    termsw = TERMSW_FOLIO_FOR_VIEW(TERMSW_VIEW_PRIVATE_FROM_TEXTSW(textsw));
 
@@ -558,8 +558,8 @@ get_end_of_line(textsw)
     pty_index = textsw_find_mark_i18n(textsw, termsw->pty_mark);
     pattern_start = pty_index;
     if (pty_index == pty_end - termsw->pty_owes_newline
-        || textsw_find_i18n(textsw, (long *) (&pattern_start),
-			     (long *) (&pattern_end), &newline, 1, 0) == -1
+        || textsw_find_i18n(textsw, &pattern_start,
+			     &pattern_end, &newline, 1, 0) == -1
 	|| pattern_start >= pty_end - (int) termsw->pty_owes_newline
 	|| pattern_start < pty_index) {
 	pattern_start = pty_end - (int) termsw->pty_owes_newline;

@@ -629,11 +629,11 @@ textsw_record_piece_insert(textsw, pieces)
                         (textsw->state & TXTSW_NO_AGAIN_RECORDING))
 	return;
     textsw->again_insert_length = 0;
-    if (textsw_string_min_free(again, 25) != TRUE)
+    if (textsw_string_min_free(again, 60) != TRUE)
 	return;			/* Cannot guarantee enough space */
-    (void) textsw_printf(again, "%s %s %d\n",
+    (void) textsw_printf(again, "%s %s %lx\n",
 			 cmd_tokens[ord(INSERT_TOKEN)],
-			 text_tokens[PIECES_TOKEN], pieces);
+			 text_tokens[PIECES_TOKEN], (unsigned long) pieces);
 }
 
 Pkg_private void
@@ -850,11 +850,17 @@ textsw_pieces_for_replay(again)
     register string_t *again;
 {
 #define CHECK_ERROR(test)	if AN_ERROR(test) goto Again_Error;
-    int             count;
-    Es_handle       pieces = (Es_handle) NULL;
+    CHAR           *end;
+    Es_handle       pieces;
 
-    count = textsw_scanf(again, "%d", &pieces);
-    CHECK_ERROR(count != 1 || pieces == (Es_handle) NULL);
+    /* A pointer does not fit in the int that textsw_scanf() can read */
+#ifdef OW_I18N
+    pieces = (Es_handle) wcstoul(TXTSW_STRING_BASE(again), &end, 16);
+#else
+    pieces = (Es_handle) strtoul(TXTSW_STRING_BASE(again), &end, 16);
+#endif
+    TXTSW_STRING_BASE(again) = end;
+    CHECK_ERROR(pieces == (Es_handle) NULL);
     CHECK_ERROR(*TXTSW_STRING_BASE(again)++ != '\n');
 Again_Error:
     return (pieces);
@@ -1154,7 +1160,7 @@ textsw_do_again(view, x, y)
 		buffer_length = textsw_text_for_replay(again, &buffer);
 		CHECK_ERROR(buffer_length <= 0);
 
-		buffer[buffer_length] = '\\0';	/* In case garbage follow */
+		buffer[buffer_length] = '\0';	/* In case garbage follow */
 		filter_argv = textsw_string_to_argv(buffer);
 		(void) textsw_call_filter(view, filter_argv);
 
@@ -1185,7 +1191,7 @@ textsw_do_again(view, x, y)
 
 		if ((field_flag == TEXTSW_FIELD_ENCLOSE) ||
 		    (field_flag == TEXTSW_DELIMITER_ENCLOSE)) {
-		    int             first, last_plus_one;
+		    Es_index        first, last_plus_one;
 
 		    first = last_plus_one = EV_GET_INSERT(textsw->views);
 		    matched = textsw_match_field_and_normalize(view, &first, &last_plus_one, start_marker, STRLEN(start_marker), field_flag, TRUE);

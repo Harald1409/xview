@@ -665,6 +665,18 @@ textsw_new_menu(folio)
     xv_set(find_sel_cmds,
 		XV_KEY_DATA, TEXTSW_HANDLE_KEY, textsw, NULL);
 
+    /*
+     * Picking a pullright item without opening its submenu runs the default
+     * item of a submenu that has no parent yet, so textsw_from_menu() can
+     * only look at the submenu itself. (undo_cmds got its key above.)
+     */
+    xv_set(break_mode,
+		XV_KEY_DATA, TEXTSW_MENU_DATA_KEY, textsw, NULL);
+    xv_set(select_field_cmds,
+		XV_KEY_DATA, TEXTSW_MENU_DATA_KEY, textsw, NULL);
+    xv_set(find_sel_cmds,
+		XV_KEY_DATA, TEXTSW_MENU_DATA_KEY, textsw, NULL);
+
     xv_set(sub_menu[(int) TXTSW_EDIT_SUB_MENU], MENU_GEN_PIN_WINDOW, frame, 
 	XV_MSG("Edit"),
 	   0);
@@ -813,7 +825,7 @@ textsw_file_do_menu_action(cmd_menu, cmd_item)
     Xv_Notice	    text_notice;
 
     if AN_ERROR(textsw_view == 0)  {
-	if (event_action(ie) == ACTION_ACCELERATOR)  {
+	if (ie && event_action(ie) == ACTION_ACCELERATOR)  {
             abstract = xv_get(cmd_menu, XV_KEY_DATA, TEXTSW_HANDLE_KEY);
             textsw = TEXTSW_PRIVATE(abstract);
 	    textsw_view = (Textsw_view)xv_get(abstract, OPENWIN_NTH_VIEW, 0);
@@ -953,7 +965,7 @@ textsw_edit_do_menu_action(cmd_menu, cmd_item)
 			(Frame)xv_get(cmd_menu, MENU_PIN_WINDOW);
 
     if AN_ERROR(textsw_view == 0)  {
-	if (event_action(ie) == ACTION_ACCELERATOR)  {
+	if (ie && event_action(ie) == ACTION_ACCELERATOR)  {
             abstract = xv_get(cmd_menu, XV_KEY_DATA, TEXTSW_HANDLE_KEY);
             textsw = TEXTSW_PRIVATE(abstract);
 	    textsw_view = (Textsw_view)xv_get(abstract, OPENWIN_NTH_VIEW, 0);
@@ -1329,7 +1341,7 @@ textsw_find_do_menu_action(cmd_menu, cmd_item)
 #endif
 
     if AN_ERROR(textsw_view == 0)  {
-	if (event_action(ie) == ACTION_ACCELERATOR)  {
+	if (ie && event_action(ie) == ACTION_ACCELERATOR)  {
             abstract = xv_get(cmd_menu, XV_KEY_DATA, TEXTSW_HANDLE_KEY);
             textsw = TEXTSW_PRIVATE(abstract);
 	    textsw_view = (Textsw_view)xv_get(abstract, OPENWIN_NTH_VIEW, 0);
@@ -1368,7 +1380,7 @@ textsw_find_do_menu_action(cmd_menu, cmd_item)
 	break;
 
       case TEXTSW_MENU_SEL_ENCLOSE_FIELD:{
-	    int             first, last_plus_one;
+	    Es_index        first, last_plus_one;
 
 	    first = last_plus_one = EV_GET_INSERT(textsw->views);
 	    (void) textsw_match_field_and_normalize(view, &first, &last_plus_one,

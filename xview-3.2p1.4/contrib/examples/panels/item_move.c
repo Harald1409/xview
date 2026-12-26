@@ -31,7 +31,7 @@ int main(int argc, char *argv[])
 
     xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
-    sprintf(buf, "%s:  Use MENU (Right) Button To Move Items", argv[0]);
+    snprintf(buf, sizeof(buf), "%s:  Use MENU (Right) Button To Move Items", argv[0]);
     frame = (Frame)xv_create(XV_NULL, FRAME,
         FRAME_LABEL,            buf,
         FRAME_SHOW_FOOTER,      TRUE,
@@ -166,7 +166,7 @@ Notify_value my_event_proc(Panel panel, Event *event, Notify_arg arg, Notify_eve
     if (event_is_down(event)) {
         /* Right (MENU) button down on an item -- determine panel item */
 	if (xv_get(panel, PANEL_FIRST_ITEM) == XV_NULL) {
-	        sprintf(buf, "No panel items are currently in the panel.");
+	        snprintf(buf, sizeof(buf), "No panel items are currently in the panel.");
 		xv_set(frame, FRAME_RIGHT_FOOTER, buf, NULL);
 	}
         PANEL_EACH_ITEM(panel, item)
@@ -175,17 +175,17 @@ Notify_value my_event_proc(Panel panel, Event *event, Notify_arg arg, Notify_eve
                 event->ie_locx, event->ie_locy)) {
                 x_offset = event->ie_locx - rect->r_left;
                 y_offset = event->ie_locy - rect->r_top;
-	        sprintf(buf, "Panel item found.");
+	        snprintf(buf, sizeof(buf), "Panel item found.");
 		xv_set(frame, FRAME_RIGHT_FOOTER, buf, NULL);
                 break;
             }
 	    else {
-	        sprintf(buf, "The cursor is not over any panel item.");
+	        snprintf(buf, sizeof(buf), "The cursor is not over any panel item.");
 		xv_set(frame, FRAME_RIGHT_FOOTER, buf, NULL);
 	      }
         PANEL_END_EACH
         if (item)
-            sprintf(buf, "Moving item: '%s'",
+            snprintf(buf, sizeof(buf), "Moving item: '%s'",
                 (char *)xv_get(item, PANEL_LABEL_STRING));
         else
             buf[0] = 0;
@@ -199,9 +199,9 @@ Notify_value my_event_proc(Panel panel, Event *event, Notify_arg arg, Notify_eve
             event->ie_locy + rect->r_top)) {
             /* item is outside the panel -- remove item */
             xv_destroy(item);
-            sprintf(buf, "Removed '%s' from panel", name);
+            snprintf(buf, sizeof(buf), "Removed '%s' from panel", name);
         } else
-            sprintf(buf, "'%s' moved to %d %d", name,
+            snprintf(buf, sizeof(buf), "'%s' moved to %d %d", name,
                 (int)xv_get(item, XV_X), (int)xv_get(item, XV_Y));
         /* set "item" to null so that new drag
          * events don't attempt to move old item.
@@ -234,7 +234,8 @@ Event *event;
     int         selected();
 
     pkg_item = (Panel_item)xv_get(item, XV_KEY_DATA, PACKAGE_KEY);
-    (void) strncpy(buf, (char *)xv_get(item, PANEL_VALUE), sizeof buf);
+    (void) strncpy(buf, (char *)xv_get(item, PANEL_VALUE), sizeof buf - 1);
+    buf[sizeof buf - 1] = 0;
     if (!buf[0])
         return PANEL_NONE;
     switch((int)xv_get(pkg_item, PANEL_VALUE)) {
@@ -274,7 +275,7 @@ Event *event;
     char        buf[64];
 
     if (event_action(event) == ACTION_SELECT) {
-        sprintf(buf, "'%s' selected", xv_get(item, PANEL_LABEL_STRING));
+        snprintf(buf, sizeof(buf), "'%s' selected", xv_get(item, PANEL_LABEL_STRING));
         xv_set(frame, FRAME_RIGHT_FOOTER, buf, NULL);
         return XV_OK;
     }

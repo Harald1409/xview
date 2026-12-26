@@ -1587,7 +1587,7 @@ ttysel_copy_out(ttysel, context, max_length)
     }
 
     /* round up to word boundary  */
-    while ((unsigned) dest_mbs % 4 != 0) {
+    while ((unsigned long) dest_mbs % sizeof(*context->response_pointer) != 0) {
         *dest_mbs++ = '\0';
     }
 
@@ -1701,7 +1701,7 @@ ttysel_copy_out_wchar(ttysel, context, max_length)
         max_length -= sizeof(CHAR);
     }
     /* round up to word boundary  */
-    while ((unsigned) dest % 4 != 0) {
+    while ((unsigned long) dest % sizeof(*context->response_pointer) != 0) {
         *dest++ = (CHAR)'\0';
     }
 
@@ -1796,7 +1796,7 @@ ttysel_copy_out(ttysel, context, max_length)
 	max_length--;
     }
     /* round up to word boundary  */
-    while ((unsigned) dest % 4 != 0) {
+    while ((unsigned long) dest % sizeof(*context->response_pointer) != 0) {
 	*dest++ = '\0';
     }
 
@@ -1865,14 +1865,14 @@ ttysel_copy_in(buffer)
                 case SELN_REQ_BYTESIZE:
                    context->bytes_left = (int) *response_ptr++;
                    current_size = MIN(context->bytes_left,
-                        buffer->buf_size - 3 * sizeof(Seln_attribute));
+                        buffer->buf_size - 3 * sizeof(Attr_attribute));
                    context->request_is_byte = TRUE;
 		   result = SELN_SUCCESS;
                    break;
                 case SELN_REQ_CHARSIZE:
                    context->bytes_left = (int) *response_ptr++;
                    current_size = MIN(context->bytes_left,
-                        (buffer->buf_size - 3 * sizeof(Seln_attribute))/sizeof(CHAR));
+                        (buffer->buf_size - 3 * sizeof(Attr_attribute))/sizeof(CHAR));
                    context->request_is_byte = FALSE;
 		   result = SELN_SUCCESS;
                    break;
@@ -1945,16 +1945,13 @@ ttysel_copy_in(buffer)
 	    return SELN_FAILED;
 	}
 	context->bytes_left = (int) *response_ptr++;
-       /*
-        * The next field of response_ptr is the string itself, so we
-        * have to subtract 4 bytes (the size of the current field) to
-        * get the actual length of the string.
-        */
-        current_size = MIN(context->bytes_left,
-                           strlen((char *) response_ptr) - 4);
 	if (*response_ptr++ != SELN_REQ_CONTENTS_ASCII) {
 	    return SELN_FAILED;
 	}
+	/* The string follows, but it may continue in the next buffer */
+	current_size = strnlen((char *) response_ptr, buffer->data +
+			       sizeof(buffer->data) - (char *) response_ptr);
+	current_size = MIN(context->bytes_left, current_size);
     } else {
 	current_size = MIN(context->bytes_left, buffer->buf_size);
     }

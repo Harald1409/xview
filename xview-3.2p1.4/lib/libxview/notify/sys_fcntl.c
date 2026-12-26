@@ -29,7 +29,8 @@ static char     sccsid[] = "@(#)sys_fcntl.c 20.13 93/06/28 Copyr 1985 Sun Micro"
 
 pkg_private int
 notify_fcntl(fd, cmd, arg)
-    int             fd, cmd, arg;
+    int             fd, cmd;
+    long            arg;
 {
 #ifndef __linux__
     return (syscall(SYS_fcntl, fd, cmd, arg));

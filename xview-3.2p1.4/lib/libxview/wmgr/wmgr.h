@@ -54,7 +54,7 @@ EXTERN_FUNCTION (void wmgr_refreshwindow, (Xv_opaque window));
 /*
  * Exported by wmgr_state.c:
  */
-EXTERN_FUNCTION (void wmgr_changelevel, (Xv_object window, int parent, int top));
+EXTERN_FUNCTION (void wmgr_changelevel, (Xv_object window, Xv_object parent, int top));
 
 /*
  * Fork programname with otherargs.  Place its normal rect at normalrect.

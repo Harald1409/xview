@@ -32,6 +32,9 @@
 #include "mem.h"
 #include "error.h"
 
+extern void WaitForEvent();		/* olwm.c */
+extern void CheckQuitSignal();		/* olwm.c */
+
 
 /* ===== externs ========================================================== */
 
@@ -286,6 +289,7 @@ XEvent *event;
 	int ready = -1;
 
 	while (XPending(dpy) == 0 && ready <= 0 && timeoutFunc != NULL) {
+	    CheckQuitSignal();
 	    gettimeofday(&polltime,NULL);
 	    if ((timeoutFunc != NULL) &&
 		((polltime.tv_sec > timeoutNext.tv_sec) ||
@@ -317,6 +321,7 @@ XEvent *event;
 	    }
 	}
 
+	WaitForEvent(dpy);
 	XNextEvent(dpy, event);
 }
 
@@ -431,6 +436,7 @@ EventLoop( dpy )
 	for (;;) {
 		if (timeoutFunc == NULL)
 		{
+		    WaitForEvent(dpy);
 		    XNextEvent( dpy, &event );
 		} 
 		else

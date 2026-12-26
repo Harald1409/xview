@@ -508,7 +508,7 @@ PropGetWMState(dpy,win,state,iconwin)
 	Window	*iconwin;		/* RETURN */
 {
 	unsigned long nItems,remain;
-	int	*data;
+	long	*data;		/* format 32 data */
 
 	if (!PropAvailable(win,WMStateAvail))
 		return False;

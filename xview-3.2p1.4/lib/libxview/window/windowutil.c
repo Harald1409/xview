@@ -36,7 +36,7 @@ static char     sccsid[] = "@(#)windowutil.c 20.102 93/06/28";
 
 /* Cross-module declarations. */
 extern void win_refuse_kbd_focus();
-extern int input_readevent();
+extern Xv_object input_readevent();
 extern void win_bell();
 extern void check_lang_mode();
 extern int xv_sel_handle_selection_clear();

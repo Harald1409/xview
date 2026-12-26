@@ -102,7 +102,7 @@ xv_expand_name(name)
 	(void) dup(pivec[1]);
 	(void) close(pivec[1]);
 	(void) close(2);
-	execl(Shell, Shell, "-c", cmdbuf, 0);
+	execl(Shell, Shell, "-c", cmdbuf, (char *) 0);
 	_exit(1);
     }
     if (pid == -1) {

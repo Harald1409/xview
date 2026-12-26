@@ -20,6 +20,7 @@ main(int argc, char *argv[])
    XVisualInfo   vTemplate, *visualList;
    int          visualsMatched;
    Visual       *visual;
+   int          depth, writable;
    XSetWindowAttributes atts;
    XColor      color;
 
@@ -36,9 +37,11 @@ main(int argc, char *argv[])
    if ( visualsMatched == 0 ) {
       puts("visual not found, using default");
       visual = DefaultVisual( display, screen );
+      depth = DefaultDepth( display, screen );
    } else {
       printf("found %d visuals\n", visualsMatched);
       visual = visualList[0].visual;
+      depth = visualList[0].depth;
    }
 
    sizehints.x = 200;
@@ -46,13 +49,18 @@ main(int argc, char *argv[])
    sizehints.width = sizehints.height = 150;
    sizehints.flags = USSize | USPosition;
 
-   cmap = XCreateColormap( display,window, visual, AllocAll);
+   /* Only these visuals have colormap cells that can be changed */
+   writable = visual->class == PseudoColor || visual->class == GrayScale ||
+      visual->class == DirectColor;
+   cmap = XCreateColormap( display,window, visual,
+      writable ? AllocAll : AllocNone);
    orig_cmap = DefaultColormap(display, DefaultScreen(display));
    atts.colormap = cmap;
+   atts.border_pixel = 0;
 
    window = XCreateWindow(display,DefaultRootWindow(display), 
             sizehints.x, sizehints.y, sizehints.width, sizehints.height,
-	    0, 8, InputOutput, visual, CWColormap, &atts);
+	    0, depth, InputOutput, visual, CWColormap | CWBorderPixel, &atts);
 
    XSetStandardProperties(display, window, argv[0],
 		      argv[0], None, argv, 1, &sizehints);
@@ -60,7 +68,7 @@ main(int argc, char *argv[])
    color.flags = DoRed|DoGreen|DoBlue;
    srand(time(0));
    printf("Allocating %d colors\n", visual->map_entries);
-   for (color.pixel=0; color.pixel < visual->map_entries; color.pixel++) {
+   for (color.pixel=0; writable && color.pixel < visual->map_entries; color.pixel++) {
       color.red =   rand()%65536;
       color.green = rand()%65536;
       color.blue =  rand()%65536;
@@ -70,7 +78,8 @@ main(int argc, char *argv[])
    /* while (visualsMatched > 0)
        XFree(visualList[--visualsMatched]);
    */
-   XFree((char *)visualList);
+   if (visualList)
+      XFree((char *)visualList);
    /*  Now that the screen is defined, select inputs and get them  */
    XSelectInput(display, window, ButtonPressMask | ColormapChangeMask);
    XMapWindow(display, window);

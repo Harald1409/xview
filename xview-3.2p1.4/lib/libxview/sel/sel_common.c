@@ -247,7 +247,13 @@ seln_get_reply_buffer(buffer)
     Seln_result	    result;
 
     client = (Seln_client_node *) buffer->addressee;
-    limit = buffer->data + SELN_BUFSIZE - 2 * sizeof(Seln_attribute);
+    /*
+     * The buffer is filled with pointers: leave space for two of them and
+     * offer only whole ones, or a client that rounds its count down to
+     * pointers loses the rest.
+     */
+    limit = buffer->data +
+	(SELN_BUFSIZE / sizeof(char *) - 2) * sizeof(char *);
     buffer->replier->response_pointer = (char **) buffer->data;
     while ((request = *buffer->replier->request_pointer++) != 0) {
 	if (buffer->status != SELN_CONTINUED) {

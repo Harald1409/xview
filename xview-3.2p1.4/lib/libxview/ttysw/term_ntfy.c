@@ -232,12 +232,12 @@ ttysw_text_event(textsw, event, arg, type)
 	&& termsw->cmd_started != 0
 	&& ((insert = (int) xv_get(textsw, TEXTSW_INSERTION_POINT_I18N))) >
 	(cmd_start = (int) textsw_find_mark_i18n(textsw, termsw->user_mark))) {
-	int             pattern_start = cmd_start;
-	int             pattern_end = cmd_start;
+	Textsw_index    pattern_start = cmd_start;
+	Textsw_index    pattern_end = cmd_start;
 	CHAR            newline = (CHAR)'\n';
 
-	if (textsw_find_i18n(textsw, (long *) &pattern_start,
-		(long *) &pattern_end, &newline, 1, 0) == -1
+	if (textsw_find_i18n(textsw, &pattern_start,
+		&pattern_end, &newline, 1, 0) == -1
 	 || (pattern_start <= cmd_start || pattern_start >= (insert - 1))) {
 	    (void) textsw_erase_i18n(textsw,
 			   (Textsw_index) cmd_start, (Textsw_index) insert);

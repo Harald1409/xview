@@ -29,7 +29,7 @@ main(int argc, char *argv[])
     Canvas       canvas;
     Xv_Cursor    cursor;
 
-    xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv);
+    xv_init(XV_INIT_ARGC_PTR_ARGV, &argc, argv, NULL);
 
     /*
      * create a cursor based on the image just created

@@ -53,6 +53,7 @@ Xv_private void tty_newtext();
 #endif
 
 Pkg_private Es_index es_backup_buf();
+Pkg_private int textsw_font_column_width();
 
 #define	NEWLINE	'\n'
 #define	SPACE	' '
@@ -159,14 +160,8 @@ ei_plain_text_set_tab_width(eih, tab_width)
     x_font_info = (XFontStruct *)xv_get((Xv_opaque)private->font, FONT_INFO);
 */
     private->tab_width = tab_width;
-    if (private->x_font_info->per_char)  {
-        private->tab_pixel =
-	    private->x_font_info->per_char['m' - private->x_font_info->min_char_or_byte2].width * tab_width;
-    }
-    else  {
-        private->tab_pixel =
-	    private->x_font_info->min_bounds.width * tab_width;
-    }
+    private->tab_pixel =
+	textsw_font_column_width(private->x_font_info) * tab_width;
     if (private->tab_pixel == 0)
 	private->tab_pixel = 1;
 }
@@ -174,10 +169,10 @@ ei_plain_text_set_tab_width(eih, tab_width)
 static int
 ei_plain_text_set_tab_widths(eih, widths, adjust_for_font)
     Ei_handle       eih;
-    int            *widths;
+    Attr_avlist     widths;	/* one int per attribute slot */
     int             adjust_for_font;
 /*
- * Passing widths == (int *)0 will remove the tab stops unless
+ * Passing widths == (Attr_avlist)0 will remove the tab stops unless
  * adjust_for_font is TRUE, in which case the pixel version of the stops will
  * be recomputed from the existing widths and (new) font.
  */
@@ -186,9 +181,9 @@ ei_plain_text_set_tab_widths(eih, widths, adjust_for_font)
     register int    i, factor;
 /*    XFontStruct		*x_font_info;*/
 
-    if (widths && widths[0] > 0) {
+    if (widths && (int) widths[0] > 0) {
 	/* Count the number of widths passed and ensure space for them. */
-	for (i = 0; widths[i] > 0; i++) {
+	for (i = 0; (int) widths[i] > 0; i++) {
 	}
 	if (private->max_tab_stops < i) {
 	    if (private->max_tab_stops > 0) {
@@ -214,12 +209,7 @@ ei_plain_text_set_tab_widths(eih, widths, adjust_for_font)
 	private->num_tab_stops = 0;
     }
 /*    x_font_info = (XFontStruct *)xv_get((Xv_opaque)private->font, FONT_INFO);*/
-    if (private->x_font_info->per_char)  {
-        factor = private->x_font_info->per_char['m' - private->x_font_info->min_char_or_byte2].width;
-    }
-    else  {
-        factor = private->x_font_info->min_bounds.width;
-    }
+    factor = textsw_font_column_width(private->x_font_info);
     for (i = 0; i < private->num_tab_stops; i++) {
 	private->tab_pixels[i] = factor * private->tab_widths[i];
     }
@@ -302,7 +292,7 @@ ei_plain_text_set_font(eih, font)
     private->x_font_info = (XFontStruct *)xv_get((Xv_opaque)font, FONT_INFO);
     private->height = xv_get((Xv_opaque)font, FONT_DEFAULT_CHAR_HEIGHT);
     ei_plain_text_set_tab_width(eih, private->tab_width);
-    ei_plain_text_set_tab_widths(eih, (int *) 0, TRUE);
+    ei_plain_text_set_tab_widths(eih, (Attr_avlist) 0, TRUE);
     private->pf_font = tempPf;
 #ifdef OW_I18N
     ei_plain_text_set_dummy_char(eih);
@@ -1393,14 +1383,8 @@ ei_plain_text_expand(eih, esbuf, rect, x, out_buf, out_buf_len, tab_origin)
 			 eih, EI_OP_MEASURE, &process_esbuf, x, rect->r_top,
 				  PIX_SRC, (Xv_Window) 0, rect, tab_origin);
 		/*x_font_info = (XFontStruct *)xv_get((Xv_opaque)private->font, FONT_INFO);*/
-		if (private->x_font_info->per_char)  {
-		    spaces_in_tab = (tmp_x - process_result.pos.x) /
-		        private->x_font_info->per_char['m' - private->x_font_info->min_char_or_byte2].width;
-		}
-		else  {
-		    spaces_in_tab = (tmp_x - process_result.pos.x) /
-		        private->x_font_info->min_bounds.width;
-		}
+		spaces_in_tab = (tmp_x - process_result.pos.x) /
+		    textsw_font_column_width(private->x_font_info);
 		if (result.last_plus_one
 		    >= (out_buf_len - spaces_in_tab)) {
 		    result.break_reason = EI_PR_BUF_FULL;

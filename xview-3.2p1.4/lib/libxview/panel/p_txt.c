@@ -2230,11 +2230,7 @@ char_position(caret_offset, font, str, balance_beam)
     x_font_info = (XFontStruct *)xv_get(font, FONT_INFO);
     for (i = 0; x_new <= caret_offset && str[i]; i++) {
 	x = x_new;
-	if (x_font_info->per_char)  {
-	    x_new += x_font_info->per_char[(u_char)str[i] -
-	    x_font_info->min_char_or_byte2].width;
-	} else
-	    x_new += x_font_info->min_bounds.width;
+	x_new += XTextWidth(x_font_info, &str[i], 1);
     }
 #endif /* OW_I18N */
 
@@ -2862,11 +2858,7 @@ panel_select_line(ip, event, rank)
 	/* Repaint (later) with last character displayed */
 	x = 0;
 	for (i = dp->last_char; (i >= 0) && (x < max_caret); i--)  {
-		if (x_font_info->per_char)  {
-		    x += x_font_info->per_char[(u_char)dp->value[i] -
-		        x_font_info->min_char_or_byte2].width;
-		} else
-		    x += x_font_info->min_bounds.width;
+		x += XTextWidth(x_font_info, &dp->value[i], 1);
         }
 #endif /* OW_I18N */
 	if (i >= 0)
@@ -5252,11 +5244,7 @@ wc_printable:
 			&sp[insert_pos]);
 		PANEL_END_EACH_PAINT_WINDOW
 #else
-		if (x_font_info->per_char)  {
-		    pc_adv_x = x_font_info->per_char[(u_char) sp[insert_pos] -
-			x_font_info->min_char_or_byte2].width;
-		} else
-		    pc_adv_x = x_font_info->min_bounds.width;
+		pc_adv_x = XTextWidth(x_font_info, &sp[insert_pos], 1);
 		XTextExtents(x_font_info, &sp[insert_pos],
 			     strlen(&sp[insert_pos]),
 			     &direction, &ascent, &descent, &overall);
@@ -5385,11 +5373,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
 		if (dp->caret_position < (int)strlen(dp->value) - 1)
 		    max_width -= dp->scroll_btn_width;
 		for (i = dp->caret_position; x < max_width; i--)  {
-		    if (x_font_info->per_char)  {
-		        x += x_font_info->per_char[(u_char)dp->value[i] -
-			    x_font_info->min_char_or_byte2].width;
-		    } else
-		        x += x_font_info->min_bounds.width;
+		    x += XTextWidth(x_font_info, &dp->value[i], 1);
                 }
 #endif /* OW_I18N */
 		dp->first_char = i + 2;
@@ -5436,11 +5420,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
                 x += XwcTextEscapement(ip->value_fontset_id, 
 				&dp->value_wc[dp->last_char--], 1);
 #else
-		if (x_font_info->per_char)  {
-		    x += x_font_info->per_char[(u_char)dp->value[dp->last_char--]
-			- x_font_info->min_char_or_byte2].width;
-		} else
-		    x += x_font_info->min_bounds.width;
+		x += XTextWidth(x_font_info, &dp->value[dp->last_char--], 1);
 #endif /* OW_I18N */
             }
         /*
@@ -5484,14 +5464,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
 		x += XwcTextEscapement(ip->value_fontset_id, 
 				&dp->value_wc[cpos], 1);
 #else
-                if (x_font_info->per_char)
-                {
-                  x +=
-                    x_font_info->per_char[(u_char)dp->value[cpos]
-                    - x_font_info->min_char_or_byte2].width;
-                }
-                else
-                  x += x_font_info->min_bounds.width;
+                x += XTextWidth(x_font_info, &dp->value[cpos], 1);
 #endif /* OW_I18N */
                 cpos--;
               }
@@ -5520,14 +5493,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
 		      y += XwcTextEscapement(ip->value_fontset_id, 
 				&dp->value_wc[dp->first_char], 1);
 #else
-                    if (x_font_info->per_char)
-                    {
-                      y +=
-			x_font_info->per_char[(u_char)dp->value[dp->first_char]
-                        - x_font_info->min_char_or_byte2].width;
-                    }
-                    else
-                      y += x_font_info->min_bounds.width;
+                    y += XTextWidth(x_font_info, &dp->value[dp->first_char], 1);
 #endif /* OW_I18N */
                     dp->first_char++;
                   }
@@ -5546,13 +5512,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
 		  x -= XwcTextEscapement(ip->value_fontset_id, 
 				&dp->value_wc[dp->first_char], 1);
 #else
-                if (x_font_info->per_char)
-                {
-                  x -=
-		    x_font_info->per_char[(u_char)dp->value[dp->first_char]
-                    - x_font_info->min_char_or_byte2].width;
-                } else
-                  x -= x_font_info->min_bounds.width;
+                x -= XTextWidth(x_font_info, &dp->value[dp->first_char], 1);
 #endif /* OW_I18N */
                 dp->first_char++;
               }
@@ -5590,13 +5550,7 @@ update_value_offset(ip, val_change, val_shift, caret_sensitive)
               {  
                 for (x = 0; x < dp->scroll_btn_width;)
                 {
-                  if (x_font_info->per_char)
-                  {
-                    x += x_font_info->per_char[(u_char)dp->value[dp->last_char]
-                        - x_font_info->min_char_or_byte2].width;
-                  }
-                  else
-                    x += x_font_info->min_bounds.width;
+                  x += XTextWidth(x_font_info, &dp->value[dp->last_char], 1);
 #endif /* OW_I18N */
                   dp->last_char--;
                 }

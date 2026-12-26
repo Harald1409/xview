@@ -37,7 +37,7 @@
 
 #define WIN_EXTEND_TO_EDGE 		-1
 #define WIN_DEFAULT_BORDER_WIDTH	1
-#define WIN_MESSAGE_DATA_SIZE	        20
+#define WIN_MESSAGE_DATA_SIZE	        (5 * sizeof(long))
 
 #define window_main_loop	xv_main_loop
 
@@ -191,27 +191,27 @@ typedef enum {
 	WIN_COLUMN_GAP		= WIN_ATTR(ATTR_INT,		 16),
 	WIN_COLUMN_WIDTH	= WIN_ATTR(ATTR_INT,		 20),
 #ifdef OW_I18N
-        WIN_IC_PREEDIT_START    = WIN_ATTR(ATTR_INT_PAIR,        21),   /* C-S */
-        WIN_IC_PREEDIT_DRAW     = WIN_ATTR(ATTR_INT_PAIR,        22),   /* C-S */
-        WIN_IC_PREEDIT_DONE     = WIN_ATTR(ATTR_INT_PAIR,        23),   /* C-S */
+        WIN_IC_PREEDIT_START    = WIN_ATTR(ATTR_WIDE_INT_PAIR,        21),   /* C-S */
+        WIN_IC_PREEDIT_DRAW     = WIN_ATTR(ATTR_WIDE_INT_PAIR,        22),   /* C-S */
+        WIN_IC_PREEDIT_DONE     = WIN_ATTR(ATTR_WIDE_INT_PAIR,        23),   /* C-S */
 #endif /* OW_I18N */
 	WIN_CONSUME_EVENT	= WIN_ATTR(ATTR_ENUM,		 24),	/* --S */
 #ifdef OW_I18N
-        WIN_IC_STATUS_START     = WIN_ATTR(ATTR_INT_PAIR,        25),   /* C-S */
-        WIN_IC_STATUS_DRAW      = WIN_ATTR(ATTR_INT_PAIR,        26),   /* C-S */
-        WIN_IC_STATUS_DONE      = WIN_ATTR(ATTR_INT_PAIR,        27),   /* C-S */
+        WIN_IC_STATUS_START     = WIN_ATTR(ATTR_WIDE_INT_PAIR,        25),   /* C-S */
+        WIN_IC_STATUS_DRAW      = WIN_ATTR(ATTR_WIDE_INT_PAIR,        26),   /* C-S */
+        WIN_IC_STATUS_DONE      = WIN_ATTR(ATTR_WIDE_INT_PAIR,        27),   /* C-S */
 #endif /* OW_I18N */
 	WIN_CONSUME_EVENTS	
 			= WIN_ATTR_LIST(ATTR_NULL, ATTR_ENUM,	 28),	/* --S */
 #ifdef OW_I18N
-        WIN_IC_LUC_START        = WIN_ATTR(ATTR_INT_PAIR,        29),   /* C-S */
-        WIN_IC_LUC_DRAW         = WIN_ATTR(ATTR_INT_PAIR,        30),   /* C-S */
-        WIN_IC_LUC_DONE         = WIN_ATTR(ATTR_INT_PAIR,        31),   /* C-S */
+        WIN_IC_LUC_START        = WIN_ATTR(ATTR_WIDE_INT_PAIR,        29),   /* C-S */
+        WIN_IC_LUC_DRAW         = WIN_ATTR(ATTR_WIDE_INT_PAIR,        30),   /* C-S */
+        WIN_IC_LUC_DONE         = WIN_ATTR(ATTR_WIDE_INT_PAIR,        31),   /* C-S */
 #endif /* OW_I18N */
 	WIN_CURSOR		= WIN_ATTR(ATTR_CURSOR_PTR,	 32),
 #ifdef OW_I18N
-        WIN_IC_LUC_PROCESS      = WIN_ATTR(ATTR_INT_PAIR,        33),   /* C-S */
-        WIN_IC_PREEDIT_CARET    = WIN_ATTR(ATTR_INT_PAIR,        34),   /* C-S */
+        WIN_IC_LUC_PROCESS      = WIN_ATTR(ATTR_WIDE_INT_PAIR,        33),   /* C-S */
+        WIN_IC_PREEDIT_CARET    = WIN_ATTR(ATTR_WIDE_INT_PAIR,        34),   /* C-S */
 #endif /* OW_I18N */
 
 	WIN_DEPTH		= WIN_ATTR(ATTR_INT,		102),	/* CG- */

@@ -145,7 +145,7 @@ ev_update_lt_after_edit(table, before_edit, delta)
 	    ft_add_delta(*table, 0, delta);
 	} else {
 	    lt_index = ft_bounding_index(table, before_edit - 1);
-	    if (lt_index < table->last_plus_one)
+	    if (lt_index + 1 < table->last_plus_one)
 		ft_add_delta(*table, lt_index + 1, delta);
 	}
     }
@@ -372,7 +372,7 @@ ev_update_fingers_after_edit(ft, insert, delta)
     register int    lt_index;
 
     if (delta != 0)
-	ev_update_lt_after_edit(ft, insert, delta);
+	ev_update_lt_after_edit(ft, insert, (long) delta);
     if (delta > 0) {
 	/* Correct entries that move_at_insert in views->fingers */
 	lt_index = ft_bounding_index(ft, insert);
@@ -439,7 +439,7 @@ ev_update_after_edit(views, last_plus_one, delta, old_length, min_insert_pos)
 #ifdef OW_I18N
 	chain->updated = TRUE;
 #endif
-	ev_update_lt_after_edit(&chain->op_bdry, last_plus_one, delta);
+	ev_update_lt_after_edit(&chain->op_bdry, last_plus_one, (long) delta);
 	ev_update_fingers_after_edit(&views->fingers, last_plus_one, delta);
     }
     FORALLVIEWS(views, view) {
@@ -488,7 +488,7 @@ ev_make_visible(view, position, lower_context, auto_scroll_by, delta)
     CHAR            newline_str[2];
 
     newline_str[0] = '\n';
-    newline_str[1] = '\\0';
+    newline_str[1] = '\0';
  
     line_seq = (Ev_impl_line_seq) view->line_table.seq;
     top_of_lc = MAX(1,

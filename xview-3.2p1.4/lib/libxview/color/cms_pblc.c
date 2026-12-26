@@ -72,7 +72,7 @@ cms_init(parent, cms_public, avlist)
 	    
 	  case CMS_SIZE:
 	    if (attrs[1] != 0)
-	      cms->size = (unsigned long)attrs[1];
+	      cms->size = (unsigned int)attrs[1];
 	    ATTR_CONSUME(attrs[0]);
 	    break;
 	    

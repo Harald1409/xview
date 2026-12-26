@@ -272,7 +272,7 @@ create_include_items(panel, view)
 
     CHAR            include_string[MAX_STR_LENGTH];
     char            current_dir_include_string[MAX_STR_LENGTH];
-    int             dummy;
+    Es_index        dummy;
 
     include_string[0] = '\0';
     (void) textsw_get_selection(view, &dummy, &dummy, include_string,

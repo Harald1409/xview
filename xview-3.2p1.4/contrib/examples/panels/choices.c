@@ -85,7 +85,7 @@ Panel_item item;
 unsigned value;
 Event *event;
 {
-    char buf[32];
+    char buf[128];
     Frame frame = xv_get(item, PANEL_CLIENT_DATA);
     int i;
     buf[0] = 0;
@@ -107,7 +107,7 @@ Panel_item item;
 int value;
 Event *event;
 {
-    char buf[32];
+    char buf[128];
     Frame frame = xv_get(item, PANEL_CLIENT_DATA);
     if (event_id(event) == MS_LEFT) {
 	sprintf(buf, "\"%s\" selected",
@@ -121,7 +121,7 @@ Event *event;
 
 int numeric_text(Panel_item item, Event *event)
 {
-    char buf[32];
+    char buf[128];
 
     Frame frame = xv_get(item, PANEL_CLIENT_DATA);
 

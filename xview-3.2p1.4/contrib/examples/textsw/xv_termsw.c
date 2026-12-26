@@ -51,7 +51,7 @@ notify_proc(item,event)
 Panel_item      item;
 Event   *event;
 {
-    char        str[81];
+    char        str[83];
     
     sprintf(str, "%.81s\n", (char *)xv_get(text_item, PANEL_VALUE));
     ttysw_input(term, str, strlen(str));

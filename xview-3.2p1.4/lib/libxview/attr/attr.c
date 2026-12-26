@@ -72,6 +72,53 @@ attr_name(attr)
 
 Attr_attribute avlist_tmp[ATTR_STANDARD_SIZE];
 
+/*
+ * On LP64 a plain 0 passed through "..." is a 32-bit int: the upper half of
+ * its slot is undefined.  No valid pointer or XView value has an all-zero low
+ * half with a non-zero upper half, so treat such a slot as 0.
+ */
+#if defined(__LP64__)
+static Attr_attribute
+attr_clean_zero(v)
+    Attr_attribute v;
+{
+    return (((unsigned int) v) == 0) ? (Attr_attribute) 0 : v;
+}
+#else
+#define attr_clean_zero(v) (v)
+#endif
+
+/*
+ * Is the value of this attribute an int? Attributes of XView that carry
+ * something wider are declared as ATTR_WIDE_INT, but packages of other
+ * programs may still pass pointers as ATTR_INT, so leave theirs alone.
+ */
+static int
+attr_is_int( attr )
+   Attr_attribute attr;
+{
+   switch( ATTR_BASE_TYPE(attr) )
+   {
+      case ATTR_BASE_BOOLEAN:
+      case ATTR_BASE_ENUM:
+         return( TRUE );
+
+      case ATTR_BASE_INT:
+      case ATTR_BASE_SHORT:
+      case ATTR_BASE_CHAR:
+      case ATTR_BASE_X:
+      case ATTR_BASE_INDEX_X:
+      case ATTR_BASE_Y:
+      case ATTR_BASE_INDEX_Y:
+      case ATTR_BASE_XY:
+      case ATTR_BASE_INDEX_XY:
+         return( ATTR_PKG(attr) >= ATTR_PKG_FIRST );
+
+      default:
+         return( FALSE );
+   }
+}
+
 Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
    va_list valist1;
    Attr_avlist avlist1;
@@ -132,7 +179,16 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
                return( avlist1 );
             }
             for( i=0; i < cardinality; i++ )
-               *avlist++ = va_arg( valist, Attr_attribute );
+            {
+               /*
+                * These are ints for the caller: the upper half of the slot
+                * is undefined on 64-bit systems.
+                */
+               if( attr_is_int( attr ) )
+                  *avlist++ = (Attr_attribute) (long) va_arg( valist, int );
+               else
+                  *avlist++ = attr_clean_zero( va_arg( valist, Attr_attribute ) );
+            }
             break;
 
          case ATTR_NULL:       /* null terminated list */
@@ -159,7 +215,7 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
                          if( ATTR_BASE_TYPE(attr) == ATTR_BASE_ENUM )
                             *avlist++ = (unsigned int) va_arg( valist, int );
                          else
-                            *avlist++ = va_arg( valist, Attr_attribute );
+                            *avlist++ = attr_clean_zero( va_arg( valist, Attr_attribute ) );
                       }
                   } while (*(avlist - 1));
                   break;
@@ -173,7 +229,7 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
                                0);
                      return( avlist1 );
                   }
-                  *avlist++ = va_arg( valist, Attr_attribute );
+                  *avlist++ = attr_clean_zero( va_arg( valist, Attr_attribute ) );
                   break;
             }
             break;
@@ -193,7 +249,7 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
                                0);
                      return( avlist1 );
                   }
-                  *avlist = va_arg( valist, Attr_attribute ); /*copy the count*/
+                  *avlist = attr_clean_zero( va_arg( valist, Attr_attribute ) ); /*copy the count*/
                   count = ((unsigned) *avlist++) * cardinality;
 
                   if(( arg_count += count ) > arg_count_max )
@@ -205,7 +261,7 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
                      return( avlist1 );
                   }
                   for( i=0; i < count; i++ )
-                     *avlist++ = va_arg( valist, Attr_attribute );
+                     *avlist++ = attr_clean_zero( va_arg( valist, Attr_attribute ) );
                 }
                 break;
 
@@ -218,7 +274,7 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
                                 0);
                       return( avlist1 );
                    }
-                   *avlist++ = va_arg( valist, Attr_attribute );
+                   *avlist++ = attr_clean_zero( va_arg( valist, Attr_attribute ) );
                    break;
              }
              break;
@@ -246,11 +302,11 @@ Xv_private Attr_avlist copy_va_to_av( valist1, avlist1, attr1 )
                                    0);
                          return( avlist1 );
                       }
-                      *avlist++ = va_arg( valist, Attr_attribute );
+                      *avlist++ = attr_clean_zero( va_arg( valist, Attr_attribute ) );
                    }
                    else
                    {
-                      attr = va_arg( valist, Attr_attribute );
+                      attr = attr_clean_zero( va_arg( valist, Attr_attribute ) );
                       if (attr)
                          /*
                           * Copy the list inline -- don't move past the null

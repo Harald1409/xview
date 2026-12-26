@@ -46,7 +46,8 @@
 #define	TEXTSW_NULL		((Textsw)0)
 
 #define	TEXTSW_INFINITY		((Textsw_index)0x77777777)
-#define	TEXTSW_CANNOT_SET	((Textsw_index)0x80000000)
+/* via int: negative, and unchanged when stored in an int, on 64-bit too */
+#define	TEXTSW_CANNOT_SET	((Textsw_index)(int)0x80000000)
 #define	TEXTSW_UNIT_IS_CHAR	SELN_LEVEL_FIRST
 #define	TEXTSW_UNIT_IS_WORD	SELN_LEVEL_FIRST+1
 #define	TEXTSW_UNIT_IS_LINE	SELN_LEVEL_LINE

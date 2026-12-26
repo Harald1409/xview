@@ -413,7 +413,7 @@ frame_from_panel_item(panel_item)
 Pkg_private int
 textsw_get_selection(view, first, last_plus_one, selected_str, max_str_len)
     Textsw_view_handle view;
-    int            *first, *last_plus_one;
+    Es_index       *first, *last_plus_one;
     CHAR           *selected_str;
     int             max_str_len;
 {

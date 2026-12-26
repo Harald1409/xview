@@ -602,7 +602,7 @@ xv_help_show(client_window, client_data, client_event)
 		XV_MSG("No Primary Selection"));
 	    return XV_ERROR;
 	}
-	data += sizeof(Seln_attribute);
+	data += sizeof(Attr_attribute);
 	seln_string = xv_malloc(strlen(data)+1);
 	strcpy(seln_string, data);
 

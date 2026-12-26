@@ -1,0 +1,65 @@
+name: Build and test
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Debian 13 (ARM 64), id: debian-arm64, image: "debian:13", runner: ubuntu-24.04-arm, platform: linux/arm64, arch: linux64 }
+          - { name: Debian 13 (Intel/AMD 64), id: debian-amd64, image: "debian:13", runner: ubuntu-24.04, platform: linux/amd64, arch: linux64 }
+          - { name: openSUSE Leap 16 (ARM 64), id: opensuse-arm64, image: "opensuse/leap:16.0", runner: ubuntu-24.04-arm, platform: linux/arm64, arch: linux64 }
+          - { name: openSUSE Leap 16 (Intel/AMD 64), id: opensuse-amd64, image: "opensuse/leap:16.0", runner: ubuntu-24.04, platform: linux/amd64, arch: linux64 }
+          - { name: Rocky 9 (ARM 64), id: rocky-arm64, image: "rockylinux/rockylinux:9", runner: ubuntu-24.04-arm, platform: linux/arm64, arch: linux64 }
+          - { name: Rocky 9 (Intel/AMD 64), id: rocky-amd64, image: "rockylinux/rockylinux:9", runner: ubuntu-24.04, platform: linux/amd64, arch: linux64 }
+          - { name: Debian 13 (Intel 32), id: debian-i386, image: "debian:13", runner: ubuntu-24.04, platform: linux/386, arch: linux32 }
+    env:
+      # linux32 makes "uname -m" report a 32-bit machine
+      RUN: docker exec xview ${{ matrix.arch }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Not a job container: the actions are 64-bit programs and could not
+      # run inside a 32-bit one.
+      - name: Start the container
+        run: |
+          docker run -d --init --name xview --platform ${{ matrix.platform }} \
+            -v "$PWD:/src" -w /src ${{ matrix.image }} sleep infinity
+          $RUN uname -m
+          $RUN getconf LONG_BIT
+
+      - name: Install packages
+        run: $RUN ci/packages.sh
+
+      - name: Build
+        run: $RUN ci/build.sh
+
+      - name: Test
+        run: $RUN ci/test.sh
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-${{ matrix.id }}
+          path: ci-out/logs/
+          if-no-files-found: ignore
