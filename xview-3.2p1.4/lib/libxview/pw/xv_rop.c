@@ -304,7 +304,9 @@ xv_rop_mpr_internal(display, d, gc, x, y, width, height, src, xr, yr,
         else
 	    ximage->bitmap_bit_order = MSBFirst;
 #else
-#if defined(ultrix) || defined(__alpha)
+#if defined(ultrix) || defined(__alpha) || \
+    (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+	/* the data are arrays of short: the machine's own byte order counts */
         ximage->byte_order = LSBFirst;
         ximage->bitmap_bit_order = MSBFirst;
 #else

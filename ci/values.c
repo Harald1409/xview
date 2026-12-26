@@ -6,9 +6,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/time.h>
+#include <X11/Xlib.h>
+#include <X11/Xutil.h>
 #include <xview/xview.h>
 #include <xview/panel.h>
 #include <xview/textsw.h>
+#include <xview/svrimage.h>
 
 #ifndef END
 #define END 0
@@ -32,6 +35,26 @@ check_str(name, got, want) char *name, *got, *want;
     if (!got || strcmp(got, want)) bad++;
 }
 
+/* An icon is an array of shorts, the leftmost dot is the highest bit. */
+unsigned short dots[4] = { 0x8000, 0x0001, 0x00ff, 0x1234 };
+
+check_image()
+{
+    Display *dpy = (Display *) xv_get(frame, XV_DISPLAY);
+    Server_image image;
+    XImage *xi;
+    int x, y, row;
+
+    image = xv_create(XV_NULL, SERVER_IMAGE, XV_WIDTH, 16, XV_HEIGHT, 4,
+	SERVER_IMAGE_DEPTH, 1, SERVER_IMAGE_BITS, dots, END);
+    xi = XGetImage(dpy, (Pixmap) xv_get(image, XV_XID), 0, 0, 16, 4, 1, XYPixmap);
+    for (y = 0; y < 4; y++) {
+	for (row = 0, x = 0; x < 16; x++)
+	    row = row << 1 | (XGetPixel(xi, x, y) & 1);
+	check_int("image row", row, (int) dots[y]);
+    }
+}
+
 Notify_value finish(client, which) Notify_client client; int which;
 {
     char buf[200];
@@ -49,6 +72,7 @@ Notify_value finish(client, which) Notify_client client; int which;
     memset(buf, 0, sizeof buf);
     xv_get(textsw, TEXTSW_CONTENTS, 0, buf, 40);
     check_str("contents", buf, "The quick brown fox\njumps over the dog.\n");
+    check_image();
     printf("%d wrong\n", bad);
     exit(bad ? 1 : 0);
 }
