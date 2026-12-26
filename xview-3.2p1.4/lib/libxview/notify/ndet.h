@@ -147,6 +147,8 @@ extern	fd_set	ndet_fasync_mask;	/* Mask of fds that generate SIGIO
 extern	fd_set	ndet_ibits, ndet_obits, ndet_ebits;
 					/* Select bit masks (invalid if
 					   ndet_flags & NDET_FD_CHANGE) */
+extern	int	ndet_events_waiting;	/* Read from the connection but not yet
+					   handled: do not block in select */
 extern	struct	timeval ndet_polling_tv;/* Tv with select type polling value */
 
 extern	sigset_t   ndet_sigs_auto;	/* Bits that indicate which signals the

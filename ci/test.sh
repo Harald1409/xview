@@ -2,6 +2,7 @@
 # Test what ci/build.sh built, on virtual X servers:
 #  - values that a program sets come back unchanged
 #  - the programs start, take input and close, under olwm and olvwm
+#  - a click that arrives while a program writes is not lost
 #  - no example program crashes
 # The programs look for their files in /usr/openwin, which becomes a link to
 # the installed tree. It must not exist already.
@@ -73,6 +74,27 @@ test_program() {    # DISPLAY-NUMBER WM PROGRAM
     end_session
 }
 
+# A click that stays unnoticed freezes the pointer: XView grabs the select button.
+# Not with textedit: its caret blinks and wakes it up.
+test_clicks() {     # DISPLAY-NUMBER
+    if ! gcc -shared -fPIC "$CI/lateflush.c" -o "$OUT/lateflush.so" -ldl > "$LOG/clicks.txt" 2>&1
+    then echo "FAIL clicks: does not compile"; return; fi
+    session $1 olwm clicks
+    LD_PRELOAD=$OUT/lateflush.so "$OUT/examples/canvas_event" >> "$LOG/clicks.txt" 2>&1 & P=$!
+    w=$(window $P); r=ok
+    [ -n "$w" ] || r="FAIL clicks: no window"
+    sleep 1
+    for i in $(seq 25); do
+        [ "$r" = ok ] || break
+        timeout 5 xdotool mousemove --window $w $((40+i*7)) $((30+i%6*20)) click 1
+        timeout 5 xdotool mousemove 1090 $((700+i)) sleep .3
+        timeout 5 xdotool getmouselocation | grep -q '^x:1090 ' || r="FAIL clicks: the pointer is frozen after click $i"
+    done
+    kill -0 $P 2>/dev/null || r="FAIL clicks: canvas_event ended"
+    [ "$r" = ok ] && echo "ok clicks" || echo "$r"
+    kill $P 2>/dev/null; finish $P; end_session
+}
+
 test_example() {    # DISPLAY-NUMBER PROGRAM
     session $1 olwm ex-$2
     cd "$OUT/exdata"; A=
@@ -91,6 +113,7 @@ test_example() {    # DISPLAY-NUMBER PROGRAM
 case $1 in
     values)  test_values "$2" "$3" "$4"; exit;;
     program) test_program "$2" "$3" "$4"; exit;;
+    clicks)  test_clicks "$2"; exit;;
     example) test_example "$2" "$3"; exit;;
 esac
 
@@ -102,7 +125,7 @@ fi
 
 n=20
 {
-    echo values zero 0 11; echo values null NULL 12
+    echo values zero 0 11; echo values null NULL 12; echo clicks 13
     for wm in olwm olvwm; do for p in textedit cmdtool shelltool props clock; do
         n=$((n+1)); echo program $n $wm $p; done; done
     for p in $(ls "$OUT/examples"); do n=$((n+1)); echo example $n $p; done

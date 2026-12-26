@@ -1506,8 +1506,11 @@ scheduler(n, clients)
     int             n;
     Notify_client   clients[];
 {
-    Notify_value    status = (default_scheduler) (n, clients);
+    Notify_value    status;
     Server_info    *server;
+
+    ndet_events_waiting = 0;
+    status = (default_scheduler) (n, clients);
 
     /* If xv_default_server is NULL we return because, scheduler()
      * dereferences it.  The problem is that default_scheduler will
@@ -1535,6 +1538,14 @@ scheduler(n, clients)
 	        status = xv_input_pending(server->xdisplay,
 			                  XConnectionNumber(server->xdisplay));
 	    XFlush(server->xdisplay);
+	    /*
+	     * While Xlib writes, it also reads the events that have arrived.
+	     * select() does not see those any more, so tell the notifier not
+	     * to wait: a click could stay there, with the pointer frozen by
+	     * the grab on the select button.
+	     */
+	    if (XEventsQueued(server->xdisplay, QueuedAfterReading) > 0)
+		ndet_events_waiting = 1;
         }
 
     return status;

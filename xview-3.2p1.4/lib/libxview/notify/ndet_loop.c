@@ -51,6 +51,7 @@ pkg_private_data fd_set ndet_fasync_mask = {0};	/* Initialized to 0 by the
 pkg_private_data fd_set ndet_fndelay_mask = {0};/* Maintained, but really
 						 * used? */
 pkg_private_data struct timeval ndet_polling_tv = {0, 0};
+Xv_private_data int ndet_events_waiting = 0;
 
 pkg_private_data fd_set ndet_ibits = {0}, ndet_obits = {0}, ndet_ebits = {0};	/* = 0;  */
 static struct timeval ndet_signal_check;	/* Minimum select timeout */
@@ -159,6 +160,8 @@ notify_start()
 	return (notify_errno);
     }
     ndet_flags |= NDET_STARTED;
+    /* Events may have been read before the loop: do not block the first time */
+    ndet_events_waiting = 1;
 
     if( !pipe_started ) {
         pipe_started = TRUE;
@@ -197,7 +200,7 @@ notify_start()
 	 */
 	timer = (
 	       ndet_flags & (NDET_POLL | NDET_ITIMER_ENQ | NDET_NO_DELAY) ||
-		 ndis_clients != NTFY_CLIENT_NULL) ?
+		 ndet_events_waiting || ndis_clients != NTFY_CLIENT_NULL) ?
 	    &ndet_polling_tv : NTFY_TIMEVAL_NULL;
 	ibits = ndet_ibits;
 	if (do_rpc)
